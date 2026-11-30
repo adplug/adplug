@@ -195,6 +195,10 @@ bool CmodPlayer::update()
   // arrangement handling
   if(!resolve_order()) return !songend;
   pattnr = order[ord];
+  if(pattnr >= npats) {	// order references a pattern that was never allocated
+    songend = 1;
+    return false;
+  }
 
   if(!rw) AdPlug_LogWrite("\nCmodPlayer::update(): Pattern: %d, Order: %d\n", pattnr, ord);
   AdPlug_LogWrite("CmodPlayer::update():%3d|", rw);

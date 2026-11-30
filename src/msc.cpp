@@ -305,6 +305,10 @@ bool CmscPlayer::decode_octet(u8 * output)
     if (output != NULL)
       *output = octet;
 			
+    if (raw_pos >= block_len) {
+      AdPlug_LogWrite("error! write past raw_data buffer.\n");
+      return false;
+    }
     raw_data [raw_pos++] = octet;
     break;
   }; // decode pass
