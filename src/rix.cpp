@@ -90,6 +90,36 @@ bool CrixPlayer::load(const std::string &filename, const CFileProvider &fp)
   return true;
 }
 
+class CShadowOpl : public Copl
+{
+public:
+  unsigned char r[256];
+  CShadowOpl() { init(); }
+  void write(int reg, int val) { r[reg & 0xff] = (unsigned char)val; }
+  void init() { memset(r, 0, sizeof r); }
+};
+
+void CrixPlayer::seek(unsigned long ms)
+{
+  CShadowOpl sh;
+  Copl *real = opl;
+  opl = &sh; // silent, state-capturing replay
+  rewind(0); // use your current subsong index
+  float pos = 0;
+  while (pos < ms && update())
+    pos += 1000.0f / getrefresh();
+  opl = real;
+
+  real->init(); // clean chip, no hung notes
+  real->write(1, 0x20);
+  for (int i = 0x20; i < 0xA0; i++)
+    real->write(i, sh.r[i]); // operators first
+  for (int i = 0xC0; i < 0xF6; i++)
+    real->write(i, sh.r[i]);
+  for (int i = 0xA0; i < 0xC0; i++)
+    real->write(i, sh.r[i]); // freq/key-on last
+}
+
 bool CrixPlayer::update()
 {
 	int_08h_entry();
