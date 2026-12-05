@@ -152,7 +152,7 @@ const CPlayerDesc CAdPlug::allplayers[] = {
   CPlayerDesc(CheradPlayer::factory, "Herbulot AdLib System", ".hsq\0.sqx\0.sdb\0.agd\0.ha2\0"),
   CPlayerDesc(CwmPlayer::factory, "MusicV WM", ".wm\0.m\0"),
   CPlayerDesc(CfmkPlayer::factory, "FM-Kingtracker", ".fmk\0"),
-  CPlayerDesc(CpmdPlayer::factory, "Professional Music Driver by M. Kajihara", ".\0"),
+  CPlayerDesc(CpmdPlayer::factory, "Professional Music Driver by M. Kajihara", ".M\0"),
   CPlayerDesc()
 };
 
