@@ -86,6 +86,7 @@ set(SOURCES
     xad.cpp
     xmi.cpp
     xsm.cpp
+    pmd.cpp
 )
 
 set(HEADERS
@@ -176,6 +177,7 @@ set(HEADERS
     herad.h
     strnlen.h
     load_helper.h
+    pmd.h
 )
 
 add_library(adplug)

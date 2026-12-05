@@ -92,7 +92,8 @@ src_libadplug_la_SOURCES = \
 	src/woodyopl.cpp \
 	src/xad.cpp \
 	src/xmi.cpp \
-	src/xsm.cpp
+	src/xsm.cpp \
+	src/pmd.cpp
 
 src_libadplug_la_LDFLAGS = -release $(PACKAGE_VERSION) -version-info 0
 src_libadplug_la_LDFLAGS += -no-undefined # mingw requires this when making shared DLL files
@@ -193,7 +194,8 @@ pkginclude_HEADERS = \
 	src/sop.h \
 	src/herad.h \
 	src/strnlen.h \
-	src/load_helper.h
+	src/load_helper.h \
+	src/pmd.h
 
 #############
 # adplugdb/ #
