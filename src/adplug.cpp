@@ -91,6 +91,7 @@
 #include "wm.h"
 #include "fmk.h"
 #include "pmd.h"
+#include "mmd.h"
 
 /***** CAdPlug *****/
 
@@ -153,6 +154,7 @@ const CPlayerDesc CAdPlug::allplayers[] = {
   CPlayerDesc(CwmPlayer::factory, "MusicV WM", ".wm\0.m\0"),
   CPlayerDesc(CfmkPlayer::factory, "FM-Kingtracker", ".fmk\0"),
   CPlayerDesc(CpmdPlayer::factory, "Professional Music Driver by M. Kajihara", ".M\0"),
+  CPlayerDesc(CmmdPlayer::factory, "MIDI Music Driver by M. Kajihara", ".MMD\0"),
   CPlayerDesc()
 };
 

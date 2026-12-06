@@ -138,6 +138,8 @@ static const char *filelist[] = {
   "CARPET.FMK",     // FM-Kingtracker
   "SURROUND.FMK",   // FM-Kingtracker (OPL3 stereo)
   "P10.M",         // Professional Music Driver by M. Kajihara
+  "G10.MMD",       // MIDI Music Driver by M. Kajihara (GM)
+  "P10.MMD",       // MIDI Music Driver by M. Kajihara (MT-32)
   NULL
 };
 
