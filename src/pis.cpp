@@ -405,16 +405,22 @@ void CpisPlayer::replay_handle_arpeggio(int v, PisVoiceState *vs, PisRowUnpacked
         if (IS_NOTE(an1)) {
             vs->arpeggio_freq[1] = frequency_table[an1];
             vs->arpeggio_octave[1] = vs->octave;
-        } else {
+        } else if (an1 < 24) {
             vs->arpeggio_freq[1] = frequency_table[an1 - 12];
             vs->arpeggio_octave[1] = vs->octave + 1;
+        } else {
+            vs->arpeggio_freq[1] = frequency_table[an1 - 24];
+            vs->arpeggio_octave[1] = vs->octave + 2;
         }
         if (IS_NOTE(an2)) {
             vs->arpeggio_freq[2] = frequency_table[an2];
             vs->arpeggio_octave[2] = vs->octave;
-        } else {
+        } else if (an2 < 24) {
             vs->arpeggio_freq[2] = frequency_table[an2 - 12];
             vs->arpeggio_octave[2] = vs->octave + 1;
+        } else {
+            vs->arpeggio_freq[2] = frequency_table[an2 - 24];
+            vs->arpeggio_octave[2] = vs->octave + 2;
         }
         vs->arpeggio_flag = 1;
     }
@@ -492,9 +498,14 @@ void CpisPlayer::unpack_row() {
     uint8_t b1, b2, el;
 
     for (int v = 0; v < 9; v++) {
-        pattern_index = module.order[replay_state.position][v];
-        pptn = module.pattern[pattern_index];
-        packed = pptn[replay_state.row];
+        packed = 0;
+        if (replay_state.position < 256) {
+            pattern_index = module.order[replay_state.position][v];
+            if (pattern_index < 128 && replay_state.row >= 0 && replay_state.row < 64) {
+                pptn = module.pattern[pattern_index];
+                packed = pptn[replay_state.row];
+            }
+        }
 
         el = packed & 0xff;
         packed >>= 8;
@@ -557,7 +568,7 @@ void CpisPlayer::advance_row() {
 }
 
 void CpisPlayer::load_module(binistream *f, PisModule *pmodule) {
-    int i, j;
+    int i;
 
     memset(pmodule, 0, sizeof(PisModule));
 
@@ -566,23 +577,35 @@ void CpisPlayer::load_module(binistream *f, PisModule *pmodule) {
     pmodule->number_of_instruments = f->readInt(1);
 
     for (i = 0; i < pmodule->number_of_patterns; i++) {
-        pmodule->pattern_map[i] = f->readInt(1);
+        int value = f->readInt(1);
+        if (i < 128)
+            pmodule->pattern_map[i] = value;
     }
 
     for (i = 0; i < pmodule->number_of_instruments; i++) {
-        pmodule->instrument_map[i] = f->readInt(1);
+        int value = f->readInt(1);
+        if (i < 32)
+            pmodule->instrument_map[i] = value;
     }
 
     f->readString((char *)pmodule->order, 9 * pmodule->length);
 
     for (i = 0; i < pmodule->number_of_patterns; i++) {
-        j = pmodule->pattern_map[i];
-        load_pattern(pmodule->pattern[j], f);
+        if (i < 128 && pmodule->pattern_map[i] < 128) {
+            load_pattern(pmodule->pattern[pmodule->pattern_map[i]], f);
+        } else {
+            uint32_t sink[64];
+            load_pattern(sink, f);
+        }
     }
 
     for (i = 0; i < pmodule->number_of_instruments; i++) {
-        j = pmodule->instrument_map[i];
-        load_instrument(&pmodule->instrument[j], f);
+        if (i < 32 && pmodule->instrument_map[i] < 64) {
+            load_instrument(&pmodule->instrument[pmodule->instrument_map[i]], f);
+        } else {
+            PisInstrument sink;
+            load_instrument(&sink, f);
+        }
     }
 }
 
