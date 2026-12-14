@@ -66,7 +66,7 @@ bool ChscPlayer::load(const std::string &filename, const CFileProvider &fp)
       || ((song[i] & 0x7F) >= total_patterns_in_hsc)
     ) song[i] = 0xFF;
   }
-  for(i=0;i<50*64*9;i++)			// load patterns
+  for(i=0;i<sizeof(patterns);i++)	// load patterns
     *((char *)patterns + i) = f->readInt(1);
 
   fp.close(f);
@@ -248,6 +248,9 @@ void ChscPlayer::rewind(int subsong)
 
   opl->init();						// reset OPL chip
   opl->write(1,32); opl->write(8,128); opl->write(0xbd,0);
+
+  memset(channel,0,sizeof(channel));
+  memset(adl_freq,0,sizeof(adl_freq));
 
   for(i=0;i<9;i++)
     setinstr((char) i,(char) i);	// init channels
