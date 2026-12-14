@@ -66,7 +66,7 @@ bool ChscPlayer::load(const std::string &filename, const CFileProvider &fp)
       || ((song[i] & 0x7F) >= total_patterns_in_hsc)
     ) song[i] = 0xFF;
   }
-  for(i=0;i<50*64*9*2;i++)			// load patterns
+  for(i=0;i<sizeof(patterns);i++)	// load patterns
     *((char *)patterns + i) = f->readInt(1);
 
   fp.close(f);
