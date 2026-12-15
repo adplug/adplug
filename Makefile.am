@@ -484,7 +484,9 @@ EXTRA_DIST += \
 	test/testmus/CARPET.FMK \
 	test/testref/CARPET.ref \
 	test/testmus/SURROUND.FMK \
-	test/testref/SURROUND.ref
+	test/testref/SURROUND.ref \
+	test/testmus/cruisin.fmk \
+	test/testref/cruisin.ref
 # Regression tests:
 EXTRA_DIST += \
 	test/fuzzing/i-85.bmf \
