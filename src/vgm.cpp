@@ -76,6 +76,7 @@ static int fillGD3Tag(const uint8_t *buf, long buflen, int pos, wchar_t *data)
 
 bool CvgmPlayer::load(const std::string &filename, const CFileProvider &fp)
 {
+	memset(&GD3, 0, sizeof(GD3));
 	binistream *f = fp.open(filename);
 	if (!f) return false;
 
@@ -201,12 +202,26 @@ bool CvgmPlayer::load(const std::string &filename, const CFileProvider &fp)
 	if (data_ofs >= OFFSET_LOOPMOD - OFFSET_DATA + 1)
 		loop_mod = vgm_u8(buf, OFFSET_LOOPMOD);
 
-	data_sz = 0;
-	int gd3_ofs = (int)vgm_u32(buf, OFFSET_GD3);
+	const uint64_t data_start_wide = uint64_t(OFFSET_DATA) + uint32_t(data_ofs);
+	if (data_start_wide >= uint64_t(filesize))
+	{
+		delete[] buf;
+		return false;
+	}
+	const int data_start = (int)data_start_wide;
+	int data_end = (int)filesize;
+	uint32_t gd3_ofs = vgm_u32(buf, OFFSET_GD3);
 	if (gd3_ofs)
 	{
+		const uint64_t gd3_start = uint64_t(OFFSET_GD3) + gd3_ofs;
+		if (gd3_start < data_start_wide || gd3_start > uint64_t(filesize - 12))
+		{
+			delete[] buf;
+			return false;
+		}
+		data_end = (int)gd3_start;
 		// Process GD3 tag
-		int gd3_pos = OFFSET_GD3 + gd3_ofs;
+		int gd3_pos = data_end;
 		if (gd3_pos + 12 <= filesize &&
 			memcmp(buf + gd3_pos, GD3_HEADER_ID, 4) == 0)
 		{
@@ -224,14 +239,9 @@ bool CvgmPlayer::load(const std::string &filename, const CFileProvider &fp)
 			(void)    fillGD3Tag(buf, filesize, gd3_pos, GD3.notes);
 		}
 	}
-	else
-	{
-		gd3_ofs = (int)vgm_u32(buf, OFFSET_EOF);
-	}
 
-	int data_start = OFFSET_DATA + data_ofs;
-	data_sz = gd3_ofs - data_ofs;
-	if (data_sz <= 0 || data_start + data_sz > filesize)
+	data_sz = data_end - data_start;
+	if (data_sz <= 0)
 	{
 		delete[] buf;
 		return false;

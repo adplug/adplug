@@ -404,6 +404,8 @@ EXTRA_DIST += \
 	test/testref/nest-rxx.ref \
 	test/testmus/nest-txx.rad \
 	test/testref/nest-txx.ref \
+	test/testmus/NOTAG.vgm \
+	test/testref/NOTAG.ref \
 	test/testmus/opensong.got \
 	test/testref/opensong.ref \
 	test/testref/PLAYMUS1.ref \
