@@ -629,4 +629,7 @@ EXTRA_DIST += \
 	test/fuzzing/i-110_199.amd test/fuzzing/i-110_200.a2m \
 	test/fuzzing/xmi-1-badhdr.xmi test/fuzzing/xmi-2-trunc.xmi \
 	test/fuzzing/xmi-3-badnote.xmi \
-	test/fuzzing/a2m-1-badlzh.a2m
+	test/fuzzing/a2m-1-badlzh.a2m \
+	test/fuzzing/a2m-2-lzw-badref.a2m \
+	test/fuzzing/a2m-3-lzw-dictoverflow.a2m \
+	test/fuzzing/a2m-4-lzw-truncated.a2m
