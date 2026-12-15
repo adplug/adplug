@@ -138,6 +138,7 @@ static const char *filelist[] = {
   "CHARGEN.CMF",    // Creative Music Format with midi-like drums on channel 9
   "CARPET.FMK",     // FM-Kingtracker
   "SURROUND.FMK",   // FM-Kingtracker (OPL3 stereo)
+  "cruisin.fmk",    // FM-Kingtracker (slides, portamento, arpeggio)
   NULL
 };
 

@@ -20723,9 +20723,8 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 9a
-b1 <- 35
+a1 <- 6d
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
@@ -20821,30 +20820,49 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 9a
-b1 <- 35
+a1 <- 73
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
 a6 <- 55
 b6 <- 31
+setchip(1)
+a1 <- 79
+b1 <- 32
 r50.00
+setchip(0)
 4c <- b
 a6 <- 59
 b6 <- 31
+setchip(1)
+a1 <- 7f
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 16
 a6 <- 5d
 b6 <- 31
+setchip(1)
+a1 <- 85
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 1f
 a6 <- 61
 b6 <- 31
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 28
 a6 <- 62
 b6 <- 31
+setchip(1)
+a1 <- 91
+b1 <- 32
+setchip(0)
 4c <- 30
 a6 <- 62
 b6 <- 31
@@ -20867,7 +20885,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 97
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 36
 a6 <- 5f
 b6 <- 31
@@ -20890,26 +20912,50 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9d
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3b
 a6 <- 5c
 b6 <- 31
+setchip(1)
+a1 <- a3
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3e
 a6 <- 58
 b6 <- 31
+setchip(1)
+a1 <- a9
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3f
 a6 <- 54
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
 a6 <- 51
 b6 <- 31
+setchip(1)
+a1 <- 5f
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3c
 a6 <- 50
 b6 <- 31
+setchip(1)
+a1 <- 65
+b1 <- 35
+setchip(0)
 4c <- 38
 22 <- 41
 42 <- 51
@@ -20945,7 +20991,11 @@ a6 <- 67
 b6 <- 2e
 a6 <- 5f
 b6 <- 2e
+setchip(1)
+a1 <- 6b
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 32
 22 <- 41
 42 <- 51
@@ -20981,53 +21031,105 @@ a6 <- 67
 b6 <- 2e
 a6 <- 62
 b6 <- 2e
+setchip(1)
+a1 <- 71
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2a
 a6 <- 66
 b6 <- 2e
+setchip(1)
+a1 <- 77
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 21
 a6 <- 69
 b6 <- 2e
+setchip(1)
+a1 <- 7d
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 18
 a6 <- 6d
 b6 <- 2e
+setchip(1)
+a1 <- 83
+b1 <- 35
 r50.00
+setchip(0)
 4c <- d
 a6 <- 70
 b6 <- 2e
+setchip(1)
+a1 <- 89
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2
 a6 <- 70
 b6 <- 2e
+setchip(1)
+a1 <- 8f
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 6f
 b6 <- 2e
+setchip(1)
+a1 <- 95
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6c
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 67
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 64
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 60
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -21111,6 +21213,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
@@ -21196,54 +21300,104 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
 a6 <- 23
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 27
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 2b
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 2c
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 2c
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 29
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 25
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 22
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 1e
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 5
 a6 <- 1b
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 10
 a6 <- 1a
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1a
 a6 <- 1b
 b6 <- 2e
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 23
 2a <- d0
 4a <- c8
@@ -21311,7 +21465,11 @@ a7 <- cc
 b7 <- 31
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2c
 2a <- d0
 4a <- c8
@@ -21379,53 +21537,105 @@ a7 <- cc
 b7 <- 31
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 33
 a6 <- ce
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 39
 a6 <- d2
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3d
 a6 <- d5
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 a6 <- d5
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 a6 <- d4
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 3e
 a6 <- d0
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3a
 a6 <- cc
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 35
 a6 <- c8
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2e
 a6 <- c5
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 26
 a6 <- c3
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1d
 a6 <- c3
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 13
 a6 <- c5
 b6 <- 2d
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 29 <- 20
 49 <- 1e
 69 <- 13
@@ -21521,6 +21731,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 29 <- 20
@@ -21618,39 +21830,79 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
+a1 <- 9a
+b1 <- 35
 r50.00
+a1 <- 9a
+b1 <- 35
 r50.00
+a1 <- 9a
+b1 <- 35
 r50.00
+a1 <- 9a
+b1 <- 35
 r50.00
+a1 <- 9a
+b1 <- 35
 setchip(0)
 4c <- 9
 a6 <- 64
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 67
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6c
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6f
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 70
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 70
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6d
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -21671,7 +21923,11 @@ b2 <- 2a
 45 <- 0
 a6 <- 69
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -21692,26 +21948,50 @@ b2 <- 2a
 45 <- 0
 a6 <- 65
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 61
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5f
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5e
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5f
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 66
 b6 <- 32
@@ -21734,7 +22014,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6a
 b6 <- 32
@@ -21757,26 +22041,50 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6d
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 70
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 70
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6e
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- a
 a6 <- 6b
 b6 <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 14
 2a <- d0
 4a <- c8
@@ -21841,6 +22149,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 1e
@@ -21907,30 +22217,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 27
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2f
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 36
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3c
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 38
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2b
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 23
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 19
 2a <- d0
 4a <- c8
@@ -21996,7 +22356,11 @@ a7 <- 67
 b7 <- 32
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- f
 2a <- d0
 4a <- c8
@@ -22062,29 +22426,81 @@ a7 <- 67
 b7 <- 32
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 4
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -22149,6 +22565,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
@@ -22215,17 +22633,39 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 3
 31 <- 5
 51 <- 0
@@ -22246,7 +22686,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- e
 31 <- 5
 51 <- 0
@@ -22267,16 +22711,40 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 18
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 22
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2b
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 32
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 38
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 3c
 22 <- 41
 42 <- 51
@@ -22295,7 +22763,11 @@ a2 <- 67
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 22 <- 41
 42 <- 51
@@ -22314,16 +22786,40 @@ a2 <- 67
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 36
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 30
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 28
 r50.00
 4c <- 1f
@@ -22586,9 +23082,8 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 67
-b1 <- 32
+a1 <- 94
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
@@ -22652,20 +23147,39 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 67
-b1 <- 32
+a1 <- 8e
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 8
+setchip(1)
+a1 <- 88
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 13
+setchip(1)
+a1 <- 82
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1d
+setchip(1)
+a1 <- 7c
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 26
+setchip(1)
+a1 <- 76
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2e
+setchip(1)
+a1 <- 70
+b1 <- 35
+setchip(0)
 4c <- 35
 31 <- 5
 51 <- 0
@@ -22686,7 +23200,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 6a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3a
 31 <- 5
 51 <- 0
@@ -22707,16 +23225,40 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 64
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3d
+setchip(1)
+a1 <- 5e
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 58
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- a8
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3d
+setchip(1)
+a1 <- a2
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 39
+setchip(1)
+a1 <- 9c
+b1 <- 32
+setchip(0)
 4c <- 33
 2a <- d0
 4a <- c8
@@ -22798,6 +23340,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 96
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 2c
@@ -22881,44 +23425,94 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 90
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 24
+setchip(1)
+a1 <- 8a
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 1a
+setchip(1)
+a1 <- 84
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 10
+setchip(1)
+a1 <- 7e
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 6
+setchip(1)
+a1 <- 78
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 72
+b1 <- 32
+setchip(0)
 4c <- 0
 a6 <- 67
 b6 <- 2e
+setchip(1)
+a1 <- 6c
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 63
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 60
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 60
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 64
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -22939,7 +23533,11 @@ b2 <- 2a
 45 <- 0
 a6 <- 68
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -22960,26 +23558,50 @@ b2 <- 2a
 45 <- 0
 a6 <- 6c
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6f
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 70
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 70
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6d
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 69
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 0
 a6 <- 65
 b6 <- 2e
@@ -23002,7 +23624,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 61
 b6 <- 2e
@@ -23025,26 +23651,50 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5f
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- d
 a6 <- 5f
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 17
 a6 <- 62
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 21
 a6 <- 66
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 2a
 2a <- d0
 4a <- c8
@@ -23109,6 +23759,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 67
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 31
@@ -23175,30 +23827,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 67
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 37
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3c
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 37
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 29
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 20
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 16
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- c
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 1
 2a <- d0
 4a <- c8
@@ -23264,7 +23966,11 @@ a7 <- 67
 b7 <- 32
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -23330,29 +24036,81 @@ a7 <- 67
 b7 <- 32
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -23419,6 +24177,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 67
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
@@ -23487,27 +24247,49 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 67
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 60
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 6
 a6 <- 5d
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 11
 a6 <- 59
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 1b
 a6 <- 55
 b6 <- 31
@@ -23530,7 +24312,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 25
 a6 <- 52
 b6 <- 31
@@ -23553,26 +24339,50 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2d
 a6 <- 50
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 34
 a6 <- 50
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 39
 a6 <- 52
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3d
 a6 <- 56
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3f
 a6 <- 5a
 b6 <- 31
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 3f
 22 <- 41
 42 <- 51
@@ -23608,7 +24418,11 @@ a6 <- 67
 b6 <- 2e
 a6 <- 6c
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3d
 22 <- 41
 42 <- 51
@@ -23644,53 +24458,105 @@ a6 <- 67
 b6 <- 2e
 a6 <- 6f
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3a
 a6 <- 70
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 34
 a6 <- 6f
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2d
 a6 <- 6d
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 25
 a6 <- 69
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 1c
 a6 <- 65
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 12
 a6 <- 61
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 7
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5f
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 67
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6a
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -23774,6 +24640,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 67
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
@@ -23859,54 +24727,104 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 67
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
 a6 <- 2c
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 2a
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 27
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 23
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 1f
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- 0
 a6 <- 1b
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 1a
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 1a
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 1d
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 20
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 24
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 28
 b6 <- 2e
+setchip(1)
+a1 <- 67
+b1 <- 32
+setchip(0)
 4c <- b
 2a <- d0
 4a <- c8
@@ -26266,8 +27184,7 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- cc
+a1 <- 5f
 b1 <- 35
 r50.00
 setchip(0)
@@ -26364,30 +27281,49 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- cc
+a1 <- 65
 b1 <- 35
 r50.00
 setchip(0)
 4c <- 17
 a6 <- 85
 b6 <- 31
+setchip(1)
+a1 <- 6b
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 21
 a6 <- 89
 b6 <- 31
+setchip(1)
+a1 <- 71
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2a
 a6 <- 8b
 b6 <- 31
+setchip(1)
+a1 <- 77
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 31
 a6 <- 8c
 b6 <- 31
+setchip(1)
+a1 <- 7d
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 37
 a6 <- 8b
 b6 <- 31
+setchip(1)
+a1 <- 83
+b1 <- 35
+setchip(0)
 4c <- 3c
 a6 <- 88
 b6 <- 31
@@ -26410,7 +27346,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 89
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
 a6 <- 84
 b6 <- 31
@@ -26433,26 +27373,50 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 8f
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 a6 <- 80
 b6 <- 31
+setchip(1)
+a1 <- 95
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
 a6 <- 7c
 b6 <- 31
+setchip(1)
+a1 <- 9b
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3b
 a6 <- 7a
 b6 <- 31
+setchip(1)
+a1 <- a1
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 37
 a6 <- 7a
 b6 <- 31
+setchip(1)
+a1 <- a7
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 31
 a6 <- 7c
 b6 <- 31
+setchip(1)
+a1 <- ad
+b1 <- 35
+setchip(0)
 4c <- 29
 22 <- 41
 42 <- 51
@@ -26488,7 +27452,11 @@ a6 <- 59
 b6 <- 31
 a6 <- 55
 b6 <- 31
+setchip(1)
+a1 <- b3
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 20
 22 <- 41
 42 <- 51
@@ -26524,53 +27492,105 @@ a6 <- 59
 b6 <- 31
 a6 <- 59
 b6 <- 31
+setchip(1)
+a1 <- b9
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 16
 a6 <- 5d
 b6 <- 31
+setchip(1)
+a1 <- bf
+b1 <- 35
 r50.00
+setchip(0)
 4c <- c
 a6 <- 60
 b6 <- 31
+setchip(1)
+a1 <- c5
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1
 a6 <- 62
 b6 <- 31
+setchip(1)
+a1 <- cb
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 31
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 60
 b6 <- 31
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 5c
 b6 <- 31
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 58
 b6 <- 31
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 54
 b6 <- 31
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 51
 b6 <- 31
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 50
 b6 <- 31
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 51
 b6 <- 31
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 53
 b6 <- 31
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -26654,6 +27674,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- cc
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
@@ -26739,54 +27761,104 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- cc
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
 a6 <- 6d
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 70
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 70
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6f
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 6c
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 67
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 64
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 6
 a6 <- 60
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 11
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1b
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 25
 a6 <- 60
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2d
 a6 <- 63
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 34
 2a <- d0
 4a <- c8
@@ -26854,7 +27926,11 @@ a7 <- 5
 b7 <- 32
 51 <- d
 54 <- d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 39
 2a <- d0
 4a <- c8
@@ -26922,53 +27998,105 @@ a7 <- 5
 b7 <- 32
 51 <- d
 54 <- d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3d
 a6 <- d
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 a6 <- e
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 a6 <- e
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3d
 a6 <- b
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3a
 a6 <- 8
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 34
 a6 <- 4
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2d
 a6 <- 0
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 25
 a6 <- fd
 b6 <- 2d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1c
 a6 <- fc
 b6 <- 2d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 12
 a6 <- fd
 b6 <- 2d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 7
 a6 <- 0
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 4
 b6 <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 29 <- 20
 49 <- 1e
 69 <- 13
@@ -27064,6 +28192,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- cc
+b1 <- 35
 r50.00
 setchip(0)
 29 <- 20
@@ -27161,39 +28291,79 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- cc
+b1 <- 35
 r50.00
+a1 <- cc
+b1 <- 35
 r50.00
+a1 <- cc
+b1 <- 35
 r50.00
+a1 <- cc
+b1 <- 35
 r50.00
+a1 <- cc
+b1 <- 35
 r50.00
+a1 <- cc
+b1 <- 35
 setchip(0)
 4c <- 0
 a6 <- 5b
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5f
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 61
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5e
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -27214,7 +28384,11 @@ b2 <- 2d
 45 <- 0
 a6 <- 56
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -27235,26 +28409,50 @@ b2 <- 2d
 45 <- 0
 a6 <- 52
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 50
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 50
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 52
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 56
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 5d
 b6 <- 35
@@ -27277,7 +28475,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 61
 b6 <- 35
@@ -27300,26 +28502,50 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- b
 a6 <- 5f
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 16
 a6 <- 5b
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1f
 a6 <- 58
 b6 <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 28
 2a <- d0
 4a <- c8
@@ -27384,6 +28610,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- cc
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 30
@@ -27450,30 +28678,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- cc
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 36
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 3c
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 38
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 32
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2a
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 21
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 18
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- d
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 2
 2a <- d0
 4a <- c8
@@ -27539,7 +28817,11 @@ a7 <- 59
 b7 <- 35
 51 <- d
 54 <- d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -27605,29 +28887,81 @@ a7 <- 59
 b7 <- 35
 51 <- d
 54 <- d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -27692,6 +29026,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- cc
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
@@ -27758,17 +29094,39 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- cc
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 5
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 10
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 1a
 31 <- 5
 51 <- 0
@@ -27789,7 +29147,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 23
 31 <- 5
 51 <- 0
@@ -27810,16 +29172,40 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2c
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 33
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 39
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3d
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 3f
 22 <- 41
 42 <- 51
@@ -27838,7 +29224,11 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
 22 <- 41
 42 <- 51
@@ -27857,16 +29247,40 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3a
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 35
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2e
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 26
+setchip(1)
+a1 <- cc
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1d
+setchip(1)
+a1 <- cc
+b1 <- 35
+setchip(0)
 4c <- 13
 r50.00
 4c <- 9
@@ -28129,8 +29543,7 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 59
+a1 <- c6
 b1 <- 35
 r50.00
 setchip(0)
@@ -28195,20 +29608,39 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 59
+a1 <- c0
 b1 <- 35
 r50.00
 setchip(0)
 4c <- 1e
+setchip(1)
+a1 <- ba
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 27
+setchip(1)
+a1 <- b4
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2f
+setchip(1)
+a1 <- ae
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 36
+setchip(1)
+a1 <- a8
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- a2
+b1 <- 35
+setchip(0)
 4c <- 3e
 31 <- 5
 51 <- 0
@@ -28229,7 +29661,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9c
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 31 <- 5
 51 <- 0
@@ -28250,16 +29686,40 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 96
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 90
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3c
+setchip(1)
+a1 <- 8a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 38
+setchip(1)
+a1 <- 84
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 32
+setchip(1)
+a1 <- 7e
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2b
+setchip(1)
+a1 <- 78
+b1 <- 35
+setchip(0)
 4c <- 23
 2a <- d0
 4a <- c8
@@ -28341,6 +29801,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 72
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 19
@@ -28424,44 +29886,94 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 6c
+b1 <- 35
 r50.00
 setchip(0)
 4c <- f
+setchip(1)
+a1 <- 66
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 4
+setchip(1)
+a1 <- 60
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 5a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 54
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 51
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 50
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 51
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 54
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 58
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5b
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -28482,7 +29994,11 @@ b2 <- 2d
 45 <- 0
 a6 <- 5f
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -28503,26 +30019,50 @@ b2 <- 2d
 45 <- 0
 a6 <- 62
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 61
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5d
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 59
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 55
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 52
 b6 <- 31
@@ -28545,7 +30085,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3
 a6 <- 50
 b6 <- 31
@@ -28568,26 +30112,50 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- e
 a6 <- 50
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 18
 a6 <- 52
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 22
 a6 <- 56
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2b
 a6 <- 59
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 32
 a6 <- 5e
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 38
 2a <- d0
 4a <- c8
@@ -28652,6 +30220,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 3c
@@ -28718,30 +30288,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 36
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 30
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 28
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1f
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 15
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- a
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -28807,7 +30427,11 @@ a7 <- 59
 b7 <- 35
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -28873,29 +30497,81 @@ a7 <- 59
 b7 <- 35
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -28962,6 +30638,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
@@ -29030,27 +30708,49 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
 a6 <- 8c
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 8
 a6 <- 89
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 13
 a6 <- 85
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1d
 a6 <- 81
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 26
 a6 <- 7d
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 2e
 a6 <- 7b
 b6 <- 31
@@ -29073,7 +30773,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 35
 a6 <- 7a
 b6 <- 31
@@ -29096,26 +30800,50 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3a
 a6 <- 7b
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3d
 a6 <- 7e
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 a6 <- 82
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 a6 <- 86
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3d
 a6 <- 89
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 39
 22 <- 41
 42 <- 51
@@ -29151,7 +30879,11 @@ a6 <- 59
 b6 <- 31
 a6 <- 62
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 33
 22 <- 41
 42 <- 51
@@ -29187,53 +30919,105 @@ a6 <- 59
 b6 <- 31
 a6 <- 62
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2c
 a6 <- 60
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 24
 a6 <- 5d
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1a
 a6 <- 59
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 10
 a6 <- 55
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 6
 a6 <- 52
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 50
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 50
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 52
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 56
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5a
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5e
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 61
 b6 <- 31
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -29317,6 +31101,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
@@ -29402,54 +31188,104 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
 a6 <- 6d
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 69
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 65
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 61
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5f
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 a6 <- 5e
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 5f
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 62
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 66
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2
 a6 <- 6a
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- d
 a6 <- 6e
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 17
 a6 <- 70
 b6 <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 21
 2a <- d0
 4a <- c8
@@ -29785,7 +31621,6 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
 a1 <- 59
 b1 <- 35
 r50.00
@@ -29943,37 +31778,84 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
 a1 <- 59
 b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 59
 b6 <- 15
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -29992,7 +31874,11 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -30011,16 +31897,40 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 6
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 11
 31 <- 5
 51 <- 0
@@ -30041,7 +31951,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1b
 31 <- 5
 51 <- 0
@@ -30062,16 +31976,40 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 25
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 34
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 39
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3d
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 3f
 2a <- d0
 4a <- c8
@@ -30121,6 +32059,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 3f
@@ -30172,30 +32112,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 3d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3a
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 34
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 25
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 1c
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 12
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 7
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -32378,8 +34368,7 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 23
+a1 <- 8f
 b1 <- 32
 r50.00
 setchip(0)
@@ -32539,32 +34528,71 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
 a1 <- 23
 b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 a6 <- 59
 b6 <- 15
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -32583,7 +34611,11 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -32602,16 +34634,40 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
 31 <- 5
 51 <- 0
@@ -32632,7 +34688,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2
 31 <- 5
 51 <- 0
@@ -32653,16 +34713,40 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 17
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 21
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2a
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 31
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 37
 2a <- d0
 4a <- c8
@@ -32712,6 +34796,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 3c
@@ -32763,30 +34849,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 37
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 31
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 29
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 20
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 16
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- c
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 1
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -34936,9 +37072,8 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 59
-b1 <- 35
+a1 <- 43
+b1 <- 32
 r50.00
 setchip(0)
 28 <- 20
@@ -35124,37 +37259,84 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 59
-b1 <- 35
+a1 <- 63
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 83
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- a3
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 59
 b6 <- 15
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- 6d
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -35173,7 +37355,11 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -35192,16 +37378,40 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 8
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 13
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1d
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 26
 31 <- 5
 51 <- 0
@@ -35222,7 +37432,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2e
 31 <- 5
 51 <- 0
@@ -35243,16 +37457,40 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 35
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3a
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 3d
 2a <- d0
 4a <- c8
@@ -35302,6 +37540,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 39
@@ -35353,30 +37593,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 33
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2c
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 24
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1a
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 10
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 6
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -37529,8 +39819,7 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 23
+a1 <- 8f
 b1 <- 32
 r50.00
 setchip(0)
@@ -37690,32 +39979,71 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
 a1 <- 23
 b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 a6 <- 59
 b6 <- 15
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -37734,7 +40062,11 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -37753,16 +40085,40 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- e
 31 <- 5
 51 <- 0
@@ -37783,7 +40139,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 18
 31 <- 5
 51 <- 0
@@ -37804,16 +40164,40 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 22
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2b
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 32
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 38
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3c
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 3f
 2a <- d0
 4a <- c8
@@ -37863,6 +40247,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 3f
@@ -37914,30 +40300,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 36
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 30
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 28
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 1f
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 15
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- a
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -40071,9 +42507,8 @@ c4 <- 4
 c4 <- 34
 49 <- 25
 4c <- 8
-b1 <- 1c
-a1 <- 9a
-b1 <- 35
+a1 <- 43
+b1 <- 32
 r50.00
 setchip(0)
 28 <- 20
@@ -40243,33 +42678,80 @@ c4 <- 4
 c4 <- 34
 49 <- 25
 4c <- 8
-b1 <- 1c
+a1 <- 63
+b1 <- 32
+r50.00
+setchip(0)
+4c <- 0
+setchip(1)
+a1 <- 83
+b1 <- 32
+r50.00
+setchip(0)
+4c <- 0
+setchip(1)
+a1 <- a3
+b1 <- 32
+r50.00
+setchip(0)
+4c <- 0
+setchip(1)
+a1 <- 6d
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 0
+setchip(1)
+a1 <- 8d
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
+4c <- 0
+setchip(1)
 a1 <- 9a
 b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
-4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -40288,7 +42770,11 @@ a2 <- 9a
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -40307,16 +42793,40 @@ a2 <- 9a
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- a
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 14
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 27
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2f
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 36
 b6 <- 1c
 31 <- 5
@@ -40338,7 +42848,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3b
 b6 <- 1c
 31 <- 5
@@ -40360,16 +42874,40 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3c
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 38
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 32
 2a <- d0
 4a <- c8
@@ -40434,6 +42972,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 2b
@@ -40500,30 +43040,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 23
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 19
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- f
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 4
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -40575,7 +43165,11 @@ a7 <- 9a
 b7 <- 35
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -40627,29 +43221,81 @@ a7 <- 9a
 b7 <- 35
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- e
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 18
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 22
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 2b
 2a <- d0
 4a <- c8
@@ -40714,6 +43360,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 32
@@ -40780,17 +43428,39 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 9a
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 38
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3c
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 9a
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 9a
+b1 <- 35
+setchip(0)
 4c <- 3b
 31 <- 5
 51 <- 0
@@ -42295,6 +44965,8 @@ a2 <- 9a
 b2 <- 31
 42 <- 51
 45 <- 0
+a6 <- e8
+b6 <- 35
 31 <- 5
 51 <- 0
 71 <- f7
@@ -42363,6 +45035,8 @@ a2 <- 9a
 b2 <- 31
 42 <- 51
 45 <- 0
+a6 <- 67
+b6 <- 36
 31 <- 5
 51 <- 0
 71 <- f7
@@ -42399,24 +45073,24 @@ b0 <- 31
 r50.00
 setchip(0)
 4c <- 0
-a6 <- e8
-b6 <- 35
-r50.00
-4c <- b
-a6 <- 67
-b6 <- 36
-r50.00
-4c <- 16
 a6 <- 9a
 b6 <- 35
 r50.00
-4c <- 1f
+4c <- b
 a6 <- e8
 b6 <- 35
 r50.00
-4c <- 28
+4c <- 16
 a6 <- 67
 b6 <- 36
+r50.00
+4c <- 1f
+a6 <- 9a
+b6 <- 35
+r50.00
+4c <- 28
+a6 <- e8
+b6 <- 35
 4c <- 30
 r50.00
 4c <- 36
@@ -42463,6 +45137,8 @@ a2 <- 9a
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 67
+b6 <- 36
 31 <- 5
 51 <- 0
 71 <- f7
@@ -42514,6 +45190,8 @@ a2 <- 9a
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 9a
+b6 <- 35
 31 <- 5
 51 <- 0
 71 <- f7
@@ -42533,24 +45211,24 @@ b7 <- 32
 54 <- d
 r50.00
 4c <- 2a
-a6 <- 9a
+a6 <- e8
 b6 <- 35
 r50.00
 4c <- 21
-a6 <- 9a
-b6 <- 35
+a6 <- 67
+b6 <- 36
 r50.00
 4c <- 18
 a6 <- 9a
 b6 <- 35
 r50.00
 4c <- d
-a6 <- 9a
+a6 <- e8
 b6 <- 35
 r50.00
 4c <- 2
-a6 <- 9a
-b6 <- 35
+a6 <- 67
+b6 <- 36
 4c <- 0
 r50.00
 4c <- 0
@@ -42704,9 +45382,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
-b1 <- 1c
-a1 <- 8b
-b1 <- 32
+a1 <- 7a
+b1 <- 35
 r50.00
 setchip(0)
 28 <- 20
@@ -42849,28 +45526,65 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
-b1 <- 1c
+a1 <- 5a
+b1 <- 35
+r50.00
+a1 <- 90
+b1 <- 32
+r50.00
 a1 <- 8b
 b1 <- 32
 r50.00
+a1 <- 8b
+b1 <- 32
 r50.00
+a1 <- 8b
+b1 <- 32
 r50.00
-r50.00
+a1 <- 8b
+b1 <- 32
+setchip(0)
+4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
-r50.00
-4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -42889,7 +45603,11 @@ a2 <- 8b
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 22 <- 41
 42 <- 51
@@ -42908,16 +45626,40 @@ a2 <- 8b
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 5
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 10
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 1a
+setchip(1)
+a1 <- 8b
+b1 <- 32
+setchip(0)
 4c <- 23
 31 <- 5
 51 <- 0
@@ -42938,7 +45680,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2c
 31 <- 5
 51 <- 0
@@ -42959,16 +45705,40 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 33
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 39
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3d
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 8b
+b1 <- 32
+setchip(0)
 4c <- 3e
 2a <- d0
 4a <- c8
@@ -43018,6 +45788,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 8b
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 3a
@@ -43069,30 +45841,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 8b
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 35
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2e
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 26
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 1d
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 13
+setchip(1)
+a1 <- 8b
+b1 <- 32
+setchip(0)
 4c <- 9
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 8b
+b1 <- 32
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -57596,9 +60418,8 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 59
-b1 <- 35
+a1 <- 8
+b1 <- 32
 r50.00
 setchip(0)
 20 <- 20
@@ -57754,37 +60575,84 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 59
-b1 <- 35
+a1 <- 28
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 48
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 68
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 59
 b6 <- 15
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- 88
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- a8
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 72
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 18
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 22
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2b
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 32
 22 <- 41
 42 <- 51
@@ -57803,7 +60671,11 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 38
 22 <- 41
 42 <- 51
@@ -57822,16 +60694,40 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3c
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 36
 31 <- 5
 51 <- 0
@@ -57852,7 +60748,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 30
 31 <- 5
 51 <- 0
@@ -57873,16 +60773,40 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 28
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1f
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 15
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- a
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -57932,6 +60856,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
@@ -57983,30 +60909,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -60189,8 +63165,7 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 23
+a1 <- 8f
 b1 <- 32
 r50.00
 setchip(0)
@@ -60350,32 +63325,71 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
 a1 <- 23
 b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 a6 <- 59
 b6 <- 15
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- a
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 14
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 1e
 22 <- 41
 42 <- 51
@@ -60394,7 +63408,11 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 27
 22 <- 41
 42 <- 51
@@ -60413,16 +63431,40 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2f
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 36
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 3f
 31 <- 5
 51 <- 0
@@ -60443,7 +63485,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3c
 31 <- 5
 51 <- 0
@@ -60464,16 +63510,40 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 38
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 32
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2b
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 23
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 19
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- f
 2a <- d0
 4a <- c8
@@ -60523,6 +63593,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 4
@@ -60574,30 +63646,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -62747,9 +65869,8 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 59
-b1 <- 35
+a1 <- 43
+b1 <- 32
 r50.00
 setchip(0)
 28 <- 20
@@ -62935,37 +66056,84 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 59
-b1 <- 35
+a1 <- 63
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 83
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- a3
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
 a6 <- 59
 b6 <- 15
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- 6d
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 5
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 10
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1a
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 23
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2c
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 33
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 39
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 3d
 22 <- 41
 42 <- 51
@@ -62984,7 +66152,11 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
 22 <- 41
 42 <- 51
@@ -63003,16 +66175,40 @@ a2 <- 59
 b2 <- 2d
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 3a
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 35
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 2e
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 26
 31 <- 5
 51 <- 0
@@ -63033,7 +66229,11 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 1d
 31 <- 5
 51 <- 0
@@ -63054,16 +66254,40 @@ b7 <- 35
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 13
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 9
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -63113,6 +66337,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
@@ -63164,30 +66390,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 59
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 59
+b1 <- 35
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -65340,8 +68616,7 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 23
+a1 <- 8f
 b1 <- 32
 r50.00
 setchip(0)
@@ -65501,32 +68776,71 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
 a1 <- 23
 b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 a6 <- 59
 b6 <- 15
 a6 <- 59
 b6 <- 35
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
 r50.00
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- b
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 16
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 1f
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 28
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 30
 22 <- 41
 42 <- 51
@@ -65545,7 +68859,11 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 36
 22 <- 41
 42 <- 51
@@ -65564,16 +68882,40 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3b
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3f
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3e
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 3c
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 38
 31 <- 5
 51 <- 0
@@ -65594,7 +68936,11 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 32
 31 <- 5
 51 <- 0
@@ -65615,16 +68961,40 @@ b7 <- 32
 54 <- d
 51 <- d
 54 <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2a
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 21
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 18
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- d
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 2
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -65674,6 +69044,8 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
@@ -65725,30 +69097,80 @@ c0 <- 30
 b0 <- 1c
 a0 <- 59
 b0 <- 31
+a1 <- 23
+b1 <- 32
 r50.00
 setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
 r50.00
+setchip(0)
 4c <- 0
+setchip(1)
+a1 <- 23
+b1 <- 32
+setchip(0)
 4c <- 0
 2a <- d0
 4a <- c8
@@ -77182,6 +80604,8 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 8b
+b6 <- 36
 setchip(1)
 20 <- 5
 40 <- 14
@@ -77233,6 +80657,8 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 9a
+b6 <- 39
 setchip(1)
 20 <- 5
 40 <- 14
@@ -77252,6 +80678,10 @@ b0 <- 31
 r50.00
 setchip(0)
 4c <- 0
+a6 <- 23
+b6 <- 36
+r50.00
+4c <- 0
 a6 <- 8b
 b6 <- 36
 r50.00
@@ -77266,10 +80696,6 @@ r50.00
 4c <- 0
 a6 <- 8b
 b6 <- 36
-r50.00
-4c <- 0
-a6 <- 9a
-b6 <- 39
 4c <- 0
 31 <- 5
 51 <- 0
@@ -77339,6 +80765,8 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 9a
+b6 <- 39
 r50.00
 4c <- 0
 22 <- 41
@@ -77358,26 +80786,28 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
+r50.00
+4c <- 0
+a6 <- 8b
+b6 <- 36
+r50.00
+4c <- 0
+a6 <- 9a
+b6 <- 39
 r50.00
 4c <- 0
 a6 <- 23
 b6 <- 36
 r50.00
 4c <- 0
-a6 <- 23
-b6 <- 36
-r50.00
-4c <- 0
-a6 <- 23
-b6 <- 36
-r50.00
-4c <- 0
-a6 <- 23
+a6 <- 8b
 b6 <- 36
 r50.00
 4c <- 5
-a6 <- 23
-b6 <- 36
+a6 <- 9a
+b6 <- 39
 4c <- 10
 r50.00
 4c <- 1a
@@ -77424,6 +80854,8 @@ a2 <- 6d
 b2 <- 31
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 31 <- 5
 51 <- 0
 71 <- f7
@@ -77492,6 +80924,8 @@ a2 <- 6d
 b2 <- 31
 42 <- 51
 45 <- 0
+a6 <- 8b
+b6 <- 36
 31 <- 5
 51 <- 0
 71 <- f7
@@ -77528,20 +80962,20 @@ b0 <- 31
 r50.00
 setchip(0)
 4c <- 3e
-a6 <- 23
-b6 <- 36
+a6 <- 9a
+b6 <- 39
 r50.00
 4c <- 3a
 a6 <- 23
 b6 <- 36
 r50.00
 4c <- 35
-a6 <- 23
+a6 <- 8b
 b6 <- 36
 r50.00
 4c <- 2e
-a6 <- 23
-b6 <- 36
+a6 <- 9a
+b6 <- 39
 r50.00
 4c <- 26
 a6 <- 23
@@ -77592,6 +81026,8 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 8b
+b6 <- 36
 31 <- 5
 51 <- 0
 71 <- f7
@@ -77643,6 +81079,8 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 9a
+b6 <- 39
 31 <- 5
 51 <- 0
 71 <- f7
@@ -77666,19 +81104,19 @@ a6 <- 23
 b6 <- 36
 r50.00
 4c <- 0
-a6 <- 23
+a6 <- 8b
 b6 <- 36
+r50.00
+4c <- 0
+a6 <- 9a
+b6 <- 39
 r50.00
 4c <- 0
 a6 <- 23
 b6 <- 36
 r50.00
 4c <- 0
-a6 <- 23
-b6 <- 36
-r50.00
-4c <- 0
-a6 <- 23
+a6 <- 8b
 b6 <- 36
 4c <- 0
 r50.00
@@ -87160,6 +90598,8 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 8b
+b6 <- 36
 setchip(1)
 20 <- 5
 40 <- 14
@@ -87211,6 +90651,8 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 9a
+b6 <- 39
 setchip(1)
 20 <- 5
 40 <- 14
@@ -87230,6 +90672,10 @@ b0 <- 31
 r50.00
 setchip(0)
 4c <- 0
+a6 <- 23
+b6 <- 36
+r50.00
+4c <- 0
 a6 <- 8b
 b6 <- 36
 r50.00
@@ -87244,79 +90690,77 @@ r50.00
 4c <- 0
 a6 <- 8b
 b6 <- 36
+4c <- 0
+31 <- 5
+51 <- 0
+71 <- f7
+91 <- f3
+f1 <- 4
+34 <- 1
+54 <- 0
+74 <- 55
+94 <- 7
+f4 <- 4
+c7 <- 5
+c7 <- 15
+b7 <- 1c
+a7 <- 6d
+b7 <- 35
+51 <- d
+54 <- d
+51 <- d
+54 <- d
 r50.00
 4c <- 0
+31 <- 5
+51 <- 0
+71 <- f7
+91 <- f3
+f1 <- 4
+34 <- 1
+54 <- 0
+74 <- 55
+94 <- 7
+f4 <- 4
+c7 <- 5
+c7 <- 15
+b7 <- 1c
+a7 <- 6d
+b7 <- 35
+51 <- d
+54 <- d
+51 <- d
+54 <- d
+r50.00
+4c <- 0
+r50.00
+4c <- 0
+r50.00
+4c <- 0
+r50.00
+4c <- 0
+r50.00
+4c <- 0
+4c <- 0
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 6d
+b2 <- 2d
+42 <- 51
+45 <- 0
 a6 <- 9a
 b6 <- 39
-4c <- 0
-31 <- 5
-51 <- 0
-71 <- f7
-91 <- f3
-f1 <- 4
-34 <- 1
-54 <- 0
-74 <- 55
-94 <- 7
-f4 <- 4
-c7 <- 5
-c7 <- 15
-b7 <- 1c
-a7 <- 6d
-b7 <- 35
-51 <- d
-54 <- d
-51 <- d
-54 <- d
-r50.00
-4c <- 0
-31 <- 5
-51 <- 0
-71 <- f7
-91 <- f3
-f1 <- 4
-34 <- 1
-54 <- 0
-74 <- 55
-94 <- 7
-f4 <- 4
-c7 <- 5
-c7 <- 15
-b7 <- 1c
-a7 <- 6d
-b7 <- 35
-51 <- d
-54 <- d
-51 <- d
-54 <- d
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-4c <- 0
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 6d
-b2 <- 2d
-42 <- 51
-45 <- 0
 r50.00
 4c <- 0
 22 <- 41
@@ -87336,26 +90780,28 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 8
-a6 <- 23
+a6 <- 8b
 b6 <- 36
 r50.00
 4c <- 13
-a6 <- 23
-b6 <- 36
+a6 <- 9a
+b6 <- 39
 r50.00
 4c <- 1d
 a6 <- 23
 b6 <- 36
 r50.00
 4c <- 26
-a6 <- 23
+a6 <- 8b
 b6 <- 36
 r50.00
 4c <- 2e
-a6 <- 23
-b6 <- 36
+a6 <- 9a
+b6 <- 39
 4c <- 35
 r50.00
 4c <- 3a
@@ -87402,6 +90848,8 @@ a2 <- 6d
 b2 <- 31
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 31 <- 5
 51 <- 0
 71 <- f7
@@ -87470,6 +90918,8 @@ a2 <- 6d
 b2 <- 31
 42 <- 51
 45 <- 0
+a6 <- 8b
+b6 <- 36
 31 <- 5
 51 <- 0
 71 <- f7
@@ -87506,20 +90956,20 @@ b0 <- 31
 r50.00
 setchip(0)
 4c <- 24
-a6 <- 23
-b6 <- 36
+a6 <- 9a
+b6 <- 39
 r50.00
 4c <- 1a
 a6 <- 23
 b6 <- 36
 r50.00
 4c <- 10
-a6 <- 23
+a6 <- 8b
 b6 <- 36
 r50.00
 4c <- 6
-a6 <- 23
-b6 <- 36
+a6 <- 9a
+b6 <- 39
 r50.00
 4c <- 0
 a6 <- 23
@@ -87570,6 +91020,8 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 8b
+b6 <- 36
 31 <- 5
 51 <- 0
 71 <- f7
@@ -87621,6 +91073,8 @@ a2 <- 6d
 b2 <- 2d
 42 <- 51
 45 <- 0
+a6 <- 9a
+b6 <- 39
 31 <- 5
 51 <- 0
 71 <- f7
@@ -87644,19 +91098,19 @@ a6 <- 23
 b6 <- 36
 r50.00
 4c <- 0
-a6 <- 23
+a6 <- 8b
 b6 <- 36
+r50.00
+4c <- 0
+a6 <- 9a
+b6 <- 39
 r50.00
 4c <- 0
 a6 <- 23
 b6 <- 36
 r50.00
 4c <- 0
-a6 <- 23
-b6 <- 36
-r50.00
-4c <- 0
-a6 <- 23
+a6 <- 8b
 b6 <- 36
 4c <- 0
 r50.00
@@ -89482,9 +92936,8 @@ f0 <- 0
 f3 <- 3
 c6 <- c
 c6 <- 3c
-b6 <- 1c
-a6 <- 5
-b6 <- 36
+a6 <- d0
+b6 <- 35
 31 <- 5
 51 <- 0
 71 <- f7
@@ -89530,9 +92983,8 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
-a1 <- 5
-b1 <- 36
+a1 <- d0
+b1 <- 35
 r50.00
 setchip(0)
 4c <- 3d
@@ -89580,9 +93032,8 @@ f0 <- 0
 f3 <- 3
 c6 <- c
 c6 <- 3c
-b6 <- 1c
-a6 <- 5
-b6 <- 36
+a6 <- d4
+b6 <- 35
 31 <- 5
 51 <- 0
 71 <- f7
@@ -89628,255 +93079,490 @@ e1 <- 0
 e4 <- 3
 c1 <- c
 c1 <- 3c
-b1 <- 1c
+a1 <- d4
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 3f
+a6 <- d8
+b6 <- 35
+setchip(1)
+a1 <- d8
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 3f
+a6 <- dc
+b6 <- 35
+setchip(1)
+a1 <- dc
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 3e
+a6 <- e0
+b6 <- 35
+setchip(1)
+a1 <- e0
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 3a
+a6 <- e4
+b6 <- 35
+setchip(1)
+a1 <- e4
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 35
+a6 <- e8
+b6 <- 35
+setchip(1)
+a1 <- e8
+b1 <- 35
+setchip(0)
+4c <- 2e
+a6 <- ec
+b6 <- 35
+setchip(1)
+a1 <- ec
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 26
+a6 <- f0
+b6 <- 35
+setchip(1)
+a1 <- f0
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 1d
+a6 <- f4
+b6 <- 35
+setchip(1)
+a1 <- f4
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 13
+a6 <- f8
+b6 <- 35
+setchip(1)
+a1 <- f8
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 9
+a6 <- fc
+b6 <- 35
+setchip(1)
+a1 <- fc
+b1 <- 35
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 0
+b6 <- 36
+setchip(1)
+a1 <- 0
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 4
+b6 <- 36
+setchip(1)
+a1 <- 4
+b1 <- 36
+setchip(0)
+4c <- 0
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 59
+b2 <- 2d
+42 <- 51
+45 <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 59
+b2 <- 2d
+42 <- 51
+45 <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+31 <- 5
+51 <- 0
+71 <- f7
+91 <- f3
+f1 <- 4
+34 <- 1
+54 <- 0
+74 <- 55
+94 <- 7
+f4 <- 4
+c7 <- 5
+c7 <- 15
+b7 <- 1c
+a7 <- 59
+b7 <- 35
+51 <- d
+54 <- d
+51 <- d
+54 <- d
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+31 <- 5
+51 <- 0
+71 <- f7
+91 <- f3
+f1 <- 4
+34 <- 1
+54 <- 0
+74 <- 55
+94 <- 7
+f4 <- 4
+c7 <- 5
+c7 <- 15
+b7 <- 1c
+a7 <- 59
+b7 <- 35
+51 <- d
+54 <- d
+51 <- d
+54 <- d
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+setchip(0)
+4c <- 0
+2a <- d0
+4a <- c8
+6a <- 84
+8a <- f2
+ea <- 5
+2d <- 1
+4d <- 0
+6d <- a3
+8d <- 2
+ed <- 4
+c5 <- 8
+c5 <- 28
+b5 <- 1c
+a5 <- 5
+b5 <- 2e
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 59
+b2 <- 31
+42 <- 51
+45 <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+20 <- 5
+40 <- 14
+60 <- f4
+80 <- f6
+e0 <- 4
+23 <- 0
+43 <- 8
+63 <- f5
+83 <- f7
+e3 <- 0
+c0 <- 0
+c0 <- 30
+b0 <- 1c
+a0 <- 59
+b0 <- 31
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+2a <- d0
+4a <- c8
+6a <- 84
+8a <- f2
+ea <- 5
+2d <- 1
+4d <- 0
+6d <- a3
+8d <- 2
+ed <- 4
+c5 <- 8
+c5 <- 28
+b5 <- 1c
+a5 <- 5
+b5 <- 2e
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 59
+b2 <- 31
+42 <- 51
+45 <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+20 <- 5
+40 <- 14
+60 <- f4
+80 <- f6
+e0 <- 4
+23 <- 0
+43 <- 8
+63 <- f5
+83 <- f7
+e3 <- 0
+c0 <- 0
+c0 <- 30
+b0 <- 1c
+a0 <- 59
+b0 <- 31
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 0
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- a
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 14
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 1e
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 27
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+setchip(0)
+4c <- 2f
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 36
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 3b
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+r50.00
+setchip(0)
+4c <- 3e
+a6 <- 5
+b6 <- 36
+setchip(1)
 a1 <- 5
 b1 <- 36
 r50.00
 setchip(0)
 4c <- 3f
-r50.00
-4c <- 3f
-r50.00
-4c <- 3e
-r50.00
-4c <- 3a
-r50.00
-4c <- 35
-4c <- 2e
-r50.00
-4c <- 26
-r50.00
-4c <- 1d
-r50.00
-4c <- 13
-r50.00
-4c <- 9
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-4c <- 0
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 59
-b2 <- 2d
-42 <- 51
-45 <- 0
-r50.00
-4c <- 0
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 59
-b2 <- 2d
-42 <- 51
-45 <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-4c <- 0
-31 <- 5
-51 <- 0
-71 <- f7
-91 <- f3
-f1 <- 4
-34 <- 1
-54 <- 0
-74 <- 55
-94 <- 7
-f4 <- 4
-c7 <- 5
-c7 <- 15
-b7 <- 1c
-a7 <- 59
-b7 <- 35
-51 <- d
-54 <- d
-51 <- d
-54 <- d
-r50.00
-4c <- 0
-31 <- 5
-51 <- 0
-71 <- f7
-91 <- f3
-f1 <- 4
-34 <- 1
-54 <- 0
-74 <- 55
-94 <- 7
-f4 <- 4
-c7 <- 5
-c7 <- 15
-b7 <- 1c
-a7 <- 59
-b7 <- 35
-51 <- d
-54 <- d
-51 <- d
-54 <- d
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-r50.00
-4c <- 0
-4c <- 0
-2a <- d0
-4a <- c8
-6a <- 84
-8a <- f2
-ea <- 5
-2d <- 1
-4d <- 0
-6d <- a3
-8d <- 2
-ed <- 4
-c5 <- 8
-c5 <- 28
-b5 <- 1c
-a5 <- 5
-b5 <- 2e
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 59
-b2 <- 31
-42 <- 51
-45 <- 0
+a6 <- 5
+b6 <- 36
 setchip(1)
-20 <- 5
-40 <- 14
-60 <- f4
-80 <- f6
-e0 <- 4
-23 <- 0
-43 <- 8
-63 <- f5
-83 <- f7
-e3 <- 0
-c0 <- 0
-c0 <- 30
-b0 <- 1c
-a0 <- 59
-b0 <- 31
+a1 <- 5
+b1 <- 36
 r50.00
 setchip(0)
-4c <- 0
-2a <- d0
-4a <- c8
-6a <- 84
-8a <- f2
-ea <- 5
-2d <- 1
-4d <- 0
-6d <- a3
-8d <- 2
-ed <- 4
-c5 <- 8
-c5 <- 28
-b5 <- 1c
-a5 <- 5
-b5 <- 2e
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 59
-b2 <- 31
-42 <- 51
-45 <- 0
+4c <- 3f
+a6 <- 5
+b6 <- 36
 setchip(1)
-20 <- 5
-40 <- 14
-60 <- f4
-80 <- f6
-e0 <- 4
-23 <- 0
-43 <- 8
-63 <- f5
-83 <- f7
-e3 <- 0
-c0 <- 0
-c0 <- 30
-b0 <- 1c
-a0 <- 59
-b0 <- 31
+a1 <- 5
+b1 <- 36
 r50.00
 setchip(0)
-4c <- 0
-r50.00
-4c <- a
-r50.00
-4c <- 14
-r50.00
-4c <- 1e
-r50.00
-4c <- 27
-4c <- 2f
-r50.00
-4c <- 36
-r50.00
-4c <- 3b
-r50.00
-4c <- 3e
-r50.00
-4c <- 3f
-r50.00
-4c <- 3f
-r50.00
 4c <- 3c
+a6 <- 5
+b6 <- 36
+setchip(1)
+a1 <- 5
+b1 <- 36
+setchip(0)
 4c <- 38
 2a <- d0
 4a <- c8
@@ -96363,11 +100049,8 @@ f0 <- 0
 f3 <- 3
 c6 <- c
 c6 <- 3c
-b6 <- 1c
-a6 <- 23
-b6 <- 36
-50 <- 15
-53 <- 1
+a6 <- 7a
+b6 <- 39
 r50.00
 4c <- 13
 22 <- 41
@@ -96399,34 +100082,55 @@ f0 <- 0
 f3 <- 3
 c6 <- c
 c6 <- 3c
-b6 <- 1c
-a6 <- 23
-b6 <- 36
-50 <- 15
-53 <- 1
+a6 <- 5a
+b6 <- 39
 r50.00
 4c <- 1d
+a6 <- 90
+b6 <- 36
 r50.00
 4c <- 26
+a6 <- 70
+b6 <- 36
 r50.00
 4c <- 2e
+a6 <- 50
+b6 <- 36
 r50.00
 4c <- 35
+a6 <- 30
+b6 <- 36
 r50.00
 4c <- 3a
+a6 <- 23
+b6 <- 36
 4c <- 3d
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3f
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3f
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3d
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 39
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 33
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 2c
+a6 <- 23
+b6 <- 36
 4c <- 24
 2a <- d0
 4a <- c8
@@ -96460,6 +100164,8 @@ a2 <- 23
 b2 <- 2e
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 1a
 2a <- d0
@@ -96494,29 +100200,55 @@ a2 <- 23
 b2 <- 2e
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 10
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 6
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
 2a <- d0
 4a <- c8
@@ -96550,6 +100282,8 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
 2a <- d0
@@ -96584,29 +100318,55 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 2
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- d
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 17
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 21
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 2a
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 31
+a6 <- 23
+b6 <- 36
 4c <- 37
 2a <- d0
 4a <- c8
@@ -96640,6 +100400,8 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3c
 2a <- d0
@@ -96674,29 +100436,55 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3e
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3f
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3e
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3b
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 37
+a6 <- 23
+b6 <- 36
 4c <- 31
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 29
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 20
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 16
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- c
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 1
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
 22 <- 41
 42 <- 51
@@ -96715,6 +100503,8 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
 22 <- 41
@@ -96734,16 +100524,28 @@ a2 <- 23
 b2 <- 2a
 42 <- 51
 45 <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
 r50.00
 4c <- 0
@@ -98264,11 +102066,8 @@ f0 <- 0
 f3 <- 3
 c6 <- c
 c6 <- 3c
-b6 <- 1c
-a6 <- 23
-b6 <- 36
-50 <- 15
-53 <- 1
+a6 <- 7a
+b6 <- 39
 r50.00
 4c <- 27
 30 <- c0
@@ -98283,125 +102082,244 @@ f0 <- 0
 f3 <- 3
 c6 <- c
 c6 <- 3c
-b6 <- 1c
-a6 <- 23
-b6 <- 36
-50 <- 15
-53 <- 1
+a6 <- 5a
+b6 <- 39
 r50.00
 4c <- 2f
+a6 <- 90
+b6 <- 36
 r50.00
 4c <- 36
+a6 <- 70
+b6 <- 36
 r50.00
 4c <- 3b
+a6 <- 50
+b6 <- 36
 r50.00
 4c <- 3e
+a6 <- 30
+b6 <- 36
 r50.00
 4c <- 3f
+a6 <- 23
+b6 <- 36
 4c <- 3f
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3c
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 38
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 32
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 2b
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 23
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 19
+a6 <- 23
+b6 <- 36
 4c <- f
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 4
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3
+a6 <- 23
+b6 <- 36
 4c <- e
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 18
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 22
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 2b
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 32
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 38
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3c
+a6 <- 23
+b6 <- 36
 4c <- 3f
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3f
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3e
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3b
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 36
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 30
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 28
+a6 <- 23
+b6 <- 36
 4c <- 1f
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 15
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- a
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
 r50.00
 4c <- 0
@@ -99568,11 +103486,8 @@ f0 <- 0
 f3 <- 3
 c6 <- c
 c6 <- 3c
-b6 <- 1c
-a6 <- 23
-b6 <- 36
-50 <- 15
-53 <- 1
+a6 <- 7a
+b6 <- 39
 r50.00
 4c <- 36
 30 <- c0
@@ -99587,125 +103502,244 @@ f0 <- 0
 f3 <- 3
 c6 <- c
 c6 <- 3c
-b6 <- 1c
-a6 <- 23
-b6 <- 36
-50 <- 15
-53 <- 1
+a6 <- 5a
+b6 <- 39
 r50.00
 4c <- 3b
+a6 <- 90
+b6 <- 36
 r50.00
 4c <- 3e
+a6 <- 70
+b6 <- 36
 r50.00
 4c <- 3f
+a6 <- 50
+b6 <- 36
 r50.00
 4c <- 3e
+a6 <- 30
+b6 <- 36
 r50.00
 4c <- 3c
+a6 <- 23
+b6 <- 36
 4c <- 38
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 32
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 2a
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 21
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 18
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- d
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 2
+a6 <- 23
+b6 <- 36
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 5
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 10
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 1a
+a6 <- 23
+b6 <- 36
 4c <- 23
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 2c
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 33
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 39
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3d
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3f
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3f
+a6 <- 23
+b6 <- 36
 4c <- 3e
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 3a
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 35
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 2e
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 26
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 1d
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 13
+a6 <- 23
+b6 <- 36
 4c <- 9
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 r50.00
 4c <- 0
+a6 <- 23
+b6 <- 36
 4c <- 0
 r50.00
 4c <- 0
@@ -116525,6 +120559,8 @@ r50.00
 r50.00
 48 <- 20
 4b <- c
+a3 <- 79
+b3 <- 35
 32 <- 0
 52 <- a
 72 <- a8
@@ -116564,617 +120600,627 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a3 <- 99
+b3 <- 35
+32 <- 0
+52 <- a
+72 <- a8
+92 <- 4b
+f2 <- 0
+35 <- 0
+55 <- 0
+75 <- a8
+95 <- 6
+f5 <- 0
+c8 <- 8
+c8 <- 28
+b8 <- 1c
+a8 <- 59
+b8 <- 31
+52 <- a
+55 <- 0
+52 <- a
+55 <- 0
+setchip(1)
+48 <- 17
+4b <- d
+20 <- 5
+40 <- 14
+60 <- f4
+80 <- f6
+e0 <- 4
+23 <- 0
+43 <- 8
+63 <- f5
+83 <- f7
+e3 <- 0
+c0 <- 0
+c0 <- 30
+b0 <- 1c
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+a3 <- b9
+b3 <- 35
+r50.00
+a3 <- d9
+b3 <- 35
+r50.00
+a3 <- f9
+b3 <- 35
+r50.00
+a3 <- 19
+b3 <- 36
+r50.00
+a3 <- 39
+b3 <- 36
+28 <- c0
+48 <- 14
+68 <- f3
+88 <- 5
+e8 <- 0
+2b <- 40
+4b <- 0
+6b <- f1
+8b <- f7
+eb <- 3
+c3 <- c
+c3 <- 2c
+b3 <- 1c
+a3 <- 9a
+b3 <- 35
+48 <- 20
+4b <- c
+48 <- 21
+4b <- d
+48 <- 20
+4b <- c
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 23
+b2 <- 2a
+42 <- 51
+45 <- 0
+32 <- 0
+52 <- a
+72 <- a8
+92 <- 4b
+f2 <- 0
+35 <- 0
+55 <- 0
+75 <- a8
+95 <- 6
+f5 <- 0
+c8 <- 8
+c8 <- 28
+b8 <- 1c
+a8 <- 59
+b8 <- 31
+52 <- a
+55 <- 0
+setchip(1)
+48 <- a
+4b <- 0
+20 <- 5
+40 <- 14
+60 <- f4
+80 <- f6
+e0 <- 4
+23 <- 0
+43 <- 8
+63 <- f5
+83 <- f7
+e3 <- 0
+c0 <- 0
+c0 <- 30
+b0 <- 1c
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+28 <- c0
+48 <- 14
+68 <- f3
+88 <- 5
+e8 <- 0
+2b <- 40
+4b <- 0
+6b <- f1
+8b <- f7
+eb <- 3
+c3 <- c
+c3 <- 2c
+b3 <- 1c
+a3 <- 9a
+b3 <- 35
+48 <- 20
+4b <- c
+48 <- 21
+4b <- d
+48 <- 20
+4b <- c
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 23
+b2 <- 2a
+42 <- 51
+45 <- 0
+32 <- 0
+52 <- a
+72 <- a8
+92 <- 4b
+f2 <- 0
+35 <- 0
+55 <- 0
+75 <- a8
+95 <- 6
+f5 <- 0
+c8 <- 8
+c8 <- 28
+b8 <- 1c
+a8 <- 59
+b8 <- 31
+52 <- a
+55 <- 0
+setchip(1)
+48 <- a
+4b <- 0
+20 <- 5
+40 <- 14
+60 <- f4
+80 <- f6
+e0 <- 4
+23 <- 0
+43 <- 8
+63 <- f5
+83 <- f7
+e3 <- 0
+c0 <- 0
+c0 <- 30
+b0 <- 1c
+a0 <- 59
+b0 <- 31
+r50.00
+r50.00
+r50.00
+r50.00
+r50.00
+setchip(0)
+48 <- 20
+4b <- c
+r50.00
+48 <- 20
+4b <- c
+r50.00
+r50.00
+r50.00
+r50.00
+r50.00
+48 <- 20
+4b <- c
+48 <- 20
+4b <- c
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 23
+b2 <- 2a
+42 <- 51
+45 <- 0
+32 <- 0
+52 <- a
+72 <- a8
+92 <- 4b
+f2 <- 0
+35 <- 0
+55 <- 0
+75 <- a8
+95 <- 6
+f5 <- 0
+c8 <- 8
+c8 <- 28
+b8 <- 1c
+a8 <- 59
+b8 <- 31
+52 <- a
+55 <- 0
+setchip(1)
+48 <- 17
+4b <- d
+20 <- 5
+40 <- 14
+60 <- f4
+80 <- f6
+e0 <- 4
+23 <- 0
+43 <- 8
+63 <- f5
+83 <- f7
+e3 <- 0
+c0 <- 0
+c0 <- 30
+b0 <- 1c
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+48 <- 20
+4b <- c
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 23
+b2 <- 2a
+42 <- 51
+45 <- 0
+32 <- 0
+52 <- a
+72 <- a8
+92 <- 4b
+f2 <- 0
+35 <- 0
+55 <- 0
+75 <- a8
+95 <- 6
+f5 <- 0
+c8 <- 8
+c8 <- 28
+b8 <- 1c
+a8 <- 59
+b8 <- 31
+52 <- a
+55 <- 0
+setchip(1)
+48 <- 17
+4b <- d
+20 <- 5
+40 <- 14
+60 <- f4
+80 <- f6
+e0 <- 4
+23 <- 0
+43 <- 8
+63 <- f5
+83 <- f7
+e3 <- 0
+c0 <- 0
+c0 <- 30
+b0 <- 1c
+a0 <- 59
+b0 <- 31
+r50.00
+r50.00
+r50.00
+r50.00
+r50.00
+setchip(0)
+48 <- 20
+4b <- c
+48 <- 20
+4b <- c
+r50.00
+48 <- 20
+4b <- c
+r50.00
+r50.00
+r50.00
+r50.00
+r50.00
+48 <- 20
+4b <- c
+48 <- 20
+4b <- c
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 23
+b2 <- 2e
+42 <- 51
+45 <- 0
+32 <- 0
+52 <- a
+72 <- a8
+92 <- 4b
+f2 <- 0
+35 <- 0
+55 <- 0
+75 <- a8
+95 <- 6
+f5 <- 0
+c8 <- 8
+c8 <- 28
+b8 <- 1c
+a8 <- 59
+b8 <- 31
+52 <- a
+55 <- 0
+setchip(1)
+48 <- a
+4b <- 0
+20 <- 5
+40 <- 14
+60 <- f4
+80 <- f6
+e0 <- 4
+23 <- 0
+43 <- 8
+63 <- f5
+83 <- f7
+e3 <- 0
+c0 <- 0
+c0 <- 30
+b0 <- 1c
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+48 <- 20
+4b <- c
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 23
+b2 <- 2e
+42 <- 51
+45 <- 0
+32 <- 0
+52 <- a
+72 <- a8
+92 <- 4b
+f2 <- 0
+35 <- 0
+55 <- 0
+75 <- a8
+95 <- 6
+f5 <- 0
+c8 <- 8
+c8 <- 28
+b8 <- 1c
+a8 <- 59
+b8 <- 31
+52 <- a
+55 <- 0
+setchip(1)
+48 <- a
+4b <- 0
+20 <- 5
+40 <- 14
+60 <- f4
+80 <- f6
+e0 <- 4
+23 <- 0
+43 <- 8
+63 <- f5
+83 <- f7
+e3 <- 0
+c0 <- 0
+c0 <- 30
+b0 <- 1c
+a0 <- 59
+b0 <- 31
+r50.00
+r50.00
+r50.00
+r50.00
+r50.00
+setchip(0)
+48 <- 20
+4b <- c
+48 <- 20
+4b <- c
+r50.00
+48 <- 20
+4b <- c
+r50.00
+r50.00
+r50.00
+r50.00
+r50.00
+48 <- 20
+4b <- c
+48 <- 20
+4b <- c
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 23
+b2 <- 2a
+42 <- 51
+45 <- 0
+a8 <- 59
+b8 <- 11
+a8 <- 59
+b8 <- 31
+setchip(1)
+48 <- 17
+4b <- d
+a0 <- 59
+b0 <- 11
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+48 <- 20
+4b <- c
+22 <- 41
+42 <- 51
+62 <- f5
+82 <- ff
+e2 <- 4
+25 <- 0
+45 <- 0
+65 <- f3
+85 <- 15
+e5 <- 4
+c2 <- a
+c2 <- 1a
+b2 <- 1c
+a2 <- 23
+b2 <- 2a
+42 <- 51
+45 <- 0
+a8 <- 59
+b8 <- 11
+a8 <- 59
+b8 <- 31
+setchip(1)
+48 <- 17
+4b <- d
+a0 <- 59
+b0 <- 11
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+a8 <- 59
+b8 <- 11
+a8 <- 59
+b8 <- 31
+setchip(1)
+a0 <- 59
+b0 <- 11
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+a8 <- 59
+b8 <- 11
+a8 <- 59
+b8 <- 31
+setchip(1)
+a0 <- 59
+b0 <- 11
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+a8 <- 59
+b8 <- 11
+a8 <- 59
+b8 <- 31
+setchip(1)
+a0 <- 59
+b0 <- 11
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+a8 <- 59
+b8 <- 11
+a8 <- 59
+b8 <- 31
+setchip(1)
+a0 <- 59
+b0 <- 11
+a0 <- 59
+b0 <- 31
+r50.00
+setchip(0)
+48 <- 20
+4b <- c
+a8 <- 59
+b8 <- 11
+a8 <- 59
+b8 <- 31
+setchip(1)
+a0 <- 59
+b0 <- 11
+a0 <- 59
+b0 <- 31
+setchip(0)
+a3 <- ba
+b3 <- 35
+r50.00
+a3 <- da
+b3 <- 35
+r50.00
+a3 <- fa
+b3 <- 35
+r50.00
+a3 <- 1a
+b3 <- 36
+r50.00
+a3 <- 3a
+b3 <- 36
+r50.00
 a3 <- 5a
-b3 <- 35
-32 <- 0
-52 <- a
-72 <- a8
-92 <- 4b
-f2 <- 0
-35 <- 0
-55 <- 0
-75 <- a8
-95 <- 6
-f5 <- 0
-c8 <- 8
-c8 <- 28
-b8 <- 1c
-a8 <- 59
-b8 <- 31
-52 <- a
-55 <- 0
-52 <- a
-55 <- 0
-setchip(1)
-48 <- 17
-4b <- d
-20 <- 5
-40 <- 14
-60 <- f4
-80 <- f6
-e0 <- 4
-23 <- 0
-43 <- 8
-63 <- f5
-83 <- f7
-e3 <- 0
-c0 <- 0
-c0 <- 30
-b0 <- 1c
-a0 <- 59
-b0 <- 31
+b3 <- 36
 r50.00
-r50.00
-setchip(0)
-a3 <- 5b
-b3 <- 35
-r50.00
-a3 <- 5c
-b3 <- 35
-r50.00
-r50.00
-a3 <- 5d
-b3 <- 35
-28 <- c0
-48 <- 14
-68 <- f3
-88 <- 5
-e8 <- 0
-2b <- 40
-4b <- 0
-6b <- f1
-8b <- f7
-eb <- 3
-c3 <- c
-c3 <- 2c
-b3 <- 1c
-a3 <- 9a
-b3 <- 35
-48 <- 20
-4b <- c
-48 <- 21
-4b <- d
-48 <- 20
-4b <- c
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 23
-b2 <- 2a
-42 <- 51
-45 <- 0
-32 <- 0
-52 <- a
-72 <- a8
-92 <- 4b
-f2 <- 0
-35 <- 0
-55 <- 0
-75 <- a8
-95 <- 6
-f5 <- 0
-c8 <- 8
-c8 <- 28
-b8 <- 1c
-a8 <- 59
-b8 <- 31
-52 <- a
-55 <- 0
-setchip(1)
-48 <- a
-4b <- 0
-20 <- 5
-40 <- 14
-60 <- f4
-80 <- f6
-e0 <- 4
-23 <- 0
-43 <- 8
-63 <- f5
-83 <- f7
-e3 <- 0
-c0 <- 0
-c0 <- 30
-b0 <- 1c
-a0 <- 59
-b0 <- 31
-r50.00
-setchip(0)
-28 <- c0
-48 <- 14
-68 <- f3
-88 <- 5
-e8 <- 0
-2b <- 40
-4b <- 0
-6b <- f1
-8b <- f7
-eb <- 3
-c3 <- c
-c3 <- 2c
-b3 <- 1c
-a3 <- 9a
-b3 <- 35
-48 <- 20
-4b <- c
-48 <- 21
-4b <- d
-48 <- 20
-4b <- c
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 23
-b2 <- 2a
-42 <- 51
-45 <- 0
-32 <- 0
-52 <- a
-72 <- a8
-92 <- 4b
-f2 <- 0
-35 <- 0
-55 <- 0
-75 <- a8
-95 <- 6
-f5 <- 0
-c8 <- 8
-c8 <- 28
-b8 <- 1c
-a8 <- 59
-b8 <- 31
-52 <- a
-55 <- 0
-setchip(1)
-48 <- a
-4b <- 0
-20 <- 5
-40 <- 14
-60 <- f4
-80 <- f6
-e0 <- 4
-23 <- 0
-43 <- 8
-63 <- f5
-83 <- f7
-e3 <- 0
-c0 <- 0
-c0 <- 30
-b0 <- 1c
-a0 <- 59
-b0 <- 31
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-setchip(0)
-48 <- 20
-4b <- c
-r50.00
-48 <- 20
-4b <- c
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-48 <- 20
-4b <- c
-48 <- 20
-4b <- c
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 23
-b2 <- 2a
-42 <- 51
-45 <- 0
-32 <- 0
-52 <- a
-72 <- a8
-92 <- 4b
-f2 <- 0
-35 <- 0
-55 <- 0
-75 <- a8
-95 <- 6
-f5 <- 0
-c8 <- 8
-c8 <- 28
-b8 <- 1c
-a8 <- 59
-b8 <- 31
-52 <- a
-55 <- 0
-setchip(1)
-48 <- 17
-4b <- d
-20 <- 5
-40 <- 14
-60 <- f4
-80 <- f6
-e0 <- 4
-23 <- 0
-43 <- 8
-63 <- f5
-83 <- f7
-e3 <- 0
-c0 <- 0
-c0 <- 30
-b0 <- 1c
-a0 <- 59
-b0 <- 31
-r50.00
-setchip(0)
-48 <- 20
-4b <- c
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 23
-b2 <- 2a
-42 <- 51
-45 <- 0
-32 <- 0
-52 <- a
-72 <- a8
-92 <- 4b
-f2 <- 0
-35 <- 0
-55 <- 0
-75 <- a8
-95 <- 6
-f5 <- 0
-c8 <- 8
-c8 <- 28
-b8 <- 1c
-a8 <- 59
-b8 <- 31
-52 <- a
-55 <- 0
-setchip(1)
-48 <- 17
-4b <- d
-20 <- 5
-40 <- 14
-60 <- f4
-80 <- f6
-e0 <- 4
-23 <- 0
-43 <- 8
-63 <- f5
-83 <- f7
-e3 <- 0
-c0 <- 0
-c0 <- 30
-b0 <- 1c
-a0 <- 59
-b0 <- 31
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-setchip(0)
-48 <- 20
-4b <- c
-48 <- 20
-4b <- c
-r50.00
-48 <- 20
-4b <- c
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-48 <- 20
-4b <- c
-48 <- 20
-4b <- c
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 23
-b2 <- 2e
-42 <- 51
-45 <- 0
-32 <- 0
-52 <- a
-72 <- a8
-92 <- 4b
-f2 <- 0
-35 <- 0
-55 <- 0
-75 <- a8
-95 <- 6
-f5 <- 0
-c8 <- 8
-c8 <- 28
-b8 <- 1c
-a8 <- 59
-b8 <- 31
-52 <- a
-55 <- 0
-setchip(1)
-48 <- a
-4b <- 0
-20 <- 5
-40 <- 14
-60 <- f4
-80 <- f6
-e0 <- 4
-23 <- 0
-43 <- 8
-63 <- f5
-83 <- f7
-e3 <- 0
-c0 <- 0
-c0 <- 30
-b0 <- 1c
-a0 <- 59
-b0 <- 31
-r50.00
-setchip(0)
-48 <- 20
-4b <- c
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 23
-b2 <- 2e
-42 <- 51
-45 <- 0
-32 <- 0
-52 <- a
-72 <- a8
-92 <- 4b
-f2 <- 0
-35 <- 0
-55 <- 0
-75 <- a8
-95 <- 6
-f5 <- 0
-c8 <- 8
-c8 <- 28
-b8 <- 1c
-a8 <- 59
-b8 <- 31
-52 <- a
-55 <- 0
-setchip(1)
-48 <- a
-4b <- 0
-20 <- 5
-40 <- 14
-60 <- f4
-80 <- f6
-e0 <- 4
-23 <- 0
-43 <- 8
-63 <- f5
-83 <- f7
-e3 <- 0
-c0 <- 0
-c0 <- 30
-b0 <- 1c
-a0 <- 59
-b0 <- 31
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-setchip(0)
-48 <- 20
-4b <- c
-48 <- 20
-4b <- c
-r50.00
-48 <- 20
-4b <- c
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-48 <- 20
-4b <- c
-48 <- 20
-4b <- c
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 23
-b2 <- 2a
-42 <- 51
-45 <- 0
-a8 <- 59
-b8 <- 11
-a8 <- 59
-b8 <- 31
-setchip(1)
-48 <- 17
-4b <- d
-a0 <- 59
-b0 <- 11
-a0 <- 59
-b0 <- 31
-r50.00
-setchip(0)
-48 <- 20
-4b <- c
-22 <- 41
-42 <- 51
-62 <- f5
-82 <- ff
-e2 <- 4
-25 <- 0
-45 <- 0
-65 <- f3
-85 <- 15
-e5 <- 4
-c2 <- a
-c2 <- 1a
-b2 <- 1c
-a2 <- 23
-b2 <- 2a
-42 <- 51
-45 <- 0
-a8 <- 59
-b8 <- 11
-a8 <- 59
-b8 <- 31
-setchip(1)
-48 <- 17
-4b <- d
-a0 <- 59
-b0 <- 11
-a0 <- 59
-b0 <- 31
-r50.00
-setchip(0)
-a8 <- 59
-b8 <- 11
-a8 <- 59
-b8 <- 31
-setchip(1)
-a0 <- 59
-b0 <- 11
-a0 <- 59
-b0 <- 31
-r50.00
-setchip(0)
-a8 <- 59
-b8 <- 11
-a8 <- 59
-b8 <- 31
-setchip(1)
-a0 <- 59
-b0 <- 11
-a0 <- 59
-b0 <- 31
-r50.00
-setchip(0)
-a8 <- 59
-b8 <- 11
-a8 <- 59
-b8 <- 31
-setchip(1)
-a0 <- 59
-b0 <- 11
-a0 <- 59
-b0 <- 31
-r50.00
-setchip(0)
-a8 <- 59
-b8 <- 11
-a8 <- 59
-b8 <- 31
-setchip(1)
-a0 <- 59
-b0 <- 11
-a0 <- 59
-b0 <- 31
-r50.00
-setchip(0)
-48 <- 20
-4b <- c
-a8 <- 59
-b8 <- 11
-a8 <- 59
-b8 <- 31
-setchip(1)
-a0 <- 59
-b0 <- 11
-a0 <- 59
-b0 <- 31
-setchip(0)
-a3 <- 9b
-b3 <- 35
-r50.00
-r50.00
-a3 <- 9c
-b3 <- 35
-r50.00
-a3 <- 9d
-b3 <- 35
-r50.00
-r50.00
-a3 <- 9e
-b3 <- 35
-r50.00
+a3 <- 7a
+b3 <- 36
 28 <- c0
 48 <- 14
 68 <- f3
@@ -124455,11 +128501,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
 a0 <- 23
 b0 <- 32
-40 <- 1e
-43 <- 1
 22 <- 41
 42 <- 51
 62 <- f5
@@ -124526,11 +128569,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
 a0 <- 23
 b0 <- 32
-40 <- 1e
-43 <- 1
 22 <- 41
 42 <- 51
 62 <- f5
@@ -124584,17 +128624,43 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+a0 <- 23
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -124649,6 +128715,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 23
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -124702,11 +128770,21 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -124719,11 +128797,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 67
+a0 <- 33
 b0 <- 32
-40 <- 1e
-43 <- 1
 r50.00
 20 <- e1
 40 <- 1d
@@ -124737,16 +128812,25 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
+a0 <- 43
+b0 <- 32
+r50.00
+a0 <- 53
+b0 <- 32
+r50.00
+a0 <- 63
+b0 <- 32
+r50.00
 a0 <- 67
 b0 <- 32
-40 <- 1e
-43 <- 1
 r50.00
+a0 <- 67
+b0 <- 32
 r50.00
-r50.00
-r50.00
-r50.00
+a0 <- 67
+b0 <- 32
+a0 <- 67
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -124801,6 +128885,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 67
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -124854,17 +128940,41 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -124877,11 +128987,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 59
-b0 <- 35
-40 <- 1e
-43 <- 1
+a0 <- 77
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -124924,11 +129031,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 59
-b0 <- 35
-40 <- 1e
-43 <- 1
+a0 <- 87
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -124959,6 +129063,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 97
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -124970,6 +129076,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- a7
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -124981,6 +129089,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 61
+b0 <- 35
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -124992,6 +129102,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 59
+b0 <- 35
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -125003,6 +129115,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 59
+b0 <- 35
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -125012,13 +129126,27 @@ a0 <- 59
 b0 <- 11
 a0 <- 59
 b0 <- 31
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -128989,11 +133117,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
 a0 <- 23
 b0 <- 32
-40 <- 1e
-43 <- 1
 22 <- 41
 42 <- 51
 62 <- f5
@@ -129060,11 +133185,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
 a0 <- 23
 b0 <- 32
-40 <- 1e
-43 <- 1
 22 <- 41
 42 <- 51
 62 <- f5
@@ -129118,17 +133240,43 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+a0 <- 23
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -129183,6 +133331,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 23
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -129236,11 +133386,21 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
+r50.00
+a0 <- 23
+b0 <- 32
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -129253,11 +133413,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 67
+a0 <- 33
 b0 <- 32
-40 <- 1e
-43 <- 1
 r50.00
 20 <- e1
 40 <- 1d
@@ -129271,16 +133428,25 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
+a0 <- 43
+b0 <- 32
+r50.00
+a0 <- 53
+b0 <- 32
+r50.00
+a0 <- 63
+b0 <- 32
+r50.00
 a0 <- 67
 b0 <- 32
-40 <- 1e
-43 <- 1
 r50.00
+a0 <- 67
+b0 <- 32
 r50.00
-r50.00
-r50.00
-r50.00
+a0 <- 67
+b0 <- 32
+a0 <- 67
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -129335,6 +133501,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 67
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -129388,17 +133556,41 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
+r50.00
+a0 <- 67
+b0 <- 32
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -129411,11 +133603,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 59
-b0 <- 35
-40 <- 1e
-43 <- 1
+a0 <- 77
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -129458,11 +133647,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 59
-b0 <- 35
-40 <- 1e
-43 <- 1
+a0 <- 87
+b0 <- 32
 22 <- 41
 42 <- 51
 62 <- f5
@@ -129493,6 +133679,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 97
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -129504,6 +133692,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- a7
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -129515,6 +133705,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 61
+b0 <- 35
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -129526,6 +133718,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 59
+b0 <- 35
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -129537,6 +133731,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 59
+b0 <- 35
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -129546,13 +133742,27 @@ a0 <- 59
 b0 <- 11
 a0 <- 59
 b0 <- 31
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
+r50.00
+a0 <- 59
+b0 <- 35
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -134051,11 +138261,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
 a0 <- 9a
 b0 <- 31
-40 <- 1e
-43 <- 1
 2a <- d0
 4a <- c8
 6a <- 84
@@ -134139,11 +138346,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
 a0 <- 9a
 b0 <- 31
-40 <- 1e
-43 <- 1
 2a <- d0
 4a <- c8
 6a <- 84
@@ -134214,17 +138418,43 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+a0 <- 9a
+b0 <- 31
 22 <- 41
 42 <- 51
 62 <- f5
@@ -134279,6 +138509,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 9a
+b0 <- 31
 22 <- 41
 42 <- 51
 62 <- f5
@@ -134332,11 +138564,21 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -134349,11 +138591,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- cc
+a0 <- aa
 b0 <- 31
-40 <- 1e
-43 <- 1
 r50.00
 20 <- e1
 40 <- 1d
@@ -134367,16 +138606,25 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
+a0 <- ba
+b0 <- 31
+r50.00
+a0 <- ca
+b0 <- 31
+r50.00
 a0 <- cc
 b0 <- 31
-40 <- 1e
-43 <- 1
 r50.00
+a0 <- cc
+b0 <- 31
 r50.00
+a0 <- cc
+b0 <- 31
 r50.00
-r50.00
-r50.00
+a0 <- cc
+b0 <- 31
+a0 <- cc
+b0 <- 31
 2a <- d0
 4a <- c8
 6a <- 84
@@ -134448,6 +138696,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- cc
+b0 <- 31
 2a <- d0
 4a <- c8
 6a <- 84
@@ -134518,17 +138768,41 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -134541,11 +138815,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 5
-b0 <- 32
-40 <- 1e
-43 <- 1
+a0 <- dc
+b0 <- 31
 2a <- d0
 4a <- c8
 6a <- 84
@@ -134605,11 +138876,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 5
-b0 <- 32
-40 <- 1e
-43 <- 1
+a0 <- ec
+b0 <- 31
 2a <- d0
 4a <- c8
 6a <- 84
@@ -134657,6 +138925,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- fc
+b0 <- 31
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -134668,6 +138938,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -134679,6 +138951,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -134690,6 +138964,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -134701,6 +138977,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -134710,13 +138988,27 @@ a0 <- 59
 b0 <- 11
 a0 <- 59
 b0 <- 31
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -139377,11 +143669,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
 a0 <- 9a
 b0 <- 31
-40 <- 1e
-43 <- 1
 2a <- d0
 4a <- c8
 6a <- 84
@@ -139465,11 +143754,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
 a0 <- 9a
 b0 <- 31
-40 <- 1e
-43 <- 1
 2a <- d0
 4a <- c8
 6a <- 84
@@ -139540,17 +143826,43 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+a0 <- 9a
+b0 <- 31
 22 <- 41
 42 <- 51
 62 <- f5
@@ -139605,6 +143917,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 9a
+b0 <- 31
 22 <- 41
 42 <- 51
 62 <- f5
@@ -139658,11 +143972,21 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
+r50.00
+a0 <- 9a
+b0 <- 31
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -139675,11 +143999,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- cc
+a0 <- aa
 b0 <- 31
-40 <- 1e
-43 <- 1
 r50.00
 20 <- e1
 40 <- 1d
@@ -139693,16 +144014,25 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
+a0 <- ba
+b0 <- 31
+r50.00
+a0 <- ca
+b0 <- 31
+r50.00
 a0 <- cc
 b0 <- 31
-40 <- 1e
-43 <- 1
 r50.00
+a0 <- cc
+b0 <- 31
 r50.00
+a0 <- cc
+b0 <- 31
 r50.00
-r50.00
-r50.00
+a0 <- cc
+b0 <- 31
+a0 <- cc
+b0 <- 31
 2a <- d0
 4a <- c8
 6a <- 84
@@ -139774,6 +144104,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- cc
+b0 <- 31
 2a <- d0
 4a <- c8
 6a <- 84
@@ -139844,17 +144176,41 @@ b0 <- 1c
 a0 <- 59
 b0 <- 31
 r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
+r50.00
+a0 <- cc
+b0 <- 31
 20 <- e1
 40 <- 1d
 60 <- f2
@@ -139867,11 +144223,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 5
-b0 <- 32
-40 <- 1e
-43 <- 1
+a0 <- dc
+b0 <- 31
 2a <- d0
 4a <- c8
 6a <- 84
@@ -139931,11 +144284,8 @@ e0 <- 3
 e3 <- 1
 c0 <- 4
 c0 <- 14
-b0 <- 1c
-a0 <- 5
-b0 <- 32
-40 <- 1e
-43 <- 1
+a0 <- ec
+b0 <- 31
 2a <- d0
 4a <- c8
 6a <- 84
@@ -139983,6 +144333,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- fc
+b0 <- 31
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -139994,6 +144346,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -140005,6 +144359,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -140016,6 +144372,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -140027,6 +144385,8 @@ a0 <- 59
 b0 <- 31
 r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
 a8 <- 59
 b8 <- 11
 a8 <- 59
@@ -140036,13 +144396,27 @@ a0 <- 59
 b0 <- 11
 a0 <- 59
 b0 <- 31
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
-r50.00
 setchip(0)
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
+r50.00
+a0 <- 5
+b0 <- 32
 20 <- e1
 40 <- 1d
 60 <- f2

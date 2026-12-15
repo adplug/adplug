@@ -95,6 +95,7 @@ protected:
         uint8_t  vol_set;
         uint8_t  cur_cmd;
         uint8_t  cur_info;
+        uint8_t  eff_mem[24];  // last non-zero info byte, per command ("xx00" memory)
         uint8_t  note_on;
         uint8_t  cut;
 
@@ -102,13 +103,15 @@ protected:
         uint8_t  vib_speed, vib_depth, vib_phase;
         uint8_t  trem_speed, trem_depth, trem_phase;
         uint8_t  arp_x, arp_y, arp_on;
-        uint8_t  port_speed;
-        int16_t  port_target;
+        uint8_t  arp_count;         // persistent Jxy step counter (0 base, 1 +x, 2 +y)
+        /* Gxx tone portamento.  FMKING latches the target ONCE, when the row's
+           note arrives, and keeps a fixed slide direction from then on (it does
+           not re-derive the direction from the live frequency each tick). */
+        uint16_t port_target;       // target F-Number
+        uint8_t  port_target_note;  // target note byte; its octave nibble gates the clamp
+        uint8_t  port_dir;          // latched: 0 = sliding down, 1 = up
+        uint8_t  port_pending;      // row note awaiting latch (0 = none)
         uint8_t  retrig_speed;
-        uint8_t  note_slide_dir;
-        uint8_t  note_slide_speed;
-        uint8_t  note_slide_fine;
-        uint16_t note_slide_acc;
         uint8_t  mod_vol, car_vol;
         uint8_t  wave_sel;
         uint8_t  mod_params[8];
@@ -178,6 +181,7 @@ private:
     uint8_t read_op_reg(uint8_t opl_ch, uint8_t op, uint8_t base);
     void write_chan_reg(uint8_t opl_ch, uint8_t base, uint8_t val);
     void apply_instrument(int ci, uint8_t inst_idx);
+    static void slide_set_block(fmk_chan_t *c, int block);
     void write_freq(int ci, uint16_t fnum, uint8_t block, uint8_t keyon);
     void set_freq_key(int ci, uint8_t keyon);
     void apply_volume(int ci);
