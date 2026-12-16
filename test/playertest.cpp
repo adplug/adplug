@@ -119,6 +119,7 @@ static const char *filelist[] = {
   "NOTAG.vgm",		// Video Game Music 1.51 without GD3 tag
   "GALWAY.SOP",		// Note Sequencer v1.0 by sopepos
   "ending.sop",		// Note Sequencer v2.0 by sopepos
+  "sop2pan.sop",		// Note Sequencer v2.0 panning
   "MORNING.HSQ",	// HERAD SDB v1 (HSQ packed)
   "GORBI2.SQX",		// HERAD SDB v1 (SQX packed)
   "ARRAKIS.SDB",	// HERAD SDB v1
