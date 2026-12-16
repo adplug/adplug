@@ -95,7 +95,8 @@ protected:
         uint8_t  vol_set;
         uint8_t  cur_cmd;
         uint8_t  cur_info;
-        uint8_t  eff_mem[24];  // last non-zero info byte, per command ("xx00" memory)
+        uint8_t  info_was_zero;  // this row carried a command with an explicit 00
+        uint8_t  effect_ran;     // an effect dispatched since the last pitch restore
         uint8_t  note_on;
         uint8_t  cut;
 
@@ -155,11 +156,16 @@ private:
     uint8_t   m_pos_order;
     uint8_t   m_cur_pattern;
     uint8_t   m_row;
+    uint8_t   m_jump_pending;  // Bxx/Pxx scheduled for the end of the current row
+    uint8_t   m_jump_order;
+    uint8_t   m_jump_row;
     uint8_t   m_tick;
     uint8_t   m_speed;
     uint8_t   m_opl3;
     uint8_t   m_stereo;
     uint8_t   m_rhythm;
+    uint8_t   m_div5;          // ISR's every-5th-tick divider
+    uint32_t  m_frame;         // total ticks rendered
     int       m_song_end;
     int       m_cur_chip;     // last bank selected via setchip(), -1 = unknown
 
@@ -190,7 +196,7 @@ private:
     void handle_row();
     void handle_tick_effects();
     void handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtick);
-    void next_row();
+    void advance_row();
 };
 
 #endif

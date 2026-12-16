@@ -42,11 +42,9 @@ static const uint16_t g_fnum_tab[12] = {
     0x1E8, 0x205, 0x223, 0x244, 0x267, 0x28B
 };
 
-/* Signed sine LFO table and phase-increment table, reverse-engineered verbatim
-   from FMKING.EXE.  Vibrato and tremolo share both.  Each tick the 8-bit phase
-   advances by g_speedtab[x] (x = speed nibble); the offset is the signed table
-   value divided by a depth-dependent divisor (16-depth vibrato, 17-depth
-   tremolo; x86 idiv truncates toward zero). */
+/* Signed sine LFO and phase-increment tables, shared by vibrato and tremolo.
+   Each tick the 8-bit phase advances by g_speedtab[speed nibble]; the offset
+   is the table value divided by a depth-dependent divisor (truncating). */
 static const signed char g_lfo_sine[256] = {
      1,    4,    7,   10,   13,   16,   20,   23,   26,   29,   32,   35,   38,   41,   44,   47,
     49,   52,   55,   58,   61,   63,   66,   69,   71,   74,   76,   79,   81,   84,   86,   88,
@@ -167,11 +165,16 @@ CfmkPlayer::CfmkPlayer(Copl *newopl)
     m_pos_order = 0;
     m_cur_pattern = 0;
     m_row = 0;
+    m_jump_pending = 0;
+    m_jump_order = 0;
+    m_jump_row = 0;
     m_tick = 0;
     m_speed = 6;
     m_opl3 = 0;
     m_stereo = 0;
     m_rhythm = 0;
+    m_div5 = 0;
+    m_frame = 0;
     m_song_end = 0;
     m_cur_chip = -1;
 
@@ -295,10 +298,9 @@ bool CfmkPlayer::parse()
     return true;
 }
 
-/* Route an OPL register write through AdPlug's Copl.  FMK addresses the OPL3
-   using bank bit 0x100 for the second register set; AdPlug selects the bank
-   with setchip().  We also mirror every write so the effect handlers can read
-   back the current register value. */
+/* Route an OPL register write through AdPlug's Copl: FMK addresses the second
+   register set with bank bit 0x100, AdPlug selects it with setchip().  Every
+   write is mirrored so the effect handlers can read the value back. */
 void CfmkPlayer::oplwrite(uint16_t reg, uint8_t val)
 {
     int bank = (reg >> 8) & 1;
@@ -418,16 +420,9 @@ void CfmkPlayer::apply_instrument(int ci, uint8_t inst_idx)
     memcpy(c->inst_regs, ins->regs, FMK_INST_REGS);
 }
 
-/* FMKING does not slide an F-Number inside a fixed block.  It keeps the live
-   pitch as an F-Number confined to the window [0x156, 0x2AC] (0x2AC is exactly
-   2*0x156, one octave wide) plus the octave nibble of the channel's note byte.
-   When a slide pushes the F-Number out of that window it wraps by a CONSTANT
-   +/-0x156 and steps the octave by one, which turns (block, fnum) into a
-   pseudo-linear pitch coordinate and makes the slide rate independent of
-   octave.  This is deliberately NOT a halve/double rescale and NOT a reload
-   from the note table: a x2 rescale would give a different result whenever a
-   step carries the F-Number well past the boundary, so it must be reproduced
-   as written. */
+/* Slides keep the F-Number inside the one-octave window [0x156, 0x2AC]; on
+   leaving it the value wraps by a CONSTANT +/-0x156 and the octave steps by
+   one.  Deliberately not a x2 rescale, which would round differently. */
 #define FMK_FNUM_LO 0x156
 #define FMK_FNUM_HI 0x2AC
 
@@ -539,19 +534,17 @@ void CfmkPlayer::load_row_cells()
 
 void CfmkPlayer::handle_row()
 {
-    /* Row-scoped effects (arpeggio) are active only on their row, so clear the
-       command selection each row.  Vibrato/tremolo are NOT cleared here: FMKING
-       keeps the sine LFO running across subsequent rows until a new note (or a
-       zero-depth re-arm) stops it. */
-    for (int i = 0; i < (int)FMK_MAX_CH; i++) {
-        m_ch[i].cur_cmd = 0;
+    /* Arpeggio is row-scoped, so clear it each row.  Vibrato/tremolo are NOT
+       cleared: the LFO runs on across rows until a new note or a zero-depth
+       re-arm stops it. */
+    for (int i = 0; i < (int)FMK_MAX_CH; i++)
         m_ch[i].arp_on = 0;
-    }
 
     for (int t = 0; t < (int)FMK_MAX_CH; t++) {
         fmk_cell_t *cl = &m_cells[t];
-        if (!(cl->flags & 0x0F)) continue;
-
+        /* NB: a cell with no fields at all is deliberately NOT skipped here.
+           An empty command column is what triggers the pitch restore below, so
+           every mapped track has to be visited. */
         uint8_t opl_ch, is4op, is4op_main;
         if (!track_to_chan(t, &opl_ch, &is4op, &is4op_main)) continue;
         int ci = opl_ch;
@@ -561,24 +554,45 @@ void CfmkPlayer::handle_row()
         c->is_4op_main = is4op_main;
         c->active = 1;
 
-        /* A row carrying a note or an instrument restarts the Jxy arpeggio
-           cycle; a row with only a bare J00
-           does not, so the cycle runs on across the row boundary. */
-        if (((cl->flags & 0x02) && cl->instr < 0xFD) ||
-            ((cl->flags & 0x01) && cl->note < 0xFD))
+        /* The Jxy arpeggio cycle restarts only on a row that CHANGES the
+           instrument or keys a note.  Restating the same instrument, a note
+           under a tone portamento, or a bare J00 all leave it running. */
+        if (((cl->flags & 0x02) && cl->instr < 0xFD && cl->instr != c->cur_instr) ||
+            ((cl->flags & 0x01) && cl->note < 0xFD &&
+             !((cl->flags & 0x08) && cl->cmd == 7)))
             c->arp_count = 0;
+
+        /* A new note resets the vibrato phase, tone portamento rows included;
+           note-off (0xFE) and empty cells do not. */
+        if ((cl->flags & 0x01) && cl->note < 0xF0)
+            c->vib_phase = 0;
 
         int instr_applied = 0;
         if (cl->flags & 0x02) {
             c->cur_instr = cl->instr;
             apply_instrument(ci, cl->instr);
             instr_applied = 1;
+            /* Loading a patch applies THIS ROW's volume column to both
+               operator levels, not the channel's remembered value: re-imposing
+               an old volume would pin cruisin's bass silent at TL 63. */
+            if ((cl->flags & 0x04) && cl->volume < 0x40) {
+                c->cur_vol = cl->volume;
+                c->vol_set = 1;
+                apply_volume(ci);
+            }
         }
         if (cl->flags & 0x01) {
             if (cl->note == 254) {
+                /* Note-off rebuilds B0 from the current note and clears only
+                   the key-on bit, so the release tail stays at pitch; 0x1C
+                   here would slam the block to 7 and detune it. */
                 c->cut = 1;
                 c->note_on = 0;
-                write_chan_reg(opl_ch, 0xB0, 0x1C);   /* FMKING key-off on a cut note */
+                uint16_t fn; uint8_t bl;
+                note_to_fb(c->cur_note, &fn, &bl);
+                uint8_t b0 = (uint8_t)(((fn >> 8) & 0x03) |
+                                       ((c->cur_note & 0xF0) >> 2));
+                write_chan_reg(opl_ch, 0xB0, (uint8_t)(b0 & 0xDF));
             } else if ((cl->flags & 0x08) && cl->cmd == 7 &&
                        cl->note >= 1 && cl->note <= 253) {
                 c->port_pending = cl->note;
@@ -597,50 +611,52 @@ void CfmkPlayer::handle_row()
                     set_freq_key(ci, 0);
                 } else {
                     c->note_on = 1;
-                    /* NOTE: vibrato/tremolo LFO state (depth, speed, phase) is NOT
-                       touched by a new note.  Reverse-engineered from FMKING's row
-                       processor (0x463D), which copies note/instrument/volume/cmd
-                       fields per channel but never writes the LFO phase/depth fields;
-                       those are only written from inside the Hxy/Rxy dispatch case.
-                       The vibrato sine therefore continues smoothly THROUGH note
-                       changes as long as H00 keeps being specified. */
-                    /* FMKING keys the channel OFF before every note-on so the envelope
-                       generator retriggers from attack (percussive patches otherwise
-                       decay to silence). */
+                    /* The LFO depth/speed latches survive a new note, so the
+                       sine continues under H00.  Key the channel OFF first so
+                       the envelope retriggers from attack. */
                     write_chan_reg(opl_ch, 0xB0, 0x1C);
                     set_freq_key(ci, 1);
                 }
-                if (c->vol_set)
-                    apply_volume(ci);
+                /* NB: no volume re-apply here.  The volume stage below owns
+                   the operator levels; FMKING's note-on does not touch them. */
             }
         }
-        if (cl->flags & 0x04) {
-            c->cur_vol = cl->volume;
-            c->vol_set = 1;
-            apply_volume(ci);
+        /* Volume column, skipped when it repeats the remembered value.  An
+           ABSENT column reads as 0xFF (keep the instrument's own levels), not
+           "re-apply the last value" -- that pinned cruisin's bass at TL 63. */
+        {
+            uint8_t vcol = (cl->flags & 0x04) ? cl->volume : 0xFF;
+            if (vcol != c->cur_vol) {
+                if (vcol < 0x40) {              /* set volume */
+                    c->cur_vol = vcol;
+                    c->vol_set = 1;
+                    apply_volume(ci);
+                }
+                /* 0x40..0xFE: ignored entirely */
+            }
         }
         if (cl->flags & 0x08) {
+            /* Effect memory: ONE info byte per channel, shared by every command
+               and overwritten only when the row's byte is non-zero, so "xx00"
+               reuses the last non-zero info from ANY command. */
             c->cur_cmd = cl->cmd;
-            /* Effect memory, for Gxx and Jxy only.
-               FMKING overwrites its stored info byte only when the row's byte
-               is non-zero, so a "G00"
-               carries on sliding at the previous speed instead of meaning
-               "speed zero".  That matters a lot: SURROUND is 100/147 G00 and
-               WHOWON 420/480 J00, and without memory those portamentos and
-               arpeggios freeze part-way.
-
-               The memory is NOT universal, despite the stored byte living in
-               one shared slot: a D00 really is "no slide", and vibrato and
-               tremolo keep their own depth/speed latch inside cases 8 and 18.
-               Only the two commands with direct capture evidence take the
-               memory here. */
-            uint8_t einfo = cl->infobyte;
-            if (cl->cmd == 7 || cl->cmd == 10) {
-                if (einfo) c->eff_mem[cl->cmd] = einfo;
-                else       einfo = c->eff_mem[cl->cmd];
-            }
-            c->cur_info = einfo;
+            if (cl->infobyte) { c->cur_info = cl->infobyte; c->info_was_zero = 0; }
+            else                c->info_was_zero = 1;
+            uint8_t einfo = c->cur_info;
+            /* Bxx, Pxx and Dxx treat an explicit 00 as a real zero rather than
+               reusing the memory.  For Dxx that zero means "reset the volume
+               offset", so an inherited info byte would make the slide run away. */
+            if (c->info_was_zero && (cl->cmd == 2 || cl->cmd == 16 || cl->cmd == 4))
+                einfo = 0;
             handle_effect(ci, cl->cmd, einfo, 1);
+        } else if (c->effect_ran) {
+            /* Pitch restore: on the first row with an EMPTY command column,
+               re-assert the live F-Number/block to undo the displacement left
+               by arpeggio or vibrato, preserving key state. */
+            write_freq(ci, c->cur_fnum, c->cur_block, c->note_on);
+            c->effect_ran = 0;
+            c->cur_cmd = 0;
+            c->info_was_zero = 0;
         }
     }
 }
@@ -659,8 +675,23 @@ void CfmkPlayer::handle_tick_effects()
     }
 }
 
-void CfmkPlayer::next_row()
+/* Advance the row POSITION only; the tick loop processes the row.  Doing both
+   here ran every row twice, retriggering notes and giving each effect an extra
+   dispatch per row -- slides came out a third too fast at speed 3. */
+void CfmkPlayer::advance_row()
 {
+    if (m_jump_pending) {
+        m_jump_pending = 0;
+        m_pos_order = m_jump_order;
+        m_row = m_jump_row;
+        if (m_pos_order >= m_order_len || m_order[m_pos_order] == 0) {
+            m_song_end = 1;
+            return;
+        }
+        m_cur_pattern = m_order[m_pos_order];
+        decompress_pattern(m_cur_pattern);
+        return;
+    }
     m_row++;
     if (m_row >= FMK_MAX_ROWS) {
         m_row = 0;
@@ -672,14 +703,16 @@ void CfmkPlayer::next_row()
         m_cur_pattern = m_order[m_pos_order];
         decompress_pattern(m_cur_pattern);
     }
-    load_row_cells();
-    handle_row();
 }
 
 bool CfmkPlayer::update()
 {
     if (m_song_end) return false;
 
+    /* Free-running 5-tick divider that volume slides are gated on.  It is NOT
+       reset per row, so which ticks of a row slide depends on where the row
+       falls in the global tick sequence. */
+    m_div5 = (uint8_t)(m_frame % 5 == 0);
     if (m_tick == 0) {
         load_row_cells();
         handle_row();
@@ -689,8 +722,9 @@ bool CfmkPlayer::update()
     m_tick++;
     if (m_tick >= m_speed) {
         m_tick = 0;
-        next_row();
+        advance_row();
     }
+    m_frame++;
     return !m_song_end;
 }
 
@@ -704,7 +738,12 @@ void CfmkPlayer::rewind(int)
 
     m_pos_order = 0;
     m_row = 0;
+    m_jump_pending = 0;
+    m_jump_order = 0;
+    m_jump_row = 0;
     m_tick = 0;
+    m_div5 = 0;
+    m_frame = 0;
     m_song_end = 0;
 
     memset(m_regs, 0, sizeof(m_regs));
@@ -801,45 +840,48 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
 {
     fmk_chan_t *c = &m_ch[ci];
 
+    /* FMKING raises its "an effect ran on this channel" flag on dispatcher
+       entry; the row loader's pitch restore keys off it. */
+    c->effect_ran = 1;
+
     switch (cmd) {
     case 1: /* Axx set speed */
         if (info) m_speed = info;
         break;
-    case 2: /* Bxx jump to order */
+    case 2: /* Bxx jump to order.  Scheduled rather than immediate: the jump
+               takes effect once the current row's ticks run out, and the target
+               row is then processed exactly once by the tick loop. */
         if (rowtick && info < m_order_len) {
-            m_pos_order = info;
-            m_cur_pattern = m_order[info];
-            m_row = 0; m_tick = 0;
-            decompress_pattern(m_cur_pattern);
-            load_row_cells();
-            handle_row();
+            m_jump_pending = 1;
+            m_jump_order = info;
+            m_jump_row = 0;
         }
         break;
-    case 16: /* Pxx break to row xx */
+    case 16: /* Pxx break to row xx: advance to the next entry in the order and
+                start at row xx.  Scheduled for the end of the row (see Bxx). */
         if (rowtick) {
-            m_row = info & 0x3F;
-            m_tick = 0;
-            m_pos_order++;
-            if (m_pos_order >= m_order_len) { m_song_end = 1; break; }
-            m_cur_pattern = m_order[m_pos_order];
-            decompress_pattern(m_cur_pattern);
-            load_row_cells();
-            handle_row();
+            m_jump_pending = 1;
+            m_jump_order = (uint8_t)(m_pos_order + 1);
+            m_jump_row = (uint8_t)(info & 0x3F);
         }
         break;
-    case 4: /* Dxy volume slide (attenuation: up=louder=decrease) */
+    case 4: /* Dxx volume slide: an attenuation offset, so "up" DECREASES it.
+               The normal form is gated on the free-running every-5th-tick
+               divider; fine forms act once per row and D00 resets to zero. */
     {
         c->vol_slide = info;
         int v = (int)c->cur_vol;
         int changed = 0;
-        if ((info & 0x0F) == 0x0F) {          /* DxF fine up by x */
+        if (info == 0) {                      /* D00: reset offset */
+            if (rowtick) { v = 0; changed = 1; }
+        } else if ((info & 0x0F) == 0x0F) {   /* DxF fine up by x */
             if (rowtick) { v -= (info >> 4); changed = 1; }
         } else if ((info & 0xF0) == 0xF0) {   /* DFy fine down by y */
             if (rowtick) { v += (info & 0x0F); changed = 1; }
-        } else if ((info & 0x0F) == 0x00) {   /* Dx0 up by x (every 5th tick) */
-            if (m_tick % 5 == 0) { v -= (info >> 4); changed = 1; }
-        } else if ((info & 0xF0) == 0x00) {   /* D0y down by y (every 5th tick) */
-            if (m_tick % 5 == 0) { v += (info & 0x0F); changed = 1; }
+        } else if (m_div5) {                  /* global every-5th-tick gate */
+            v -= (info >> 4);
+            v += (info & 0x0F);
+            changed = 1;
         }
         if (changed) {
             if (v < 0) v = 0;
@@ -850,11 +892,9 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
         }
         break;
     }
-    case 5: { /* Exx note slide down.
-                 The step is the WHOLE info byte, applied on every tick of the
-                 row INCLUDING the row tick.  Only the EFx form -- high nibble
-                 == F, not low -- is a fine slide: it steps by the low nibble
-                 once per row. */
+    case 5: { /* Exx note slide down: the step is the WHOLE info byte, applied
+                 on every tick including the row tick.  Only the EFx form (high
+                 nibble F) is fine, stepping by the low nibble once per row. */
         int step;
         if ((info & 0xF0) == 0xF0) {
             if (!rowtick) break;
@@ -956,16 +996,15 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
             }
         }
         c->cur_fnum = (uint16_t)fnum;
-        /* FMKING ORs in the key-on bit unconditionally here (0x33B4), unlike
-           Exx/Fxx which preserve the stored key state.  OPL only retriggers on
-           a 0->1 edge, so a sounding note is not restarted. */
+        /* Key-on is forced here, unlike Exx/Fxx which preserve the stored
+           key state.  OPL retriggers only on a 0->1 edge, so a sounding note
+           is not restarted. */
         write_freq(ci, c->cur_fnum, c->cur_block, 1);
         break;
     }
-    case 8: /* Hxy vibrato (x=speed, y=depth); H00 continues unchanged.
-               Re-evaluates the LFO on every tick it is dispatched: reads the
-               CURRENT phase, writes the modulated fnum, THEN advances the
-               phase (advancing first would run a tick ahead of the player). */
+    case 8: /* Hxy vibrato (x=speed, y=depth); H00 continues unchanged.  Reads
+               the CURRENT phase, writes the modulated fnum, THEN advances --
+               advancing first would run a tick ahead. */
         if (info) {
             c->vib_speed = info >> 4;
             c->vib_depth = info & 0x0F;
@@ -987,14 +1026,9 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
             set_freq_key(ci, 1);
         }
         break;
-    case 10: /* Jxy arpeggio.
-                FMKING keeps a persistent per-channel step counter and
-                increments it BEFORE using it, so a freshly-keyed row plays
-                +x on its very first tick, then +y, then the base note -- it
-                does not start from the base.  The counter is reset only by a
-                row carrying a note or an instrument, so J00 continuation rows
-                keep the cycle running across the row boundary rather than
-                restarting it. */
+    case 10: /* Jxy arpeggio.  The persistent step counter is incremented BEFORE
+                use, so a freshly-keyed row plays +x on its first tick, then +y,
+                then the base note -- it does not start from the base. */
         c->arp_on = 1;
         c->arp_x = info >> 4;
         c->arp_y = info & 0x0F;
@@ -1004,8 +1038,8 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
                     : (c->arp_count == 1 ? c->arp_x : c->arp_y);
             uint16_t fn; uint8_t bl;
             note_add_fb(c->cur_note, add, &fn, &bl);
-            /* Key-on is forced (0x37B2) and there is no key-off first, so
-               arpeggio never retriggers the envelope. */
+            /* Key-on is forced with no preceding key-off, so arpeggio never
+               retriggers the envelope. */
             write_freq(ci, fn, bl, 1);
         }
         break;
@@ -1045,21 +1079,24 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
             write_op_reg(c->opl_ch, 1, 0xE0, (uint8_t)((cur & 0xF8) | c->wave_sel));
         }
         break;
-    case 18: /* Rxy tremolo (x=speed, y=depth); R00 continues unchanged.
-                Same current-phase-then-advance stepping as vibrato. */
+    case 18: /* Rxx tremolo is not the mirror of vibrato: the phase advances
+                TWICE per tick, the divisor is 49 - 3*depth (depth 15 gives 2),
+                and the offset applies to the PATCH's carrier level. */
         if (info) {
             c->trem_speed = info >> 4;
             c->trem_depth = info & 0x0F;
         }
         if (c->trem_depth) {
-            int delta = lfo_value(c->trem_phase, 17 - (int)c->trem_depth);
-            int att = (int)vol_to_att(c->cur_vol) + delta;
-            if (att < 0) att = 0;
-            if (att > 63) att = 63;
+            uint8_t inc = g_speedtab[c->trem_speed <= 16 ? c->trem_speed : 16];
+            c->trem_phase = (uint8_t)(c->trem_phase + inc);
+            c->trem_phase = (uint8_t)(c->trem_phase + inc);
+            int div = (c->trem_depth == 0x0F) ? 2 : (49 - 3 * (int)c->trem_depth);
+            int delta = lfo_value(c->trem_phase, div);
             uint8_t cur = read_op_reg(c->opl_ch, 1, 0x40);
-            write_op_reg(c->opl_ch, 1, 0x40, (uint8_t)((cur & 0xC0) | (att & 0x3F)));
-            c->trem_phase = (uint8_t)(c->trem_phase +
-                g_speedtab[c->trem_speed <= 16 ? c->trem_speed : 16]);
+            int att = (int)(c->inst_regs[3] & 0x3F) + delta;
+            if (att < 0)  att = 0;
+            if (att > 63) att = 63;
+            write_op_reg(c->opl_ch, 1, 0x40, (uint8_t)((cur & 0xC0) | att));
         }
         break;
     case 19: /* S0x stereo control */
@@ -1073,10 +1110,9 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
         }
         break;
     }
-    case 20: /* Txx modulator volume.  Unlike the pattern volume column (already
-                an OPL-style attenuation, 0=loud..63=silent), Txx/Uxx take a true
-                volume 0..63 (63=loud), so it must be inverted to attenuation.
-             */
+    case 20: /* Txx modulator volume.  Unlike the pattern volume column (an OPL
+                attenuation, 0=loud), Txx/Uxx take a true volume 0..63 (63=loud),
+                so it must be inverted to an attenuation. */
         c->mod_vol = info;
         {
             uint8_t att = (uint8_t)(63 - vol_to_att(info));
