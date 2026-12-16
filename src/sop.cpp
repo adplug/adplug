@@ -298,12 +298,14 @@ void CsopPlayer::executeCommand(uint8_t t)
 		if (t == nTracks) break;
 		if (version == 0x200)
 		{
-			switch (value) // SOP v2 panning
-			{
-			case 0x00: value = 2; break; // left
-			case 0x40: value = 1; break; // middle
-			case 0x80: value = 0; break; // right
-			}
+			// SOP v2 panning
+			// < 0x40 right | 0x40 middle | > 0x40 left
+			value = (value < 0x40 ? 0 : (value == 0x40 ? 1 : 2));
+		}
+		else
+		{
+			// ignore values out of range
+			if (value > 2) break;
 		}
 		if (drv) drv->SetStereoPan_SOP(t, value);
 		break;

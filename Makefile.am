@@ -437,6 +437,8 @@ EXTRA_DIST += \
 	test/testmus/SONG1.ins \
 	test/testref/SONG1.ref \
 	test/testmus/SONG1.sng \
+	test/testref/sop2pan.ref \
+	test/testmus/sop2pan.sop \
 	test/testmus/standard.bnk \
 	test/testmus/tafa.mus \
 	test/testref/tafa.ref \
