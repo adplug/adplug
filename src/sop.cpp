@@ -299,12 +299,14 @@ void CsopPlayer::executeCommand(uint8_t t)
 		if (version == 0x200)
 		{
 			// SOP v2 panning
-			if (value < 0x40) value = 0; // right
-			else if (value == 0x40) value = 1; // middle
-			else value = 2; // left
+			// < 0x40 right | 0x40 middle | > 0x40 left
+			value = (value < 0x40 ? 0 : (value == 0x40 ? 1 : 2));
 		}
-		// ignore values out of range
-		if (value > 2) break;
+		else
+		{
+			// ignore values out of range
+			if (value > 2) break;
+		}
 		if (drv) drv->SetStereoPan_SOP(t, value);
 		break;
 	case SOP_EVNT_MVOL:
