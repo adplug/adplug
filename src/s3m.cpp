@@ -131,13 +131,10 @@ bool Cs3mPlayer::load(const std::string &filename, const CFileProvider &fp)
     f->ignore(12);
     f->readString(inst[i].name, 28);
     f->readString(inst[i].scri, 4);
-    if (inst[i].type >= 2) {
+    // ST3 AdLib instruments are sample type 2 (AdMel); magic may be SCRI or
+    // SCRS (e.g. Bisqwit modules). OpenMPT keys off sampleType, not magic.
+    if (inst[i].type == 2)
       adlibins++;
-      if (memcmp(inst[i].scri, "SCRI", 4)) {
-	fp.close(f);
-	return false;
-      }
-    }
   }
   if (!adlibins) { // no adlib instrument found
     fp.close(f);
