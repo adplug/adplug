@@ -297,6 +297,8 @@ EXTRA_DIST += \
 	test/testmus/adlibsp.s3m \
 	test/testref/ds9.ref \
 	test/testmus/ds9.s3m \
+	test/testref/tstslide.ref \
+	test/testmus/tstslide.s3m \
 	test/testmus/AKMTEC.MTR \
 	test/testref/AKMTEC.ref \
 	test/testmus/ALLOYRUN.RAD \
