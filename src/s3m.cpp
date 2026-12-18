@@ -33,9 +33,9 @@ static const signed char chnresolv[32] = {
    0,  1,  2,  3,  4,  5,  6,  7,  8, -1, -1, -1, -1, -1, -1, -1
 };
 
-// S3M adlib note table
-static const unsigned short notetable[12] = {
-  340, 363, 385, 408, 432, 458, 485, 514, 544, 577, 611, 647
+// OpenMPT FreqS3MTable ST3 periods (slides act in this domain)
+static const unsigned short freqtab[12] = {
+  1712, 1616, 1524, 1440, 1356, 1280, 1208, 1140, 1076, 1016, 960, 907
 };
 
 // vibrato rate table
@@ -43,6 +43,97 @@ static const unsigned char vibratotab[32] = {
    1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11, 12, 13, 14, 15, 16,
   16, 15, 14, 13, 12, 11, 10,  9,  8,  7,  6,  5,  4,  3,  2,  1
 };
+
+// ST3 middle-C rate
+static const unsigned long C5_SPEED_REF = 8363;
+static const unsigned OPL_BASERATE = 49716;
+
+static unsigned long s3m_c5_speed(unsigned long c2spd)
+{
+  unsigned long c2 = c2spd & 0xffff;
+  if (!c2)
+    c2 = C5_SPEED_REF;
+  else if (c2 < 1024)
+    c2 = 1024;
+  return c2;
+}
+
+// OpenMPT Load_s3m note map: (note&15) + 12*oct + 12, then GetPeriodFromNote.
+static unsigned short s3m_period_from_note(unsigned char note, unsigned char oct,
+					   unsigned long c2spd)
+{
+  unsigned n = (note % 12u) + 12u * (unsigned)oct + 12u;
+  if (n > 107)
+    n = 107;
+  const unsigned long c2 = s3m_c5_speed(c2spd);
+  const unsigned long shift = n / 12u;
+  // Use 64-bit math: unsigned long is 32-bit on Windows (Mingw/UCRT).
+  unsigned long long den = (unsigned long long)c2 << shift;
+  unsigned long long num =
+    (unsigned long long)C5_SPEED_REF * ((unsigned long long)freqtab[n % 12u] << 5);
+  unsigned long long period = num / den;
+  if (period < 1)
+    period = 1;
+  if (period > 65535)
+    period = 65535;
+  return (unsigned short)period;
+}
+
+// OpenMPT DoFreqSlide for ST3 periods: positive amount raises pitch (period falls).
+static void s3m_do_freq_slide(unsigned short &period, int amount)
+{
+  if (!period || !amount)
+    return;
+  int p = (int)period - amount;
+  if (p < 1)
+    p = 1;
+  period = (unsigned short)p;
+}
+
+// OpenMPT GetFreqFromPeriod + OPL::Frequency (FREQ_FRACBITS=4).
+static void s3m_period_to_opl(unsigned short period, unsigned short &freq,
+			      unsigned char &block)
+{
+  if (!period) {
+    freq = 0;
+    block = 0;
+    return;
+  }
+
+  // freq = 8363 * 1712 * 2^FREQ_FRACBITS / period
+  unsigned long long chipFreq =
+    (C5_SPEED_REF * 1712ULL * 16ULL) / period;
+  unsigned long milliHz =
+    (unsigned long)((chipFreq * 261625ULL) / (C5_SPEED_REF * 16ULL));
+
+  unsigned char b = 0;
+  unsigned short fnum = 1023;
+  if (milliHz <= 6208431UL) {
+    if (milliHz > 3104215UL)
+      b = 7;
+    else if (milliHz > 1552107UL)
+      b = 6;
+    else if (milliHz > 776053UL)
+      b = 5;
+    else if (milliHz > 388026UL)
+      b = 4;
+    else if (milliHz > 194013UL)
+      b = 3;
+    else if (milliHz > 97006UL)
+      b = 2;
+    else if (milliHz > 48503UL)
+      b = 1;
+
+    // 64-bit: milliHz * 2^(20-block) overflows 32-bit unsigned long on Windows.
+    fnum = (unsigned short)((milliHz * (1ULL << (20 - b)) +
+			     (unsigned long long)OPL_BASERATE * 500ULL) /
+			    ((unsigned long long)OPL_BASERATE * 1000ULL));
+    if (fnum > 1023)
+      fnum = 1023;
+  }
+  freq = fnum;
+  block = b;
+}
 
 /*** public methods *************************************/
 
@@ -226,25 +317,29 @@ bool Cs3mPlayer::update()
       break;
 
     case 10:	// arpeggio
-      c.nextfreq = c.freq;
-      c.nextoct = c.oct;
+      c.nextperiod = c.period;
       switch (c.trigger) {
       case 0:
-	c.freq = notetable[c.note];
+	c.period = s3m_period_from_note(c.note, c.oct, inst[c.inst].c2spd);
 	break;
-      case 1:
-	c.freq = notetable[(c.note + (info >> 4)) % 12];
-	c.oct += (c.note + (info >> 4)) / 12;
- 	break;
-      case 2:
-	c.freq = notetable[(c.note + (info & 0x0f)) % 12];
-	c.oct += (c.note + (info & 0x0f)) / 12;
+      case 1: {
+	unsigned off = info >> 4;
+	c.period = s3m_period_from_note((c.note + off) % 12,
+					c.oct + (c.note + off) / 12,
+					inst[c.inst].c2spd);
 	break;
+      }
+      case 2: {
+	unsigned off = info & 0x0f;
+	c.period = s3m_period_from_note((c.note + off) % 12,
+					c.oct + (c.note + off) / 12,
+					inst[c.inst].c2spd);
+	break;
+      }
       }
       if (++c.trigger > 2) c.trigger = 0;
       setfreq(realchan);
-      c.freq = c.nextfreq;
-      c.oct = c.nextoct;
+      c.period = c.nextperiod;
       break;
 
     case 11:	// dual command: H00 and Dxy
@@ -306,13 +401,16 @@ bool Cs3mPlayer::update()
 
     // note
     if (ev.note < 12) {
+      unsigned char inum = c.inst;
+      if (ev.instrument > 0 && ev.instrument <= header.insnum)
+        inum = ev.instrument - 1;
+
       if (ev.command == 7 || ev.command == 12) {	// tone portamento
-	c.nextfreq = notetable[ev.note];
-	c.nextoct = ev.oct;
+	c.nextperiod = s3m_period_from_note(ev.note, ev.oct, inst[inum].c2spd);
       } else {						// normal note
 	c.note = ev.note;
-	c.freq = notetable[ev.note];
 	c.oct = ev.oct;
+	c.period = s3m_period_from_note(ev.note, ev.oct, inst[inum].c2spd);
 	c.key = 1;
 	donote = true;
       }
@@ -325,15 +423,12 @@ bool Cs3mPlayer::update()
     }
 
     // vibrato begins
-    if ((c.fx != 8 && c.fx != 11) && (ev.command == 8 || ev.command == 11)) {
-      c.nextfreq = c.freq;
-      c.nextoct = c.oct;
-    }
+    if ((c.fx != 8 && c.fx != 11) && (ev.command == 8 || ev.command == 11))
+      c.nextperiod = c.period;
     // vibrato ends
     if ((ev.note >= 14) &&
 	(c.fx == 8 || c.fx == 11) && (ev.command != 8 && ev.command != 11)) {
-      c.freq = c.nextfreq;
-      c.oct = c.nextoct;
+      c.period = c.nextperiod;
       setfreq(realchan);
     }
 
@@ -517,10 +612,16 @@ void Cs3mPlayer::setvolume(unsigned char chan)
 
 void Cs3mPlayer::setfreq(unsigned char chan)
 {
-  opl->write(0xa0 + chan, channel[chan].freq & 0xff);
-  opl->write(0xb0 + chan, (channel[chan].freq >> 8 & 0x03) +
-	                  (channel[chan].oct << 2 & 0x1c) +
-	                  (channel[chan].key ? 0x20 : 0));
+  s3mchan &c = channel[chan];
+  unsigned short freq;
+  unsigned char block;
+
+  s3m_period_to_opl(c.period, freq, block);
+
+  opl->write(0xa0 + chan, freq & 0xff);
+  opl->write(0xb0 + chan, (freq >> 8 & 0x03) +
+	                  (block << 2 & 0x1c) +
+	                  (c.key ? 0x20 : 0));
 }
 
 void Cs3mPlayer::playnote(unsigned char chan)
@@ -550,30 +651,14 @@ void Cs3mPlayer::playnote(unsigned char chan)
 
 void Cs3mPlayer::slide_down(unsigned char chan, unsigned char amount)
 {
-  s3mchan &c = channel[chan];
-
-  if (c.freq > 340 + amount) {
-    c.freq -= amount;
-  } else if (c.oct > 0) {
-    c.oct--;
-    c.freq = 684;
-  } else {
-    c.freq = 340;
-  }
+  // ST3 / OpenMPT: DoFreqSlide(period, -param*4)
+  s3m_do_freq_slide(channel[chan].period, -(int)amount * 4);
 }
 
 void Cs3mPlayer::slide_up(unsigned char chan, unsigned char amount)
 {
-  s3mchan &c = channel[chan];
-
-  if (c.freq + amount < 686) {
-    c.freq += amount;
-  } else if (c.oct < 7) {
-    c.oct++;
-    c.freq = 341;
-  } else {
-    c.freq = 686;
-  }
+  // ST3 / OpenMPT: DoFreqSlide(period, +param*4)
+  s3m_do_freq_slide(channel[chan].period, (int)amount * 4);
 }
 
 void Cs3mPlayer::vibrato(unsigned char chan, unsigned char info)
@@ -598,12 +683,20 @@ void Cs3mPlayer::vibrato(unsigned char chan, unsigned char info)
 
 void Cs3mPlayer::tone_portamento(unsigned char chan, unsigned char info)
 {
-  const s3mchan &c = channel[chan];
+  s3mchan &c = channel[chan];
 
-  if (c.freq + (c.oct << 10) < c.nextfreq + (c.nextoct << 10))
-    slide_up(chan,info);
-  if (c.freq + (c.oct << 10) > c.nextfreq + (c.nextoct << 10))
-    slide_down(chan,info);
+  if (!c.nextperiod)
+    return;
+
+  if (c.period > c.nextperiod) {
+    slide_up(chan, info);
+    if (c.period < c.nextperiod)
+      c.period = c.nextperiod;
+  } else if (c.period < c.nextperiod) {
+    slide_down(chan, info);
+    if (c.period > c.nextperiod)
+      c.period = c.nextperiod;
+  }
 
   setfreq(chan);
 }

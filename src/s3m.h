@@ -81,8 +81,9 @@ class Cs3mPlayer: public CPlayer
   } pattern[99][64][32];
 
   struct s3mchan {
-    unsigned short freq,nextfreq;
-    unsigned char oct,vol,inst,fx,info,dualinfo,key,nextoct,trigger,note;
+    // ST3 Amiga-style period (OpenMPT FreqS3MTable space); slides act here.
+    unsigned short period,nextperiod;
+    unsigned char oct,vol,inst,fx,info,dualinfo,key,trigger,note;
   } channel[9];
 
   s3mheader header;

@@ -47,6 +47,7 @@ static const char *filelist[] = {
   "ADAGIO.DFM",		// Digital-FM
   "adlibsp.s3m",	// Scream Tracker 3
   "ds9.s3m",		// Scream Tracker 3 (Bisqwit, AdMel + SCRS magic)
+  "tstslide.s3m",	// Scream Tracker 3 (slide/portamento test)
   "ALLOYRUN.RAD",	// Reality AdLib Tracker (v1)
   "dystopia.rad",   // Reality AdLib Tracker (v2)
   "canonind.rad",   // Reality AdLib Tracker (v2 + MIDI)
