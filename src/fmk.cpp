@@ -386,6 +386,9 @@ bool CfmkPlayer::parse()
         if (off == 0 || off + 50 > m_size) continue;
         const uint8_t *id = d + off;
         fmk_instr_t *ins = &m_instrs[i];
+        /* instrument name fields, 12 and 27 bytes accordingly, space-padded */
+        cpy_name(ins->filename, id, 12);
+        cpy_name(ins->name, id + 12, 27);
         for (int r = 0; r < (int)FMK_INST_REGS; r++)
             ins->regs[r] = id[39 + r];  // 39..49: 20h,23h,40h,43h,60h,63h,80h,83h,E0h,E3h,C0h
     }

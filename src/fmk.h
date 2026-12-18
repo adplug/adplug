@@ -51,6 +51,11 @@ public:
     std::string gettype() { return std::string("FM-Kingtracker"); }
     std::string gettitle() { return std::string(m_song_name); }
     std::string getauthor() { return std::string(m_composer); }
+    std::string getinstrument(unsigned int n) {
+        if (n >= m_num_instrs || n >= FMK_MAX_INSTRS)
+            return std::string();
+        return std::string(m_instrs[n].name);
+    }
     unsigned int getinstruments() { return m_num_instrs; }
     unsigned int getpatterns() { return m_num_patterns; }
     unsigned int getpattern() { return m_cur_pattern; }
@@ -69,6 +74,8 @@ protected:
     static const unsigned int FMK_REG_BANK = 256;
 
     struct fmk_instr_t {
+        char filename[13];
+        char name[28];
         uint8_t regs[FMK_INST_REGS];  // 20h,23h,40h,43h,60h,63h,80h,83h,E0h,E3h,C0h
     };
 
