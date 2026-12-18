@@ -73,10 +73,10 @@ protected:
     };
 
     struct fmk_cell_t {
-        uint8_t note;      // 0 = none, packed octave*16+semitone, 254 = cut
+        uint8_t note;      // 0 = none, packed octave*16+semitone, 254 = cut, 0xFF = empty
         uint8_t instr;
-        uint8_t volume;    // OPL attenuation 0..63
-        uint8_t cmd;       // effect command 1..22
+        uint8_t volume;    // OPL attenuation 0..63, 0xFF = empty
+        uint8_t cmd;       // effect command 1..21
         uint8_t infobyte;
         uint8_t flags;     // bit0 note, bit1 instr, bit2 vol, bit3 cmd
     };
@@ -101,22 +101,27 @@ protected:
         uint8_t  cut;
 
         uint8_t  vol_slide;
-        uint8_t  vib_speed, vib_depth, vib_phase;
-        uint8_t  trem_speed, trem_depth, trem_phase;
+        uint8_t  lfo_phase;      // shared vibrato/tremolo phase
+        uint8_t  lfo_wave;       // N0x table 1..5
         uint8_t  arp_x, arp_y, arp_on;
-        uint8_t  arp_count;         // persistent Jxy step counter (0 base, 1 +x, 2 +y)
+        uint8_t  arp_count;      // Jxy/Ixx counter
         /* Gxx tone portamento.  FMKING latches the target ONCE, when the row's
            note arrives, and keeps a fixed slide direction from then on (it does
            not re-derive the direction from the live frequency each tick). */
         uint16_t port_target;       // target F-Number
         uint8_t  port_target_note;  // target note byte; its octave nibble gates the clamp
         uint8_t  port_dir;          // latched: 0 = sliding down, 1 = up
-        uint8_t  port_pending;      // row note awaiting latch (0 = none)
+        uint8_t  port_pending;      // row note awaiting latch (0xFF = none)
         uint8_t  retrig_speed;
         uint8_t  mod_vol, car_vol;
         uint8_t  wave_sel;
-        uint8_t  mod_params[8];
-        uint8_t  car_params[8];
+        uint8_t  pan_shadow;     // last C0 stereo bits
+        uint8_t  sh20m, sh20c;
+        uint8_t  sh40m, sh40c;
+        uint8_t  sh60m, sh60c;
+        uint8_t  sh80m, sh80c;
+        uint8_t  she0m, she0c;
+        uint8_t  shfee;
 
         uint16_t cur_fnum;
         uint8_t  cur_block;
@@ -156,18 +161,18 @@ private:
     uint8_t   m_pos_order;
     uint8_t   m_cur_pattern;
     uint8_t   m_row;
-    uint8_t   m_jump_pending;  // Bxx/Pxx scheduled for the end of the current row
-    uint8_t   m_jump_order;
-    uint8_t   m_jump_row;
-    uint8_t   m_tick;
+    uint8_t   m_order_advance; // Pxx advances the order list
     uint8_t   m_speed;
+    uint8_t   m_speed_count;   // ticks until next row
     uint8_t   m_opl3;
     uint8_t   m_stereo;
     uint8_t   m_rhythm;
-    uint8_t   m_div5;          // ISR's every-5th-tick divider
+    uint8_t   m_div5;          // ISR's every-5th-tick flag
+    uint8_t   m_div5_count;    // 5-tick counter
+    uint8_t   m_first_tick;    // 1 on the row tick
     uint32_t  m_frame;         // total ticks rendered
     int       m_song_end;
-    int       m_cur_chip;     // last bank selected via setchip(), -1 = unknown
+    int       m_cur_chip;      // last bank selected via setchip(), -1 = unknown
 
     fmk_chan_t m_ch[FMK_MAX_CH];
     fmk_cell_t m_cells[FMK_MAX_CH];
@@ -181,6 +186,7 @@ private:
     void oplwrite(uint16_t reg, uint8_t val);
 
     int  track_to_chan(int track, uint8_t *opl_ch, uint8_t *is4op, uint8_t *is4op_main);
+    int  track_keys_on(int track);
     void write_op_reg_ch(uint8_t ch, uint8_t slot, uint8_t base, uint8_t val);
     uint8_t read_op_reg_ch(uint8_t ch, uint8_t slot, uint8_t base);
     void write_op_reg(uint8_t opl_ch, uint8_t op, uint8_t base, uint8_t val);
@@ -189,13 +195,17 @@ private:
     void apply_instrument(int ci, uint8_t inst_idx);
     static void slide_set_block(fmk_chan_t *c, int block);
     void write_freq(int ci, uint16_t fnum, uint8_t block, uint8_t keyon);
-    void set_freq_key(int ci, uint8_t keyon);
+    static uint8_t chan_b0(const fmk_chan_t *c, uint16_t fnum, uint8_t keyon);
+    void apply_volume_amount(int ci, uint8_t vol);
     void apply_volume(int ci);
+    void restore_levels(int ci);
     void decompress_pattern(uint8_t pat);
     void load_row_cells();
     void handle_row();
     void handle_tick_effects();
+    void apply_cm_param(int ci, uint8_t info, int carrier);
     void handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtick);
+    void select_order();
     void advance_row();
 };
 

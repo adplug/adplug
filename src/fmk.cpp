@@ -35,16 +35,26 @@
 #include "fmk.h"
 #include "debug.h"
 
-/* OPL note frequency table.  The FMK note byte is packed as octave*16 +
-   semitone (NOT a linear index): block = note>>4, semitone = (note&0x0F)-1. */
-static const uint16_t g_fnum_tab[12] = {
-    0x159, 0x16D, 0x183, 0x19A, 0x1B3, 0x1CC,
-    0x1E8, 0x205, 0x223, 0x244, 0x267, 0x28B
+/* FMKING.EXE indexes F-num tables by the raw note nibble. */
+static const uint16_t g_fnum_tab[32] = {
+    0x0056, 0x0159, 0x016D, 0x0183, 0x019A, 0x01B3, 0x01CC, 0x01E8,
+    0x0205, 0x0223, 0x0244, 0x0267, 0x028B, 0x0159, 0x016D, 0x0183,
+    0x019A, 0x01B3, 0x01CC, 0x01E8, 0x0205, 0x0223, 0x0244, 0x0267,
+    0x028B, 0x0159, 0x016D, 0x0183, 0x019A, 0x01B3, 0x0000, 0x3001
 };
 
-/* Signed sine LFO and phase-increment tables, shared by vibrato and tremolo.
-   Each tick the 8-bit phase advances by g_speedtab[speed nibble]; the offset
-   is the table value divided by a depth-dependent divisor (truncating). */
+static uint16_t fnum_from_nibble(uint8_t nibble)
+{
+    return g_fnum_tab[nibble & 0x1F];
+}
+
+static void note_to_fb(uint8_t note, uint16_t *fnum, uint8_t *block)
+{
+    *fnum = fnum_from_nibble(note & 0x0F);
+    *block = (uint8_t)((note >> 4) & 0x07);
+}
+
+/* Signed sine LFO and phase-increment tables, shared by vibrato and tremolo. */
 static const signed char g_lfo_sine[256] = {
      1,    4,    7,   10,   13,   16,   20,   23,   26,   29,   32,   35,   38,   41,   44,   47,
     49,   52,   55,   58,   61,   63,   66,   69,   71,   74,   76,   79,   81,   84,   86,   88,
@@ -67,6 +77,97 @@ static const signed char g_lfo_sine[256] = {
 static const uint8_t g_speedtab[17] = {
     0, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31
 };
+
+/* N0x alternate LFO tables from FMKING.EXE. */
+static const signed char g_lfo_saw[256] = {
+     127,  126,  125,  124,  123,  122,  121,  120,  119,  118,  117,  116,  115,  114,  113,  112,
+     111,  110,  109,  108,  107,  106,  105,  104,  103,  102,  101,  100,   99,   98,   97,   96,
+      95,   94,   93,   92,   91,   90,   89,   88,   87,   86,   85,   84,   83,   82,   81,   80,
+      79,   78,   77,   76,   75,   74,   73,   72,   71,   70,   69,   68,   67,   66,   65,   64,
+      63,   62,   61,   60,   59,   58,   57,   56,   55,   54,   53,   52,   51,   50,   49,   48,
+      47,   46,   45,   44,   43,   42,   41,   40,   39,   38,   37,   36,   35,   34,   33,   32,
+      31,   30,   29,   28,   27,   26,   25,   24,   23,   22,   21,   20,   19,   18,   17,   16,
+      15,   14,   13,   12,   11,   10,    9,    8,    7,    6,    5,    4,    3,    2,    1,    0,
+      -1,   -2,   -3,   -4,   -5,   -6,   -7,   -8,   -9,  -10,  -11,  -12,  -13,  -14,  -15,  -16,
+     -17,  -18,  -19,  -20,  -21,  -22,  -23,  -24,  -25,  -26,  -27,  -28,  -29,  -30,  -31,  -32,
+     -33,  -34,  -35,  -36,  -37,  -38,  -39,  -40,  -41,  -42,  -43,  -44,  -45,  -46,  -47,  -48,
+     -49,  -50,  -51,  -52,  -53,  -54,  -55,  -56,  -57,  -58,  -59,  -60,  -61,  -62,  -63,  -64,
+     -65,  -66,  -67,  -68,  -69,  -70,  -71,  -72,  -73,  -74,  -75,  -76,  -77,  -78,  -79,  -80,
+     -81,  -82,  -83,  -84,  -85,  -86,  -87,  -88,  -89,  -90,  -91,  -92,  -93,  -94,  -95,  -96,
+     -97,  -98,  -99, -100, -101, -102, -103, -104, -105, -106, -107, -108, -109, -110, -111, -112,
+    -113, -114, -115, -116, -117, -118, -119, -120, -121, -122, -123, -124, -125, -126, -127, -127,
+};
+static const signed char g_lfo_sqr[256] = {
+     127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,
+     127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,
+     127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,
+     127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,
+     127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,
+     127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,
+     127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,
+     127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127,  127, -127,
+    -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127,
+    -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127,
+    -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127,
+    -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127,
+    -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127,
+    -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127,
+    -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127,
+    -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127, -127,
+};
+static const signed char g_lfo_w4[256] = {
+       3,    6,    9,   12,   16,   19,   22,   25,   28,   31,   34,   37,   40,   43,   46,   49,
+      51,   54,   57,   60,   63,   65,   68,   71,   73,   76,   78,   81,   83,   85,   88,   90,
+      92,   94,   96,   98,  100,  102,  104,  106,  107,  109,  111,  112,  113,  115,  116,  117,
+     118,  120,  121,  122,  122,  123,  124,  125,  125,  126,  126,  126,  127,  127,  127,  127,
+     127,  127,  127,  126,  126,  126,  125,  125,  124,  123,  122,  122,  121,  120,  118,  117,
+     116,  115,  113,  112,  111,  109,  107,  106,  104,  102,  100,   98,   96,   94,   92,   90,
+      88,   85,   83,   81,   78,   76,   73,   71,   68,   65,   63,   60,   57,   54,   51,   49,
+      46,   43,   40,   37,   34,   31,   28,   25,   22,   19,   16,   12,    9,    6,    3,    0,
+       3,    6,    9,   12,   16,   19,   22,   25,   28,   31,   34,   37,   40,   43,   46,   49,
+      51,   54,   57,   60,   63,   65,   68,   71,   73,   76,   78,   81,   83,   85,   88,   90,
+      92,   94,   96,   98,  100,  102,  104,  106,  107,  109,  111,  112,  113,  115,  116,  117,
+     118,  120,  121,  122,  122,  123,  124,  125,  125,  126,  126,  126,  127,  127,  127,  127,
+     127,  127,  127,  126,  126,  126,  125,  125,  124,  123,  122,  122,  121,  120,  118,  117,
+     116,  115,  113,  112,  111,  109,  107,  106,  104,  102,  100,   98,   96,   94,   92,   90,
+      88,   85,   83,   81,   78,   76,   73,   71,   68,   65,   63,   60,   57,   54,   51,   49,
+      46,   43,   40,   37,   34,   31,   28,   25,   22,   19,   16,   12,    9,    6,    3,    0,
+};
+static const signed char g_lfo_w5[256] = {
+       1,    4,    7,   10,   13,   16,   20,   23,   26,   29,   32,   35,   38,   41,   44,   47,
+      49,   52,   55,   58,   61,   63,   66,   69,   71,   74,   76,   79,   81,   84,   86,   88,
+      90,   93,   95,   97,   99,  101,  103,  104,  106,  108,  109,  111,  112,  114,  115,  116,
+     118,  119,  120,  121,  122,  123,  123,  124,  125,  125,  126,  126,  126,  127,  127,  127,
+       1,    4,    7,   10,   13,   16,   20,   23,   26,   29,   32,   35,   38,   41,   44,   47,
+      49,   52,   55,   58,   61,   63,   66,   69,   71,   74,   76,   79,   81,   84,   86,   88,
+      90,   93,   95,   97,   99,  101,  103,  104,  106,  108,  109,  111,  112,  114,  115,  116,
+     118,  119,  120,  121,  122,  123,  123,  124,  125,  125,  126,  126,  126,  127,  127,  127,
+       1,    4,    7,   10,   13,   16,   20,   23,   26,   29,   32,   35,   38,   41,   44,   47,
+      49,   52,   55,   58,   61,   63,   66,   69,   71,   74,   76,   79,   81,   84,   86,   88,
+      90,   93,   95,   97,   99,  101,  103,  104,  106,  108,  109,  111,  112,  114,  115,  116,
+     118,  119,  120,  121,  122,  123,  123,  124,  125,  125,  126,  126,  126,  127,  127,  127,
+       1,    4,    7,   10,   13,   16,   20,   23,   26,   29,   32,   35,   38,   41,   44,   47,
+      49,   52,   55,   58,   61,   63,   66,   69,   71,   74,   76,   79,   81,   84,   86,   88,
+      90,   93,   95,   97,   99,  101,  103,  104,  106,  108,  109,  111,  112,  114,  115,  116,
+     118,  119,  120,  121,  122,  123,  123,  124,  125,  125,  126,  126,  126,  127,  127,  127,
+};
+
+static const signed char *lfo_table(uint8_t wave)
+{
+    switch (wave) {
+    case 2: return g_lfo_saw;
+    case 3: return g_lfo_sqr;
+    case 4: return g_lfo_w4;
+    case 5: return g_lfo_w5;
+    default: return g_lfo_sine;
+    }
+}
+
+static int lfo_value(uint8_t wave, uint8_t phase, int divisor)
+{
+    if (divisor < 1) divisor = 1;
+    return (int)lfo_table(wave)[phase] / divisor;
+}
 
 static uint16_t rd16(const uint8_t *p) { return (uint16_t)(p[0] | (p[1] << 8)); }
 static uint32_t rd32(const uint8_t *p) {
@@ -92,43 +193,30 @@ static void cpy_name(char *dst, const uint8_t *src, int n)
     dst[len] = '\0';
 }
 
-static void note_to_fb(uint8_t note, uint16_t *fnum, uint8_t *block)
+static uint8_t pan_bits(uint8_t pan)
 {
-    if (note < 1) { *fnum = 0; *block = 0; return; }
-    int semi = (note & 0x0F) - 1;
-    if (semi < 0) semi = 0;
-    if (semi > 11) semi = 11;
-    *fnum = g_fnum_tab[semi];
-    *block = (uint8_t)((note >> 4) & 0x07);
+    /* Pan 0/1/2 -> stereo bits 0x20/0x30/0x10. */
+    if (pan == 0) return 0x20;
+    if (pan == 2) return 0x10;
+    return 0x30;
 }
 
-static void note_add_fb(uint8_t note, int add, uint16_t *fnum, uint8_t *block)
+static uint8_t pair_partner(uint8_t main_ch)
 {
-    if (note < 1) { *fnum = 0; *block = 0; return; }
-    int semi = (note & 0x0F) - 1;
-    if (semi < 0) semi = 0;
-    int oct = (note >> 4) & 0x07;
-    int a = oct * 12 + semi + add;
-    if (a < 0) a = 0;
-    oct = a / 12;
-    semi = a % 12;
-    if (oct > 7) oct = 7;
-    *fnum = g_fnum_tab[semi];
-    *block = (uint8_t)oct;
+    return (uint8_t)(main_ch + 3);
 }
 
-/* signed LFO offset for the current phase (see table comment above). */
-static int lfo_value(uint8_t phase, int divisor)
+uint8_t CfmkPlayer::chan_b0(const fmk_chan_t *c, uint16_t fnum, uint8_t keyon)
 {
-    if (divisor < 1) divisor = 1;
-    return (int)g_lfo_sine[phase] / divisor;
+    uint8_t block = (uint8_t)((c->cur_note & 0x70) >> 2);
+    return (uint8_t)(((fnum >> 8) & 0x03) | block | (keyon ? 0x20 : 0x00));
 }
 
-static uint8_t vol_to_att(uint8_t vol)
-{
-    if (vol > 63) vol = 63;
-    return vol;
-}
+/* Slides keep the F-Number inside the one-octave window [0x156, 0x2AC]; on
+   leaving it the value wraps by a CONSTANT +/-0x156 and the octave steps by
+   one.  Deliberately not a x2 rescale, which would round differently. */
+#define FMK_FNUM_LO 0x156
+#define FMK_FNUM_HI 0x2AC
 
 /*** public methods **************************************/
 
@@ -156,7 +244,7 @@ CfmkPlayer::CfmkPlayer(Copl *newopl)
     memset(m_track_pan, 0, sizeof(m_track_pan));
     memset(m_track_type, 0, sizeof(m_track_type));
     memset(m_track_opl, 0, sizeof(m_track_opl));
-    memset(m_order, 0, sizeof(m_order));
+    memset(m_order, 0xFF, sizeof(m_order));
     memset(m_pat_ptr, 0, sizeof(m_pat_ptr));
     memset(m_instr_ptr, 0, sizeof(m_instr_ptr));
     memset(m_instrs, 0, sizeof(m_instrs));
@@ -165,15 +253,15 @@ CfmkPlayer::CfmkPlayer(Copl *newopl)
     m_pos_order = 0;
     m_cur_pattern = 0;
     m_row = 0;
-    m_jump_pending = 0;
-    m_jump_order = 0;
-    m_jump_row = 0;
-    m_tick = 0;
-    m_speed = 6;
+    m_order_advance = 1;
+    m_speed = 7;
+    m_speed_count = 7;
     m_opl3 = 0;
     m_stereo = 0;
     m_rhythm = 0;
     m_div5 = 0;
+    m_div5_count = 5;
+    m_first_tick = 0;
     m_frame = 0;
     m_song_end = 0;
     m_cur_chip = -1;
@@ -230,6 +318,7 @@ bool CfmkPlayer::parse()
 {
     const uint8_t *d = m_data;
 
+    if (m_size < 77) return false;
     if (memcmp(d, "FMK!", 4) != 0) return false;
     if (d[60] != 0xF4) return false;
 
@@ -246,6 +335,8 @@ bool CfmkPlayer::parse()
     m_num_patterns = d[76];
 
     m_num_tracks = (m_file_type >= 2) ? 18 : 20;
+
+    if (m_size < (size_t)(82 + m_num_tracks)) return false;
 
     /* track pan: 5 bytes hold 4 tracks each */
     size_t p = 77;
@@ -264,7 +355,9 @@ bool CfmkPlayer::parse()
     }
     p = 82 + m_num_tracks;
 
-    /* order list */
+    /* FMKING.EXE ends the order list at any byte > 0x3F. */
+    memset(m_order, 0xFF, sizeof(m_order));
+    if (p + m_order_len + 2 > m_size) return false;
     for (int i = 0; i < m_order_len && i < 255; i++)
         m_order[i] = d[p + i];
     p += m_order_len;
@@ -273,12 +366,14 @@ bool CfmkPlayer::parse()
     p += 2;
 
     /* instrument pointers */
+    if (p + (size_t)m_num_instrs * 2 > m_size) return false;
     for (int i = 0; i < m_num_instrs && (unsigned)i < FMK_MAX_INSTRS; i++) {
         m_instr_ptr[i] = rd16(d + p);
         p += 2;
     }
 
     /* pattern pointers (long) */
+    if (p + (size_t)m_num_patterns * 4 > m_size) return false;
     for (int i = 0; i < m_num_patterns && (unsigned)i < FMK_MAX_PATTERNS; i++) {
         m_pat_ptr[i] = rd32(d + p);
         p += 4;
@@ -330,6 +425,13 @@ int CfmkPlayer::track_to_chan(int track, uint8_t *opl_ch, uint8_t *is4op,
     return 1;
 }
 
+int CfmkPlayer::track_keys_on(int track)
+{
+    /* Types 0 and 6 key-on; rhythm types write pitch only. */
+    uint8_t ty = m_track_type[track];
+    return (ty == 0 || ty == 6);
+}
+
 void CfmkPlayer::write_op_reg_ch(uint8_t ch, uint8_t slot, uint8_t base, uint8_t val)
 {
     uint8_t bank = (ch >= 9) ? 1 : 0;
@@ -360,7 +462,7 @@ void CfmkPlayer::write_op_reg(uint8_t opl_ch, uint8_t op, uint8_t base, uint8_t 
     if (op < 2)
         write_op_reg_ch(opl_ch, (op == 1) ? 3 : 0, base, val);
     else
-        write_op_reg_ch((uint8_t)(opl_ch + 3), (op == 3) ? 3 : 0, base, val);
+        write_op_reg_ch(pair_partner(opl_ch), (op == 3) ? 3 : 0, base, val);
 }
 
 uint8_t CfmkPlayer::read_op_reg(uint8_t opl_ch, uint8_t op, uint8_t base)
@@ -368,7 +470,7 @@ uint8_t CfmkPlayer::read_op_reg(uint8_t opl_ch, uint8_t op, uint8_t base)
     if (op < 2)
         return read_op_reg_ch(opl_ch, (op == 1) ? 3 : 0, base);
     else
-        return read_op_reg_ch((uint8_t)(opl_ch + 3), (op == 3) ? 3 : 0, base);
+        return read_op_reg_ch(pair_partner(opl_ch), (op == 3) ? 3 : 0, base);
 }
 
 void CfmkPlayer::write_chan_reg(uint8_t opl_ch, uint8_t base, uint8_t val)
@@ -380,7 +482,7 @@ void CfmkPlayer::write_chan_reg(uint8_t opl_ch, uint8_t base, uint8_t val)
     oplwrite(reg, val);
 }
 
-/* Program an instrument into a channel's OPL operators.  inst_idx is 1-based. */
+/* Write the raw 1-based instrument patch; caller applies volume. */
 void CfmkPlayer::apply_instrument(int ci, uint8_t inst_idx)
 {
     fmk_chan_t *c = &m_ch[ci];
@@ -391,40 +493,28 @@ void CfmkPlayer::apply_instrument(int ci, uint8_t inst_idx)
     /* Every track (including type-6 4-op tracks) is programmed as a plain 2-op
        voice on its own channel; the two channels of a 4-op pair are combined in
        hardware via reg 0x104. */
-    uint8_t r20[2] = { ins->regs[0], ins->regs[1] };
-    uint8_t r40[2] = { ins->regs[2], ins->regs[3] };
-    uint8_t r60[2] = { ins->regs[4], ins->regs[5] };
-    uint8_t r80[2] = { ins->regs[6], ins->regs[7] };
-    uint8_t rE0[2] = { ins->regs[8], ins->regs[9] };
+    write_op_reg(opl_ch, 0, 0x20, ins->regs[0]);
+    write_op_reg(opl_ch, 1, 0x20, ins->regs[1]);
+    write_op_reg(opl_ch, 0, 0x40, ins->regs[2]);
+    write_op_reg(opl_ch, 1, 0x40, ins->regs[3]);
+    write_op_reg(opl_ch, 0, 0x60, ins->regs[4]);
+    write_op_reg(opl_ch, 1, 0x60, ins->regs[5]);
+    write_op_reg(opl_ch, 0, 0x80, ins->regs[6]);
+    write_op_reg(opl_ch, 1, 0x80, ins->regs[7]);
+    write_op_reg(opl_ch, 0, 0xE0, ins->regs[8]);
+    write_op_reg(opl_ch, 1, 0xE0, ins->regs[9]);
 
-    for (int o = 0; o < 2; o++) {
-        write_op_reg(opl_ch, o, 0x20, r20[o]);
-        write_op_reg(opl_ch, o, 0x40, r40[o]);
-        write_op_reg(opl_ch, o, 0x60, r60[o]);
-        write_op_reg(opl_ch, o, 0x80, r80[o]);
-        write_op_reg(opl_ch, o, 0xE0, rE0[o]);
-    }
-
-    /* C0h: feedback (bits0-2) + connection (bit3) */
-    uint8_t c0 = ins->regs[10] & 0x0F;
-    write_chan_reg(opl_ch, 0xC0, c0);
-
-    /* pan via C0h bits4-5 (OPL3 stereo).  FMK pan is L/R swapped relative to OPL:
-       pan=0(left)->0x20, pan=2(right)->0x10, centre->0x30. */
-    if (m_opl3 && m_stereo) {
-        uint8_t panbits = (c->pan == 0) ? 0x20 : (c->pan == 2 ? 0x10 : 0x30);
-        uint8_t cur = m_regs[(opl_ch >= 9 ? 1 : 0) * FMK_REG_BANK + 0xC0 + (opl_ch % 9)];
-        write_chan_reg(opl_ch, 0xC0, (uint8_t)((cur & 0x0F) | panbits));
-    }
+    /* C0 keeps the live pan shadow. */
+    write_chan_reg(opl_ch, 0xC0, (uint8_t)(c->pan_shadow | (ins->regs[10] & 0x0F)));
 
     memcpy(c->inst_regs, ins->regs, FMK_INST_REGS);
+    c->sh20m = ins->regs[0]; c->sh20c = ins->regs[1];
+    c->sh40m = ins->regs[2]; c->sh40c = ins->regs[3];
+    c->sh60m = ins->regs[4]; c->sh60c = ins->regs[5];
+    c->sh80m = ins->regs[6]; c->sh80c = ins->regs[7];
+    c->she0m = ins->regs[8]; c->she0c = ins->regs[9];
+    c->shfee = ins->regs[10];
 }
-
-/* Slides keep the F-Number inside the one-octave window [0x156, 0x2AC]; on
-   leaving it the value wraps by a CONSTANT +/-0x156 and the octave steps by
-   one.  Deliberately not a x2 rescale, which would round differently. */
-#define FMK_FNUM_LO 0x156
-#define FMK_FNUM_HI 0x2AC
 
 /* Step the channel's octave, keeping the note byte's octave nibble in sync.
    FMKING rewrites only that nibble and leaves the semitone nibble stale, which
@@ -445,36 +535,68 @@ void CfmkPlayer::write_freq(int ci, uint16_t fnum, uint8_t block, uint8_t keyon)
     write_chan_reg(opl_ch, 0xB0, b1);
 }
 
-void CfmkPlayer::set_freq_key(int ci, uint8_t keyon)
-{
-    fmk_chan_t *c = &m_ch[ci];
-    write_freq(ci, c->cur_fnum, c->cur_block, keyon);
-}
-
 /* The FMK volume column stores an OPL *attenuation* directly (0=loudest,
-   63=silent) and, unlike ST3-derived FM trackers, FMKING ADDS it to BOTH
-   operators' instrument base levels (Mle/Cle), clamped to 63. */
-void CfmkPlayer::apply_volume(int ci)
+   63=silent) and FMKING ADDS it to BOTH operators' instrument base levels
+   (Mle/Cle), clamped to 63. */
+void CfmkPlayer::apply_volume_amount(int ci, uint8_t vol)
 {
     fmk_chan_t *c = &m_ch[ci];
     uint8_t opl_ch = c->opl_ch;
-    uint8_t vol = vol_to_att(c->cur_vol);
+    if (vol > 63) vol = 63;
     int m = (c->inst_regs[2] & 0x3F) + vol; if (m > 63) m = 63;
     int cr = (c->inst_regs[3] & 0x3F) + vol; if (cr > 63) cr = 63;
-    write_op_reg(opl_ch, 0, 0x40, (uint8_t)((c->inst_regs[2] & 0xC0) | m));
-    write_op_reg(opl_ch, 1, 0x40, (uint8_t)((c->inst_regs[3] & 0xC0) | cr));
+    /* Keep live KSL bits. */
+    c->sh40m = (uint8_t)((c->sh40m & 0xC0) | m);
+    c->sh40c = (uint8_t)((c->sh40c & 0xC0) | cr);
+    write_op_reg(opl_ch, 0, 0x40, c->sh40m);
+    write_op_reg(opl_ch, 1, 0x40, c->sh40c);
+}
+
+void CfmkPlayer::apply_volume(int ci)
+{
+    uint8_t vol = m_ch[ci].cur_vol;
+    if (vol > 0x3F) vol = 0;
+    apply_volume_amount(ci, vol);
+}
+
+/* 0xFF restores instrument operator levels. */
+void CfmkPlayer::restore_levels(int ci)
+{
+    fmk_chan_t *c = &m_ch[ci];
+    c->sh40m = c->inst_regs[2];
+    c->sh40c = c->inst_regs[3];
+    write_op_reg(c->opl_ch, 0, 0x40, c->sh40m);
+    write_op_reg(c->opl_ch, 1, 0x40, c->sh40c);
+    c->cur_vol = 0xFF;
 }
 
 /* Decompress a packed pattern into m_pat_cache[pat]. */
 void CfmkPlayer::decompress_pattern(uint8_t pat)
 {
     if (pat >= m_num_patterns) {
-        memset(m_cells, 0, sizeof(m_cells));
+        for (int t = 0; t < (int)FMK_MAX_CH; t++) {
+            m_cells[t].note = 0xFF;
+            m_cells[t].instr = 0xFF;
+            m_cells[t].volume = 0xFF;
+            m_cells[t].cmd = 0;
+            m_cells[t].infobyte = 0;
+            m_cells[t].flags = 0;
+        }
         return;
     }
+    if (m_pat_loaded[pat])
+        return;
+
     uint32_t off = m_pat_ptr[pat];
     if (off == 0 || off + 2 > m_size) {
-        memset(m_cells, 0, sizeof(m_cells));
+        for (int t = 0; t < (int)FMK_MAX_CH; t++) {
+            m_cells[t].note = 0xFF;
+            m_cells[t].instr = 0xFF;
+            m_cells[t].volume = 0xFF;
+            m_cells[t].cmd = 0;
+            m_cells[t].infobyte = 0;
+            m_cells[t].flags = 0;
+        }
         return;
     }
     const uint8_t *pd = m_data + off;
@@ -486,37 +608,72 @@ void CfmkPlayer::decompress_pattern(uint8_t pat)
     uint8_t row_cells[FMK_MAX_CH * 6];
     int row = 0;
     while (p < end && row < (int)FMK_MAX_ROWS) {
-        memset(row_cells, 0, sizeof(row_cells));
+        /* Empty cells are note/instr/vol 0xFF, cmd/info 0. */
+        for (int ti = 0; ti < (int)FMK_MAX_CH; ti++) {
+            uint8_t *cl = &row_cells[ti * 6];
+            cl[0] = 0xFF; cl[1] = 0xFF; cl[2] = 0xFF;
+            cl[3] = 0; cl[4] = 0; cl[5] = 0;
+        }
         for (;;) {
             if (p >= end) break;
             uint8_t b = *p++;
             if (b == 0) break;              /* row done */
             int track = (b & 0x1F);         /* 1..20 */
+            int need = ((b & 0x20) ? 2 : 0) + ((b & 0x40) ? 1 : 0) + ((b & 0x80) ? 2 : 0);
+            if (p + need > end) { p = end; break; }
             if (track < 1 || track > (int)FMK_MAX_CH) {
                 /* still must consume this cell's bytes to stay in sync */
-                if (b & 0x20) p += 2;
-                if (b & 0x40) p += 1;
-                if (b & 0x80) p += 2;
+                p += need;
                 continue;
             }
             int ti = track - 1;
             uint8_t *cl = &row_cells[ti * 6];
-            if (b & 0x20) { cl[0] = *p++; cl[1] = *p++; cl[5] |= 0x01 | 0x02; }
-            if (b & 0x40) { cl[2] = *p++; cl[5] |= 0x04; }
-            if (b & 0x80) { cl[3] = *p++; cl[4] = *p++; cl[5] |= 0x08; }
+            if (b & 0x20) {
+                cl[0] = *p++; cl[1] = *p++;
+                cl[5] |= 0x01 | 0x02;
+            }
+            if (b & 0x40) {
+                cl[2] = *p++;
+                cl[5] |= 0x04;
+            }
+            if (b & 0x80) {
+                uint8_t cmd = *p++;
+                uint8_t info = *p++;
+                /* Commands >= 0x16 are discarded. */
+                if (cmd < 0x16) {
+                    cl[3] = cmd;
+                    cl[5] |= 0x08;
+                }
+                cl[4] = info;
+            }
         }
         memcpy(m_pat_cache[pat][row], row_cells, sizeof(row_cells));
         row++;
     }
-    for (; row < (int)FMK_MAX_ROWS; row++)
-        memset(m_pat_cache[pat][row], 0, sizeof(row_cells));
+    for (; row < (int)FMK_MAX_ROWS; row++) {
+        memset(row_cells, 0, sizeof(row_cells));
+        for (int ti = 0; ti < (int)FMK_MAX_CH; ti++) {
+            uint8_t *cl = &row_cells[ti * 6];
+            cl[0] = 0xFF; cl[1] = 0xFF; cl[2] = 0xFF;
+        }
+        memcpy(m_pat_cache[pat][row], row_cells, sizeof(row_cells));
+    }
     m_pat_loaded[pat] = 1;
 }
 
 void CfmkPlayer::load_row_cells()
 {
-    if (m_cur_pattern >= FMK_MAX_PATTERNS) {
-        memset(m_cells, 0, sizeof(m_cells));
+    if (m_cur_pattern >= FMK_MAX_PATTERNS ||
+        m_cur_pattern >= m_num_patterns ||
+        !m_pat_loaded[m_cur_pattern]) {
+        for (int t = 0; t < (int)FMK_MAX_CH; t++) {
+            m_cells[t].note = 0xFF;
+            m_cells[t].instr = 0xFF;
+            m_cells[t].volume = 0xFF;
+            m_cells[t].cmd = 0;
+            m_cells[t].infobyte = 0;
+            m_cells[t].flags = 0;
+        }
         return;
     }
     const uint8_t *rc = m_pat_cache[m_cur_pattern][m_row];
@@ -534,19 +691,13 @@ void CfmkPlayer::load_row_cells()
 
 void CfmkPlayer::handle_row()
 {
-    /* Arpeggio is row-scoped, so clear it each row.  Vibrato/tremolo are NOT
-       cleared: the LFO runs on across rows until a new note or a zero-depth
-       re-arm stops it. */
-    for (int i = 0; i < (int)FMK_MAX_CH; i++)
-        m_ch[i].arp_on = 0;
+    m_first_tick = 1;
 
     for (int t = 0; t < (int)FMK_MAX_CH; t++) {
         fmk_cell_t *cl = &m_cells[t];
-        /* NB: a cell with no fields at all is deliberately NOT skipped here.
-           An empty command column is what triggers the pitch restore below, so
-           every mapped track has to be visited. */
         uint8_t opl_ch, is4op, is4op_main;
         if (!track_to_chan(t, &opl_ch, &is4op, &is4op_main)) continue;
+        if (opl_ch >= 0x12) continue;
         int ci = opl_ch;
         fmk_chan_t *c = &m_ch[ci];
         c->opl_ch = opl_ch;
@@ -554,178 +705,164 @@ void CfmkPlayer::handle_row()
         c->is_4op_main = is4op_main;
         c->active = 1;
 
-        /* The Jxy arpeggio cycle restarts only on a row that CHANGES the
-           instrument or keys a note.  Restating the same instrument, a note
-           under a tone portamento, or a bare J00 all leave it running. */
-        if (((cl->flags & 0x02) && cl->instr < 0xFD && cl->instr != c->cur_instr) ||
-            ((cl->flags & 0x01) && cl->note < 0xFD &&
-             !((cl->flags & 0x08) && cl->cmd == 7)))
+        /* Reload instrument only on a new number < 0xFD. */
+        if (cl->instr < 0xFD && cl->instr != c->cur_instr) {
+            uint8_t inst = cl->instr;
+            if (inst > 99) inst = 1;
+            c->note_on = 1;
+            c->cur_instr = inst;
             c->arp_count = 0;
+            apply_instrument(ci, inst);
+            /* Volume > 0x3F applies as 0 with the patch. */
+            uint8_t applied = (cl->volume > 0x3F) ? 0 : cl->volume;
+            apply_volume_amount(ci, applied);
+            c->cur_vol = applied;
+            /* Keep the command; copy info only if nonzero. */
+            c->cur_cmd = cl->cmd;
+            if (cl->infobyte) c->cur_info = cl->infobyte;
+        }
 
-        /* A new note resets the vibrato phase, tone portamento rows included;
-           note-off (0xFE) and empty cells do not. */
-        if ((cl->flags & 0x01) && cl->note < 0xF0)
-            c->vib_phase = 0;
-
-        int instr_applied = 0;
-        if (cl->flags & 0x02) {
-            c->cur_instr = cl->instr;
-            apply_instrument(ci, cl->instr);
-            instr_applied = 1;
-            /* Loading a patch applies THIS ROW's volume column to both
-               operator levels, not the channel's remembered value: re-imposing
-               an old volume would pin cruisin's bass silent at TL 63. */
-            if ((cl->flags & 0x04) && cl->volume < 0x40) {
-                c->cur_vol = cl->volume;
-                c->vol_set = 1;
-                apply_volume(ci);
+        /* Note < 0xF0 latches the Gxx target; Gxx keeps cur_note. */
+        if (cl->note < 0xF0) {
+            c->lfo_phase = 0;
+            c->port_pending = cl->note;
+            if (cl->cmd != 7) {
+                uint16_t fn; uint8_t bl;
+                c->cur_note = cl->note;
+                note_to_fb(cl->note, &fn, &bl);
+                c->cur_fnum = fn;
+                c->cur_block = bl;
             }
         }
-        if (cl->flags & 0x01) {
-            if (cl->note == 254) {
-                /* Note-off rebuilds B0 from the current note and clears only
-                   the key-on bit, so the release tail stays at pitch; 0x1C
-                   here would slam the block to 7 and detune it. */
-                c->cut = 1;
-                c->note_on = 0;
-                uint16_t fn; uint8_t bl;
-                note_to_fb(c->cur_note, &fn, &bl);
-                uint8_t b0 = (uint8_t)(((fn >> 8) & 0x03) |
-                                       ((c->cur_note & 0xF0) >> 2));
-                write_chan_reg(opl_ch, 0xB0, (uint8_t)(b0 & 0xDF));
-            } else if ((cl->flags & 0x08) && cl->cmd == 7 &&
-                       cl->note >= 1 && cl->note <= 253) {
-                c->port_pending = cl->note;
-            } else if (cl->note >= 1 && cl->note <= 253) {
-                int rhythm_type = (m_track_type[t] >= 1 && m_track_type[t] <= 5);
-                if (!instr_applied && c->cur_instr > 0 && c->cur_instr <= m_num_instrs)
-                    apply_instrument(ci, c->cur_instr);
+
+        /* Command stage. */
+        if (cl->cmd != 0) {
+            c->cur_cmd = cl->cmd;
+            if (cl->infobyte) {
+                c->cur_info = cl->infobyte;
+                c->info_was_zero = 0;
+            } else {
+                c->info_was_zero = 1;
+            }
+        } else {
+            c->info_was_zero = 0;
+            if (c->effect_ran) {
+                if (track_keys_on(t))
+                    write_freq(ci, c->cur_fnum, c->cur_block, c->note_on);
+                c->effect_ran = 0;
+                c->cur_cmd = 0;
+            }
+        }
+
+        /* Gxx rows skip note trigger. */
+        if (cl->cmd != 7) {
+            if (cl->note < 0xFD) {
+                c->arp_count = 0;
+                c->note_on = 1;
+                write_chan_reg(opl_ch, 0xB0, 0x1C);
                 c->cur_note = cl->note;
                 uint16_t fn; uint8_t bl;
                 note_to_fb(cl->note, &fn, &bl);
                 c->cur_fnum = fn;
                 c->cur_block = bl;
-                c->cut = 0;
-                if (rhythm_type) {
-                    c->note_on = 0;
-                    set_freq_key(ci, 0);
-                } else {
-                    c->note_on = 1;
-                    /* The LFO depth/speed latches survive a new note, so the
-                       sine continues under H00.  Key the channel OFF first so
-                       the envelope retriggers from attack. */
-                    write_chan_reg(opl_ch, 0xB0, 0x1C);
-                    set_freq_key(ci, 1);
-                }
-                /* NB: no volume re-apply here.  The volume stage below owns
-                   the operator levels; FMKING's note-on does not touch them. */
+                if (track_keys_on(t))
+                    write_freq(ci, fn, bl, 1);
+                else
+                    write_freq(ci, fn, bl, 0);
+            } else if (cl->note == 0xFE && track_keys_on(t)) {
+                uint16_t fn; uint8_t bl;
+                note_to_fb(c->cur_note, &fn, &bl);
+                uint8_t b0 = (uint8_t)(((fn >> 8) & 0x03) |
+                                       ((c->cur_note & 0xF0) >> 2));
+                write_chan_reg(opl_ch, 0xB0, (uint8_t)(b0 & 0xDF));
+                c->note_on = 0;
             }
         }
-        /* Volume column, skipped when it repeats the remembered value.  An
-           ABSENT column reads as 0xFF (keep the instrument's own levels), not
-           "re-apply the last value" -- that pinned cruisin's bass at TL 63. */
-        {
-            uint8_t vcol = (cl->flags & 0x04) ? cl->volume : 0xFF;
-            if (vcol != c->cur_vol) {
-                if (vcol < 0x40) {              /* set volume */
-                    c->cur_vol = vcol;
-                    c->vol_set = 1;
-                    apply_volume(ci);
-                }
-                /* 0x40..0xFE: ignored entirely */
+
+        /* Volume stage. */
+        if (cl->volume != c->cur_vol) {
+            if (cl->volume < 0x40) {
+                c->cur_vol = cl->volume;
+                apply_volume_amount(ci, cl->volume);
+            } else if (cl->volume == 0xFF && cl->instr < 0x64) {
+                restore_levels(ci);
             }
-        }
-        if (cl->flags & 0x08) {
-            /* Effect memory: ONE info byte per channel, shared by every command
-               and overwritten only when the row's byte is non-zero, so "xx00"
-               reuses the last non-zero info from ANY command. */
-            c->cur_cmd = cl->cmd;
-            if (cl->infobyte) { c->cur_info = cl->infobyte; c->info_was_zero = 0; }
-            else                c->info_was_zero = 1;
-            uint8_t einfo = c->cur_info;
-            /* Bxx, Pxx and Dxx treat an explicit 00 as a real zero rather than
-               reusing the memory.  For Dxx that zero means "reset the volume
-               offset", so an inherited info byte would make the slide run away. */
-            if (c->info_was_zero && (cl->cmd == 2 || cl->cmd == 16 || cl->cmd == 4))
-                einfo = 0;
-            handle_effect(ci, cl->cmd, einfo, 1);
-        } else if (c->effect_ran) {
-            /* Pitch restore: on the first row with an EMPTY command column,
-               re-assert the live F-Number/block to undo the displacement left
-               by arpeggio or vibrato, preserving key state. */
-            write_freq(ci, c->cur_fnum, c->cur_block, c->note_on);
-            c->effect_ran = 0;
-            c->cur_cmd = 0;
-            c->info_was_zero = 0;
         }
     }
 }
 
 void CfmkPlayer::handle_tick_effects()
 {
-    for (int ci = 0; ci < (int)FMK_MAX_CH; ci++) {
-        fmk_chan_t *c = &m_ch[ci];
-        if (!c->active) continue;
-
-        uint8_t cmd = c->cur_cmd;
-        if (cmd == 0) continue;
-
-        /* running volume/pitch slides, portamento, arpeggio, retrig */
-        handle_effect(ci, cmd, c->cur_info, 0);
+    /* Dispatch live commands on every tick, including the row tick. */
+    for (int t = 0; t < (int)FMK_MAX_CH; t++) {
+        uint8_t opl_ch, is4op, is4op_main;
+        if (!track_to_chan(t, &opl_ch, &is4op, &is4op_main)) continue;
+        fmk_chan_t *c = &m_ch[opl_ch];
+        if (!c->active || c->cur_cmd == 0) continue;
+        handle_effect(opl_ch, c->cur_cmd, c->cur_info, m_first_tick);
     }
 }
 
-/* Advance the row POSITION only; the tick loop processes the row.  Doing both
-   here ran every row twice, retriggering notes and giving each effect an extra
-   dispatch per row -- slides came out a third too fast at speed 3. */
-void CfmkPlayer::advance_row()
+void CfmkPlayer::select_order()
 {
-    if (m_jump_pending) {
-        m_jump_pending = 0;
-        m_pos_order = m_jump_order;
-        m_row = m_jump_row;
-        if (m_pos_order >= m_order_len || m_order[m_pos_order] == 0) {
-            m_song_end = 1;
-            return;
-        }
-        m_cur_pattern = m_order[m_pos_order];
-        decompress_pattern(m_cur_pattern);
+    if (m_pos_order >= 255) {
+        m_song_end = 1;
         return;
     }
-    m_row++;
-    if (m_row >= FMK_MAX_ROWS) {
-        m_row = 0;
-        m_pos_order++;
-        if (m_pos_order >= m_order_len || m_order[m_pos_order] == 0) {
-            m_song_end = 1;
-            return;
-        }
-        m_cur_pattern = m_order[m_pos_order];
-        decompress_pattern(m_cur_pattern);
+    uint8_t pat = m_order[m_pos_order];
+    if (pat > 0x3F) {
+        m_song_end = 1;
+        return;
     }
+    m_cur_pattern = pat;
+    decompress_pattern(m_cur_pattern);
+}
+
+/* Advance the row POSITION only; the tick loop processes the row. */
+void CfmkPlayer::advance_row()
+{
+    m_row++;
+    if (m_row < FMK_MAX_ROWS) return;
+    m_row = 0;
+    if (m_pos_order >= 254) {
+        m_song_end = 1;
+        return;
+    }
+    m_pos_order++;
+    /* AdPlug playback stops at the order terminator rather than wrapping,
+       so songlength() and playertest can finish. */
+    if (m_order[m_pos_order] > 0x3F) {
+        m_song_end = 1;
+        return;
+    }
+    select_order();
 }
 
 bool CfmkPlayer::update()
 {
     if (m_song_end) return false;
 
-    /* Free-running 5-tick divider that volume slides are gated on.  It is NOT
-       reset per row, so which ticks of a row slide depends on where the row
-       falls in the global tick sequence. */
-    m_div5 = (uint8_t)(m_frame % 5 == 0);
-    if (m_tick == 0) {
+    /* 5-tick flag rises when the counter wraps. */
+    if (m_div5_count > 0) m_div5_count--;
+    if (m_div5_count == 0) {
+        m_div5_count = 5;
+        m_div5 = 1;
+    } else {
+        m_div5 = 0;
+    }
+
+    m_first_tick = 0;
+    if (m_speed_count > 0) m_speed_count--;
+    if (m_speed_count == 0) {
+        m_speed_count = m_speed;
         load_row_cells();
         handle_row();
-    } else {
-        handle_tick_effects();
-    }
-    m_tick++;
-    if (m_tick >= m_speed) {
-        m_tick = 0;
         advance_row();
+        if (m_song_end) return false;
     }
+    handle_tick_effects();
     m_frame++;
-    return !m_song_end;
+    return m_song_end ? false : true;
 }
 
 void CfmkPlayer::rewind(int)
@@ -738,11 +875,13 @@ void CfmkPlayer::rewind(int)
 
     m_pos_order = 0;
     m_row = 0;
-    m_jump_pending = 0;
-    m_jump_order = 0;
-    m_jump_row = 0;
-    m_tick = 0;
+    m_order_advance = 1;
+    /* ISR countdown stays 7 so the first row is delayed. */
+    m_speed_count = 7;
+    /* 5-tick divider already ran once before play. */
+    m_div5_count = 4;
     m_div5 = 0;
+    m_first_tick = 0;
     m_frame = 0;
     m_song_end = 0;
 
@@ -760,8 +899,17 @@ void CfmkPlayer::rewind(int)
             m_ch[opl_ch].is_4op_main = is4op_main;
             m_ch[opl_ch].pan = m_track_pan[t];
             m_ch[opl_ch].cur_vol = 0;
+            m_ch[opl_ch].cur_instr = 99;
+            m_ch[opl_ch].cur_note = 1;
+            m_ch[opl_ch].lfo_wave = 1;
+            m_ch[opl_ch].active = 1;
+            m_ch[opl_ch].pan_shadow = pan_bits(m_track_pan[t]);
+            m_ch[opl_ch].shfee = 1;
+            m_ch[opl_ch].port_pending = 1;
+            m_ch[opl_ch].port_target_note = 0;
+            m_ch[opl_ch].port_dir = 0;
             if (is4op) {
-                uint8_t partner = (uint8_t)(opl_ch + 3);
+                uint8_t partner = pair_partner(opl_ch);
                 m_ch[opl_ch].four_op_pair = partner;
                 if (partner < FMK_MAX_CH) {
                     m_ch[partner].four_op_pair = opl_ch;
@@ -836,9 +984,61 @@ void CfmkPlayer::opl_init()
 
 /*** effects *********************************************/
 
+void CfmkPlayer::apply_cm_param(int ci, uint8_t info, int carrier)
+{
+    fmk_chan_t *c = &m_ch[ci];
+    uint8_t x = (uint8_t)(info >> 4);
+    uint8_t y = (uint8_t)(info & 0x0F);
+    uint8_t op = carrier ? 1 : 0;
+    uint8_t *sh20 = carrier ? &c->sh20c : &c->sh20m;
+    uint8_t *sh40 = carrier ? &c->sh40c : &c->sh40m;
+    uint8_t *sh60 = carrier ? &c->sh60c : &c->sh60m;
+    uint8_t *sh80 = carrier ? &c->sh80c : &c->sh80m;
+    uint8_t *she0 = carrier ? &c->she0c : &c->she0m;
+
+    switch (x) {
+    case 1:
+        *sh20 = (uint8_t)((*sh20 & 0xF0) | y);
+        write_op_reg(c->opl_ch, op, 0x20, *sh20);
+        break;
+    case 2:
+        *sh40 = (uint8_t)((*sh40 & 0x3F) | ((y & 0x03) << 6));
+        write_op_reg(c->opl_ch, op, 0x40, *sh40);
+        break;
+    case 3:
+        *sh60 = (uint8_t)((*sh60 & 0x0F) | (y << 4));
+        write_op_reg(c->opl_ch, op, 0x60, *sh60);
+        break;
+    case 4:
+        *sh60 = (uint8_t)((*sh60 & 0xF0) | y);
+        write_op_reg(c->opl_ch, op, 0x60, *sh60);
+        break;
+    case 5:
+        *sh80 = (uint8_t)((*sh80 & 0x0F) | (y << 4));
+        write_op_reg(c->opl_ch, op, 0x80, *sh80);
+        break;
+    case 6:
+        *sh80 = (uint8_t)((*sh80 & 0xF0) | y);
+        write_op_reg(c->opl_ch, op, 0x80, *sh80);
+        break;
+    case 7:
+        *she0 = (uint8_t)((*she0 & 0xF8) | (y & 0x07));
+        write_op_reg(c->opl_ch, op, 0xE0, *she0);
+        break;
+    case 8:
+        c->shfee = (uint8_t)((c->shfee & 0x01) | ((y & 0x07) << 1));
+        write_chan_reg(c->opl_ch, 0xC0,
+                       (uint8_t)(c->pan_shadow | (c->shfee & 0x0F)));
+        break;
+    default:
+        break;
+    }
+}
+
 void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtick)
 {
     fmk_chan_t *c = &m_ch[ci];
+    (void)info;
 
     /* FMKING raises its "an effect ran on this channel" flag on dispatcher
        entry; the row loader's pitch restore keys off it. */
@@ -846,86 +1046,81 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
 
     switch (cmd) {
     case 1: /* Axx set speed */
-        if (info) m_speed = info;
-        break;
-    case 2: /* Bxx jump to order.  Scheduled rather than immediate: the jump
-               takes effect once the current row's ticks run out, and the target
-               row is then processed exactly once by the tick loop. */
-        if (rowtick && info < m_order_len) {
-            m_jump_pending = 1;
-            m_jump_order = info;
-            m_jump_row = 0;
-        }
-        break;
-    case 16: /* Pxx break to row xx: advance to the next entry in the order and
-                start at row xx.  Scheduled for the end of the row (see Bxx). */
         if (rowtick) {
-            m_jump_pending = 1;
-            m_jump_order = (uint8_t)(m_pos_order + 1);
-            m_jump_row = (uint8_t)(info & 0x3F);
+            m_speed_count = c->cur_info;
+            m_speed = c->cur_info;
         }
         break;
-    case 4: /* Dxx volume slide: an attenuation offset, so "up" DECREASES it.
-               The normal form is gated on the free-running every-5th-tick
-               divider; fine forms act once per row and D00 resets to zero. */
-    {
-        c->vol_slide = info;
-        int v = (int)c->cur_vol;
-        int changed = 0;
-        if (info == 0) {                      /* D00: reset offset */
-            if (rowtick) { v = 0; changed = 1; }
-        } else if ((info & 0x0F) == 0x0F) {   /* DxF fine up by x */
-            if (rowtick) { v -= (info >> 4); changed = 1; }
-        } else if ((info & 0xF0) == 0xF0) {   /* DFy fine down by y */
-            if (rowtick) { v += (info & 0x0F); changed = 1; }
-        } else if (m_div5) {                  /* global every-5th-tick gate */
-            v -= (info >> 4);
-            v += (info & 0x0F);
-            changed = 1;
+    case 2: /* Bxx jump to order */
+        if (rowtick) {
+            uint8_t dest = c->cur_info;
+            if (dest > 0xFE) dest = 0;
+            if (c->info_was_zero) dest = 0;
+            m_order_advance = 1;
+            m_pos_order = dest;
+            m_row = 0;
+            if (dest < 255 && m_order[dest] < 0x40) {
+                m_cur_pattern = m_order[dest];
+                decompress_pattern(m_cur_pattern);
+            }
         }
-        if (changed) {
-            if (v < 0) v = 0;
-            if (v > 63) v = 63;
-            c->cur_vol = (uint8_t)v;
-            c->vol_set = 1;
-            apply_volume(ci);
+        break;
+    case 16: /* Pxx break to row xx */
+        if (rowtick && m_pos_order < 0xFE) {
+            uint8_t dest;
+            if (m_order_advance)
+                m_pos_order++;
+            if (m_pos_order >= 255 || m_order[m_pos_order] > 0x3F)
+                m_song_end = 1;
+            else {
+                m_cur_pattern = m_order[m_pos_order];
+                decompress_pattern(m_cur_pattern);
+            }
+            dest = c->cur_info;
+            if (dest == 0xFF || c->info_was_zero) dest = 0;
+            if (dest < 0x3F)
+                m_row = dest;
         }
+        break;
+    case 4: { /* Dxx volume slide: fine on row tick, normal on 5-tick flag. */
+        uint8_t raw = c->cur_info;
+        int fine = ((raw & 0xF0) == 0xF0) || ((raw & 0x0F) == 0x0F);
+        int v;
+        if (fine && !rowtick) break;
+        if (c->cur_vol == 0xFF) c->cur_vol = 0;
+        if (c->cur_vol > 0x3F) c->cur_vol = 0x3F;
+        v = 0;
+        if ((raw & 0x0F) != 0x0F && (raw & 0x0F) != 0)
+            v = (int)c->cur_vol + (raw & 0x0F);
+        if ((raw & 0xF0) != 0xF0 && (raw & 0xF0) != 0)
+            v = ((int)c->cur_vol - (raw >> 4)) | v;
+        if (v < 0) v = 0;
+        if (v > 63) v = 63;
+        if (!m_div5 && !fine) break;
+        c->cur_vol = (uint8_t)v;
+        apply_volume(ci);
         break;
     }
-    case 5: { /* Exx note slide down: the step is the WHOLE info byte, applied
-                 on every tick including the row tick.  Only the EFx form (high
-                 nibble F) is fine, stepping by the low nibble once per row. */
+    case 5:
+    case 6: { /* Exx/Fxx: Fn steps once on the row tick. */
         int step;
-        if ((info & 0xF0) == 0xF0) {
+        int fnum;
+        if ((c->cur_info & 0xF0) == 0xF0) {
             if (!rowtick) break;
-            step = info & 0x0F;
+            step = c->cur_info & 0x0F;
         } else {
-            step = info;
+            step = c->cur_info;
         }
-        int fnum = (int)c->cur_fnum - step;
-        if (fnum < FMK_FNUM_LO) {               /* borrow into the octave */
+        fnum = (int)c->cur_fnum + ((cmd == 6) ? step : -step);
+        if (cmd == 5 && fnum < FMK_FNUM_LO) {
             int delta = FMK_FNUM_LO - fnum;
             if (c->cur_block > 0) {
                 fnum = FMK_FNUM_HI - delta;
                 slide_set_block(c, c->cur_block - 1);
             } else {
-                fnum = FMK_FNUM_LO;             /* floor at octave 0 */
+                fnum = FMK_FNUM_LO;
             }
-        }
-        c->cur_fnum = (uint16_t)fnum;
-        write_freq(ci, c->cur_fnum, c->cur_block, c->note_on);
-        break;
-    }
-    case 6: { /* Fxx note slide up -- mirror of Exx. */
-        int step;
-        if ((info & 0xF0) == 0xF0) {
-            if (!rowtick) break;
-            step = info & 0x0F;
-        } else {
-            step = info;
-        }
-        int fnum = (int)c->cur_fnum + step;
-        if (fnum > FMK_FNUM_HI) {
+        } else if (cmd == 6 && fnum > FMK_FNUM_HI) {
             int delta = fnum - FMK_FNUM_HI;
             if (c->cur_block < 7) {
                 fnum = FMK_FNUM_LO + delta;
@@ -941,7 +1136,7 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
     case 7: { /* Gxx tone portamento.
                  Runs on every tick; the row's note is a slide TARGET and never
                  retriggers the voice (handle_row defers it to port_pending). */
-        if (c->port_pending && c->port_pending < 0xF0) {
+        if (c->port_pending < 0xF0) {
             uint8_t n = c->port_pending;
             uint16_t fn; uint8_t bl;
             note_to_fb(n, &fn, &bl);
@@ -955,180 +1150,164 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
             if (tgt_oct < cur_oct)      c->port_dir = 0;
             else if (tgt_oct > cur_oct) c->port_dir = 1;
             else c->port_dir = ((n & 0x0F) > (c->cur_note & 0x0F)) ? 1 : 0;
-            c->port_pending = 0;
+            c->port_pending = 0xFF;
         }
 
-        int fnum = (int)c->cur_fnum;
-        if (c->port_dir) {
-            fnum += info;
-            if (fnum >= (int)c->port_target) {
-                /* Snap to the target only once the octave matches; until then
-                   the F-Number is deliberately allowed past it so the wrap
-                   below can carry the octave. */
-                if ((c->cur_note & 0xF0) == (c->port_target_note & 0xF0))
+        {
+            int fnum = (int)c->cur_fnum;
+            if (c->port_dir) {
+                fnum += c->cur_info;
+                if (fnum >= (int)c->port_target) {
+                    /* Snap to the target only once the octave matches; until then
+                       the F-Number is deliberately allowed past it so the wrap
+                       below can carry the octave. */
+                    if ((c->cur_note & 0xF0) == (c->port_target_note & 0xF0))
+                        fnum = (int)c->port_target;
+                    if (fnum > FMK_FNUM_HI) {
+                        int excess = fnum - FMK_FNUM_HI;
+                        if (c->cur_block < 7) {
+                            fnum = FMK_FNUM_LO + excess;
+                            slide_set_block(c, c->cur_block + 1);
+                        } else {
+                            fnum = FMK_FNUM_HI;
+                        }
+                    }
+                }
+            } else {
+                /* Asymmetry in the original: a 0xFx info freezes a downward
+                   portamento but not an upward one. */
+                if ((c->cur_info & 0xF0) != 0xF0)
+                    fnum -= c->cur_info;
+                if (fnum <= (int)c->port_target &&
+                    (c->cur_note & 0xF0) == (c->port_target_note & 0xF0))
                     fnum = (int)c->port_target;
-                if (fnum > FMK_FNUM_HI) {
-                    int excess = fnum - FMK_FNUM_HI;
-                    if (c->cur_block < 7) {
-                        fnum = FMK_FNUM_LO + excess;
-                        slide_set_block(c, c->cur_block + 1);
+                if (fnum < FMK_FNUM_LO) {
+                    int deficit = FMK_FNUM_LO - fnum;
+                    if (c->cur_block > 0) {
+                        fnum = FMK_FNUM_HI - deficit;
+                        slide_set_block(c, c->cur_block - 1);
                     } else {
-                        fnum = FMK_FNUM_HI;
+                        fnum = FMK_FNUM_LO;
                     }
                 }
             }
+            c->cur_fnum = (uint16_t)fnum;
+            /* Key-on is forced here, unlike Exx/Fxx which preserve the stored
+               key state.  OPL retriggers only on a 0->1 edge, so a sounding note
+               is not restarted. */
+            write_freq(ci, c->cur_fnum, c->cur_block, 1);
+        }
+        break;
+    }
+    case 8: { /* Hxy vibrato (x=speed, y=depth); H00 continues unchanged.  Reads
+                 the CURRENT phase, writes the modulated fnum, THEN advances --
+                 advancing first would run a tick ahead. */
+        uint8_t depth = (uint8_t)(c->cur_info & 0x0F);
+        uint8_t speed = (uint8_t)(c->cur_info >> 4);
+        int off = lfo_value(c->lfo_wave, c->lfo_phase, 16 - (int)depth);
+        uint16_t fnum = (uint16_t)((int)c->cur_fnum + off);
+        write_chan_reg(c->opl_ch, 0xA0, (uint8_t)(fnum & 0xFF));
+        write_chan_reg(c->opl_ch, 0xB0, chan_b0(c, fnum, c->note_on));
+        c->lfo_phase = (uint8_t)(c->lfo_phase + g_speedtab[speed]);
+        break;
+    }
+    case 9: { /* Ixx retrigger; shares arp_count. */
+        uint8_t period = (uint8_t)(c->cur_info & 0x7F);
+        uint8_t b0 = chan_b0(c, c->cur_fnum, 0);
+        if ((c->arp_count & 0x80) == 0) {
+            c->arp_count = (uint8_t)(c->arp_count + 1);
+            if ((int8_t)(c->arp_count & 0x7F) > (int8_t)(period - 1)) {
+                c->arp_count = 0x80;
+                write_chan_reg(c->opl_ch, 0xB0, (uint8_t)(b0 & 0xDF));
+            }
         } else {
-            /* Asymmetry in the original: a 0xFx info freezes a downward
-               portamento but not an upward one. */
-            if ((info & 0xF0) != 0xF0)
-                fnum -= info;
-            if (fnum <= (int)c->port_target &&
-                (c->cur_note & 0xF0) == (c->port_target_note & 0xF0))
-                fnum = (int)c->port_target;
-            if (fnum < FMK_FNUM_LO) {
-                int deficit = FMK_FNUM_LO - fnum;
-                if (c->cur_block > 0) {
-                    fnum = FMK_FNUM_HI - deficit;
-                    slide_set_block(c, c->cur_block - 1);
-                } else {
-                    fnum = FMK_FNUM_LO;
-                }
+            c->arp_count = (uint8_t)(c->arp_count + 1);
+            if ((int8_t)(c->arp_count & 0x7F) > (int8_t)(period - 1)) {
+                c->arp_count = 0;
+                write_chan_reg(c->opl_ch, 0xB0, (uint8_t)(b0 | 0x20));
             }
         }
-        c->cur_fnum = (uint16_t)fnum;
-        /* Key-on is forced here, unlike Exx/Fxx which preserve the stored
-           key state.  OPL retriggers only on a 0->1 edge, so a sounding note
-           is not restarted. */
-        write_freq(ci, c->cur_fnum, c->cur_block, 1);
         break;
     }
-    case 8: /* Hxy vibrato (x=speed, y=depth); H00 continues unchanged.  Reads
-               the CURRENT phase, writes the modulated fnum, THEN advances --
-               advancing first would run a tick ahead. */
-        if (info) {
-            c->vib_speed = info >> 4;
-            c->vib_depth = info & 0x0F;
-        }
-        if (c->vib_depth) {
-            int off = lfo_value(c->vib_phase, 16 - (int)c->vib_depth);
-            int f = (int)c->cur_fnum + off;
-            if (f < 0) f = 0;
-            if (f > 0x3FF) f = 0x3FF;
-            write_freq(ci, (uint16_t)f, c->cur_block, c->note_on);
-            c->vib_phase = (uint8_t)(c->vib_phase +
-                g_speedtab[c->vib_speed <= 16 ? c->vib_speed : 16]);
-        }
+    case 10: { /* Jxy arpeggio */
+        int add, nibble, bump = 0;
+        uint16_t fn;
+        uint8_t b0;
+        c->arp_count = (uint8_t)(c->arp_count + 1);
+        if (c->arp_count > 2) c->arp_count = 0;
+        add = (c->arp_count == 0) ? 0
+            : (c->arp_count == 1 ? (c->cur_info >> 4) : (c->cur_info & 0x0F));
+        nibble = (c->cur_note & 0x0F) + add;
+        if (nibble > 12) bump = 4;
+        if (nibble > 24) bump = 8;
+        fn = fnum_from_nibble((uint8_t)nibble);
+        write_chan_reg(c->opl_ch, 0xA0, (uint8_t)(fn & 0xFF));
+        b0 = (uint8_t)((((c->cur_note & 0x70) >> 2) + bump) | ((fn >> 8) & 0x03) | 0x20);
+        write_chan_reg(c->opl_ch, 0xB0, b0);
         break;
-    case 9: /* Ixx retrig */
-        c->retrig_speed = info;
-        if (info && (m_tick % info == 0)) {
-            set_freq_key(ci, 0);
-            set_freq_key(ci, 1);
-        }
-        break;
-    case 10: /* Jxy arpeggio.  The persistent step counter is incremented BEFORE
-                use, so a freshly-keyed row plays +x on its first tick, then +y,
-                then the base note -- it does not start from the base. */
-        c->arp_on = 1;
-        c->arp_x = info >> 4;
-        c->arp_y = info & 0x0F;
-        c->arp_count = (uint8_t)(c->arp_count >= 2 ? 0 : c->arp_count + 1);
-        {
-            int add = (c->arp_count == 0) ? 0
-                    : (c->arp_count == 1 ? c->arp_x : c->arp_y);
-            uint16_t fn; uint8_t bl;
-            note_add_fb(c->cur_note, add, &fn, &bl);
-            /* Key-on is forced with no preceding key-off, so arpeggio never
-               retriggers the envelope. */
-            write_freq(ci, fn, bl, 1);
-        }
-        break;
+    }
     case 3: /* Cxy carrier param */
-    {
-        uint8_t x = info >> 4, y = info & 0x0F;
-        c->car_params[x & 7] = y;
-        if (x >= 1 && x <= 7) {
-            uint8_t base = (x==1)?0x20:(x==2)?0x40:(x==3)?0x60:(x==4)?0x60:(x==5)?0x80:(x==6)?0x80:0xE0;
-            uint8_t shift = (x==2)?6:(x==3)?4:(x==5)?4:0;
-            uint8_t mask = (x==7)?0xF8:0x0F;
-            uint8_t cur = read_op_reg(c->opl_ch, 1, base);
-            write_op_reg(c->opl_ch, 1, base, (uint8_t)((cur & mask) | (y << shift)));
-        } else if (x == 8) {
-            uint8_t cur = m_regs[(c->opl_ch>=9?1:0)*FMK_REG_BANK + 0xC0 + (c->opl_ch%9)];
-            write_chan_reg(c->opl_ch, 0xC0, (uint8_t)((cur & 0xF8) | (y & 0x07)));
-        }
+        if (rowtick) apply_cm_param(ci, c->cur_info, 1);
         break;
-    }
     case 13: /* Mxy modulator param */
-    {
-        uint8_t x = info >> 4, y = info & 0x0F;
-        c->mod_params[x & 7] = y;
-        if (x >= 1 && x <= 7) {
-            uint8_t base = (x==1)?0x20:(x==2)?0x40:(x==3)?0x60:(x==4)?0x60:(x==5)?0x80:(x==6)?0x80:0xE0;
-            uint8_t shift = (x==2)?6:(x==3)?4:(x==5)?4:0;
-            uint8_t mask = (x==7)?0xF8:0x0F;
-            uint8_t cur = read_op_reg(c->opl_ch, 0, base);
-            write_op_reg(c->opl_ch, 0, base, (uint8_t)((cur & mask) | (y << shift)));
+        if (rowtick) apply_cm_param(ci, c->cur_info, 0);
+        break;
+    case 14: /* N0x selects the LFO table */
+        if (rowtick) {
+            if (c->cur_info >= 1 && c->cur_info <= 5)
+                c->lfo_wave = c->cur_info;
+        }
+        break;
+    case 18: { /* Rxx tremolo */
+        uint8_t depth = (uint8_t)(c->cur_info & 0x0F);
+        uint8_t speed = (uint8_t)(c->cur_info >> 4);
+        int delta = lfo_value(c->lfo_wave, c->lfo_phase, 17 - (int)depth);
+        int result = (int)c->cur_vol + delta;
+        uint8_t inc = g_speedtab[speed];
+        c->lfo_phase = (uint8_t)(c->lfo_phase + inc);
+        if (c->cur_vol > 0x3F) c->cur_vol = 0;
+        if (depth != 0x0F) {
+            delta = lfo_value(c->lfo_wave, c->lfo_phase, 49 - 3 * (int)depth);
+            result = (int)c->cur_vol + delta;
+        }
+        c->lfo_phase = (uint8_t)(c->lfo_phase + inc);
+        if (result < 0) result = 0;
+        if (result > 63) result = 63;
+        {
+            int car = ((c->sh40c & 0xC0) | (c->inst_regs[3] & 0x3F)) + result;
+            int mod = ((c->sh40m & 0xC0) | (c->inst_regs[2] & 0x3F)) + result;
+            uint8_t car_b = (car < 0) ? 0x3F : (uint8_t)car;
+            uint8_t mod_b = (mod < 0) ? 0x3F : (uint8_t)mod;
+            write_op_reg(c->opl_ch, 1, 0x40, car_b);
+            write_op_reg(c->opl_ch, 0, 0x40, mod_b);
         }
         break;
     }
-    case 14: /* N0x set waveform */
-        c->wave_sel = info & 0x07;
-        {
-            uint8_t cur = read_op_reg(c->opl_ch, 1, 0xE0);
-            write_op_reg(c->opl_ch, 1, 0xE0, (uint8_t)((cur & 0xF8) | c->wave_sel));
+    case 19: /* S1/S2/S3 pan */
+        if (rowtick) {
+            uint8_t bits = 0;
+            if (c->cur_info == 1) bits = 0x20;
+            else if (c->cur_info == 2) bits = 0x30;
+            else if (c->cur_info == 3) bits = 0x10;
+            if (bits) {
+                c->pan_shadow = bits;
+                write_chan_reg(c->opl_ch, 0xC0,
+                               (uint8_t)((c->shfee & 0x0F) | bits));
+            }
         }
         break;
-    case 18: /* Rxx tremolo is not the mirror of vibrato: the phase advances
-                TWICE per tick, the divisor is 49 - 3*depth (depth 15 gives 2),
-                and the offset applies to the PATCH's carrier level. */
-        if (info) {
-            c->trem_speed = info >> 4;
-            c->trem_depth = info & 0x0F;
-        }
-        if (c->trem_depth) {
-            uint8_t inc = g_speedtab[c->trem_speed <= 16 ? c->trem_speed : 16];
-            c->trem_phase = (uint8_t)(c->trem_phase + inc);
-            c->trem_phase = (uint8_t)(c->trem_phase + inc);
-            int div = (c->trem_depth == 0x0F) ? 2 : (49 - 3 * (int)c->trem_depth);
-            int delta = lfo_value(c->trem_phase, div);
-            uint8_t cur = read_op_reg(c->opl_ch, 1, 0x40);
-            int att = (int)(c->inst_regs[3] & 0x3F) + delta;
-            if (att < 0)  att = 0;
-            if (att > 63) att = 63;
-            write_op_reg(c->opl_ch, 1, 0x40, (uint8_t)((cur & 0xC0) | att));
+    case 20: /* Txx modulator level */
+        if (rowtick) {
+            c->sh40m = (uint8_t)((c->sh40m & 0xC0) | ((~c->cur_info) & 0x3F));
+            write_op_reg(c->opl_ch, 0, 0x40, c->sh40m);
         }
         break;
-    case 19: /* S0x stereo control */
-    {
-        uint8_t x = info & 0x0F;
-        c->pan = (x == 1) ? 0 : (x == 3 ? 2 : 1);
-        if (m_opl3 && m_stereo) {
-            uint8_t panbits = (c->pan == 0) ? 0x20 : (c->pan == 2 ? 0x10 : 0x30);
-            uint8_t cur = m_regs[(c->opl_ch>=9?1:0)*FMK_REG_BANK + 0xC0 + (c->opl_ch%9)];
-            write_chan_reg(c->opl_ch, 0xC0, (uint8_t)((cur & 0x0F) | panbits));
+    case 21: /* Uxx carrier level */
+        if (rowtick) {
+            c->sh40c = (uint8_t)((c->sh40c & 0xC0) | ((~c->cur_info) & 0x3F));
+            write_op_reg(c->opl_ch, 1, 0x40, c->sh40c);
         }
         break;
-    }
-    case 20: /* Txx modulator volume.  Unlike the pattern volume column (an OPL
-                attenuation, 0=loud), Txx/Uxx take a true volume 0..63 (63=loud),
-                so it must be inverted to an attenuation. */
-        c->mod_vol = info;
-        {
-            uint8_t att = (uint8_t)(63 - vol_to_att(info));
-            uint8_t cur = read_op_reg(c->opl_ch, 0, 0x40);
-            write_op_reg(c->opl_ch, 0, 0x40, (uint8_t)((cur & 0xC0) | att));
-        }
-        break;
-    case 21: /* Uxx carrier volume (see case 20: inverted volume, not attenuation). */
-        c->car_vol = info;
-        {
-            uint8_t att = (uint8_t)(63 - vol_to_att(info));
-            uint8_t cur = read_op_reg(c->opl_ch, 1, 0x40);
-            write_op_reg(c->opl_ch, 1, 0x40, (uint8_t)((cur & 0xC0) | att));
-        }
-        break;
-    case 22: /* Vxx: FMKING has no dispatcher case; no-op */
     default:
         break;
     }
