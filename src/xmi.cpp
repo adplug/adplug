@@ -1163,7 +1163,7 @@ void CxmiPlayer::yamaha_note_on(uint32_t chan, uint32_t note, uint32_t vel) {
     if (note > 127) return;
 
     int timb_idx;
-    if (chan == 9) {
+    if (chan == ext_drum_ch) {
         timb_idx = RBS_timbres[note];
         if (timb_idx < 0) {
             uint16_t gnum = (0x7F << 8) | (note & 0x7F);
@@ -1192,12 +1192,12 @@ void CxmiPlayer::yamaha_note_on(uint32_t chan, uint32_t note, uint32_t vel) {
     S_keynum[slot] = (uint8_t)note;
 
     uint8_t transp = tptr[2];
-    if (chan != 9) {
+    if (chan != ext_drum_ch) {
         S_transpose[slot] = (int8_t)transp;
         S_note[slot] = (uint8_t)note;
     } else {
         S_transpose[slot] = 0;
-        S_note[slot] = (uint8_t)(note + transp);
+        S_note[slot] = transp;
     }
 
     uint8_t v = (uint8_t)(vel >> 3);
@@ -1698,6 +1698,7 @@ bool CxmiPlayer::load(const std::string &filename, const CFileProvider &fp) {
         }
     }
 
+    ext_drum_ch = 9; /* support only MIDI channel 10 for drums for now */
     rewind(0);
     return true;
 }
@@ -1858,12 +1859,12 @@ void CxmiPlayer::rewind(int subsong) {
     }
 
     /* default programs (matches xmidi32_globals.c prg_default[15]);
-     * channel 8 (0xFF) is percussion — no default program change */
+     * channel 8 or 9 can be percussive, but we don't hardcode it, set to 0 */
     static const uint8_t prg_default[15] = {
-        68, 48, 95, 78, 41, 3, 110, 122, 0xFF, 0, 0, 0, 0, 0, 0
+        68, 48, 95, 78, 41, 3, 110, 122, 0, 0, 0, 0, 0, 0, 0
     };
     for (uint32_t i = 0; i < 15; i++) {
-        if (prg_default[i] != 0xFF)
+        if (i != ext_drum_ch)
             yamaha_program_change(i, prg_default[i]);
     }
 

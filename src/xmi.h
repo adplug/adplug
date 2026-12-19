@@ -229,6 +229,7 @@ private:
     /* external GTL/OPL bank (SAMPLE.AD, SAMPLE.OPL, MIDPAK.AD, …) */
     uint8_t *ext_bank_data;
     uint32_t ext_bank_size;
+    uint8_t  ext_drum_ch;
 
     /* yamaha instance state */
     uint8_t *cache_mem;
