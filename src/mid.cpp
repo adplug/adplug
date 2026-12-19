@@ -301,16 +301,24 @@ bool CmidPlayer::load(const std::string &filename, const CFileProvider &fp)
     binistream *f = fp.open(filename); if(!f) return false;
     int good;
     unsigned char s[6];
+    // Old LucasArts AD size check is handled by laa.cpp.
+#if 0
     uint32_t size;
+#endif
 
     f->readString((char *)s, 6);
+#if 0
     size = u32_unaligned(s); // size of FILE_OLDLUCAS
+#endif
     good=0;
     subsongs=0;
     switch(s[0])
         {
         case 'A':
+            // LucasArts ADL dumps are handled by laa.cpp.
+#if 0
             if (s[1]=='D' && s[2]=='L') good=FILE_LUCAS;
+#endif
             break;
         case 'M':
             if (s[1]=='T' && s[2]=='h' && s[3]=='d')
@@ -333,7 +341,10 @@ bool CmidPlayer::load(const std::string &filename, const CFileProvider &fp)
             }
             break;
         case 'C':
+            // CMF files are handled by cmf.cpp.
+#if 0
             if (s[1]=='T' && s[2]=='M' && s[3]=='F') good=FILE_CMF;
+#endif
             break;
         case 0x84:
 	  if (s[1]==0x00 && load_sierra_ins(filename, fp)) {
@@ -344,7 +355,10 @@ bool CmidPlayer::load(const std::string &filename, const CFileProvider &fp)
 	  }
 	  break;
         default:
+            // Old LucasArts AD dumps are handled by laa.cpp.
+#if 0
             if (size == fp.filesize(f) && s[4]=='A' && s[5]=='D') good=FILE_OLDLUCAS;
+#endif
             break;
         }
 
@@ -1170,15 +1184,24 @@ void CmidPlayer::rewind(int subsong)
 std::string CmidPlayer::gettype()
 {
 	switch(type) {
+	// LucasArts ADL dumps are handled by laa.cpp.
+#if 0
 	case FILE_LUCAS:
 		return std::string("LucasArts AdLib MIDI");
+#endif
 	case FILE_MIDI:
 		// avoid using std::to_string(midi_type) which is c++11 and may be broken in mingw32
 		return std::string("General MIDI (type " + std::string(1, '0' + midi_type) + ")");
+	// CMF files are handled by cmf.cpp.
+#if 0
 	case FILE_CMF:
 		return std::string("Creative Music Format (CMF MIDI)");
+#endif
+	// Old LucasArts AD dumps are handled by laa.cpp.
+#if 0
 	case FILE_OLDLUCAS:
 		return std::string("Lucasfilm Adlib MIDI");
+#endif
 	case FILE_ADVSIERRA:
 		return std::string("Sierra On-Line VGA MIDI");
 	case FILE_SIERRA:
