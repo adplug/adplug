@@ -39,7 +39,8 @@
  *   - Hooked SysEx 49-53, SysEx 33, 64, and 96, and conditional jumps,
  *     stay idle until a game hook is set.
  *   - SysEx 48 is ignored while seeking.
- *   - Looping songs stop after 8 minutes of updates.
+ *   - A backward jump sets songend and update() returns false, so songlength()
+ *     stops at the loop point. The jump itself remains, so playback can loop.
  *   - Indy3 AD dumps play through this iMUSE path. ScummVM uses Player_AD.
  */
 
@@ -293,7 +294,7 @@ CPlayer *ClaaPlayer::factory(Copl *newopl)
 
 ClaaPlayer::ClaaPlayer(Copl *newopl)
     : CPlayer(newopl), data(0), flen(0), type(TYPE_NONE), oldAdlib(false),
-    playing(false), seeking(false), jumped(false), updates(0), maxUpdates(0),
+    playing(false), seeking(false), jumped(false), songend(false),
     track(0), trackLen(0), dynamicChanAllocation(false), waitingCount(0)
 {
     memset(regCache, 0, sizeof(regCache));
@@ -591,10 +592,9 @@ bool ClaaPlayer::update()
 
     onMusicTimer();
     onAdlibTimer();
-    updates++;
-    if (updates >= maxUpdates)
-        playing = false;
-    return playing;
+    if (!playing)
+        songend = true;
+    return playing && !songend;
 }
 
 void ClaaPlayer::createLookup()
@@ -669,8 +669,7 @@ void ClaaPlayer::resetEngine()
     playing = false;
     seeking = false;
     jumped = false;
-    updates = 0;
-    maxUpdates = 250 * 60 * 8;
+    songend = false;
 }
 
 void ClaaPlayer::startSong()
@@ -786,8 +785,13 @@ void ClaaPlayer::onMusicTimer()
     tick = (unsigned int)(playTick % 480);
     if (loopCount && (beat > loopFromBeat ||
                                         (beat == loopFromBeat && tick >= loopFromTick))) {
+        unsigned long target = (loopToBeat ? loopToBeat - 1 : 0) * 480 + loopToTick;
+        unsigned long source = playTick;
+
         loopCount--;
-        jumpToTick((loopToBeat ? loopToBeat - 1 : 0) * 480 + loopToTick);
+        jumpToTick(target);
+        if (target <= source)
+            songend = true;
         return;
     }
 
@@ -897,6 +901,7 @@ void ClaaPlayer::processEvent(bool fire)
         trackPos += len;
         if (meta == 0x2f) {
             playing = false;
+            songend = true;
             return;
         }
         if (meta == 0x51 && len >= 3)
@@ -1867,13 +1872,21 @@ void ClaaPlayer::turnOffPedals()
 void ClaaPlayer::maybeJump(unsigned char cmd, unsigned int trk, unsigned int beat, unsigned int tick)
 {
     unsigned long target;
+    unsigned long source;
     (void)trk;
     if (cmd)
         return;
     if (!beat)
         beat = 1;
     target = (beat - 1) * 480 + tick;
+    source = lastTick + nextDelta;
+    if (playTick > source)
+        source = playTick;
     jumpToTick(target);
+    /* A backward jump is the loop point. Report songend so songlength()
+     * stops after one pass, while the jump itself keeps the loop intact. */
+    if (target <= source)
+        songend = true;
 }
 
 void ClaaPlayer::allNotesOff()

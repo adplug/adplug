@@ -142,8 +142,7 @@ public:
     bool playing;
     bool seeking;
     bool jumped;
-    unsigned long updates;
-    unsigned long maxUpdates;
+    bool songend;
 
     unsigned char regCache[256];
     bool smallHeader;
