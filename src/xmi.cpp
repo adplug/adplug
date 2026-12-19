@@ -1554,7 +1554,7 @@ uint32_t CxmiPlayer::xmidi32_XMIDI_sysex() {
     const uint8_t *data_start = p + 1;
     const uint8_t *vln_ptr = data_start;
     uint32_t data_len = read_vln(&vln_ptr);
-    uint32_t total_len = (uint32_t)(vln_ptr - data_start) + data_len;
+    uint32_t total_len = (uint32_t)(vln_ptr - data_start) + data_len + 1;
 
     return total_len;
 }
