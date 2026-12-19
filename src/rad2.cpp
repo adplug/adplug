@@ -1847,7 +1847,7 @@ uint32_t RADPlayer::ComputeTotalTime() {
 */
 
 static void writeOPL(void *arg, uint16_t reg, uint8_t val) {
-	Copl *opl = (Copl *)arg;
+	Copl *opl = *static_cast<Copl **>(arg);
 	int chip = reg >> 8;
 	if (opl->getchip() != chip)
 		opl->setchip(chip);
@@ -1898,7 +1898,7 @@ bool Crad2Player::load(const std::string &filename, const CFileProvider &fp) {
 	fp.close(file);
 
 	if (!(err = RADValidate(newdata, size + 1))) {
-		rad->Init(newdata, writeOPL, opl);
+		rad->Init(newdata, writeOPL, &opl);
 		// playback timer is < 0 if load failed
 		if (rad->GetHertz() > 0) {
 			delete[] data;
