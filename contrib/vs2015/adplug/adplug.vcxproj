@@ -58,6 +58,7 @@
     <ClCompile Include="..\..\..\src\jbm.cpp" />
     <ClCompile Include="..\..\..\src\ksm.cpp" />
     <ClCompile Include="..\..\..\src\lds.cpp" />
+    <ClCompile Include="..\..\..\src\laa.cpp" />
     <ClCompile Include="..\..\..\src\mad.cpp" />
     <ClCompile Include="..\..\..\src\mdi.cpp" />
     <ClCompile Include="..\..\..\src\mid.cpp" />
@@ -143,6 +144,7 @@
     <ClInclude Include="..\..\..\src\kemuopl.h" />
     <ClInclude Include="..\..\..\src\ksm.h" />
     <ClInclude Include="..\..\..\src\lds.h" />
+    <ClInclude Include="..\..\..\src\laa.h" />
     <ClInclude Include="..\..\..\src\mad.h" />
     <ClInclude Include="..\..\..\src\mdi.h" />
     <ClInclude Include="..\..\..\src\mid.h" />

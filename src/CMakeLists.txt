@@ -52,6 +52,7 @@ set(SOURCES
     kemuopl.cpp
     ksm.cpp
     lds.cpp
+    laa.cpp
     mad.cpp
     mdi.cpp
     mid.cpp
@@ -112,6 +113,7 @@ set(HEADERS
     imf.h
     ksm.h
     lds.h
+    laa.h
     mid.h
     mkj.h
     mtr.h
