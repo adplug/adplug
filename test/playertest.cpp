@@ -68,7 +68,9 @@ static const char *filelist[] = {
   "AB_JULIA.A2T",	// Adlib Tracker 2 (tiny module v11)
   "fank5.a2m",      // Adlib Tracker 2 (v11)
   "fm-troni.a2m",   // Adlib Tracker 2 (v14)
+  "mi1_elaine.laa",	// LucasArts MI1 (old AD dump)
   "mi2.laa",		// LucasArts
+  "mi2_woodtick1.laa",	// LucasArts MI2 (globals, program slots, bend, loop)
   "michaeld.cmf",	// Creative Music Format
   "2.CMF",			// Creative Music Format (with transpose effect)
   "SNDTRACK.CMF",	// Creative Music Format (with note-off)

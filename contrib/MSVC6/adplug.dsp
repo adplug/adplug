@@ -242,6 +242,10 @@ SOURCE=.\lds.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\laa.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\mad.cpp
 # End Source File
 # Begin Source File
@@ -475,6 +479,10 @@ SOURCE=.\ksm.h
 # Begin Source File
 
 SOURCE=.\lds.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\laa.h
 # End Source File
 # Begin Source File
 

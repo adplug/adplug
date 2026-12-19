@@ -59,6 +59,7 @@ src_libadplug_la_SOURCES = \
 	src/kemuopl.cpp \
 	src/ksm.cpp \
 	src/lds.cpp \
+	src/laa.cpp \
 	src/mad.cpp \
 	src/mdi.cpp \
 	src/mid.cpp \
@@ -129,6 +130,7 @@ pkginclude_HEADERS = \
 	src/imf.h \
 	src/ksm.h \
 	src/lds.h \
+	src/laa.h \
 	src/mid.h \
 	src/mkj.h \
 	src/mtk.h \
@@ -390,8 +392,12 @@ EXTRA_DIST += \
 	test/testref/MARIO.ref \
 	test/testmus/menu.got \
 	test/testref/menu.ref \
+	test/testmus/mi1_elaine.laa \
+	test/testref/mi1_elaine.ref \
 	test/testmus/mi2.laa \
 	test/testref/mi2.ref \
+	test/testmus/mi2_woodtick1.laa \
+	test/testref/mi2_woodtick1.ref \
 	test/testmus/michaeld.cmf \
 	test/testref/michaeld.ref \
 	test/testmus/MORNING.HSQ \
