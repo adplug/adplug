@@ -928,11 +928,20 @@ void AdLibDriver::resetAdLibState() {
 	// thus allowing us to use 9 melodic voices instead of 6.
 	writeOPL(0xBD, 0x00);
 
+	// Reset rhythm section extra volume levels
+	_opExtraLevel1HH = _opExtraLevel2HH = 0;
+	_opExtraLevel1CY = _opExtraLevel2CY = 0;
+	_opExtraLevel2TT = _opExtraLevel1TT = 0;
+	_opExtraLevel1SD = _opExtraLevel2SD = 0;
+	_opExtraLevel1BD = _opExtraLevel2BD = 0;
+
+	_channels[9].opExtraLevel2 = 0;
 	initChannel(_channels[9]);
 	for (int loop = 8; loop >= 0; loop--) {
 		// Silence the channel
 		writeOPL(0x40 + _regOffset[loop], 0x3F);
 		writeOPL(0x43 + _regOffset[loop], 0x3F);
+		_channels[loop].opExtraLevel2 = 0; // Reset persistent volume attenuation
 		initChannel(_channels[loop]);
 	}
 }
