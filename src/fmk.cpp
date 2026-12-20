@@ -1277,12 +1277,11 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
         if (result < 0) result = 0;
         if (result > 63) result = 63;
         {
+            /* result is clamped to 0..63, so these sums stay non-negative. */
             int car = ((c->sh40c & 0xC0) | (c->inst_regs[3] & 0x3F)) + result;
             int mod = ((c->sh40m & 0xC0) | (c->inst_regs[2] & 0x3F)) + result;
-            uint8_t car_b = (car < 0) ? 0x3F : (uint8_t)car;
-            uint8_t mod_b = (mod < 0) ? 0x3F : (uint8_t)mod;
-            write_op_reg(c->opl_ch, 1, 0x40, car_b);
-            write_op_reg(c->opl_ch, 0, 0x40, mod_b);
+            write_op_reg(c->opl_ch, 1, 0x40, (uint8_t)car);
+            write_op_reg(c->opl_ch, 0, 0x40, (uint8_t)mod);
         }
         break;
     }
