@@ -145,7 +145,7 @@ namespace Kyra {
 class AdLibDriver /* : public PCSoundDriver */ {
 public:
   // 	AdLibDriver(Audio::Mixer *mixer, int version);
-	AdLibDriver(Copl *opl);
+	AdLibDriver(Copl **opl);
 	~AdLibDriver() override;
 
 	void initDriver() override;
@@ -413,7 +413,7 @@ private:
 	uint8 _opExtraLevel2BD;
 
   // 	OPL::OPL *_adlib;
-	Copl *_opl;		// added in AdPlug
+	Copl **_opl;		// added in AdPlug
 
 	uint8 *_soundData;	// moved to parent class in scummvm
 	uint32 _soundDataSize;	// moved to parent class in scummvm
@@ -470,7 +470,7 @@ private:
 };
 
 //AdLibDriver::AdLibDriver(Audio::Mixer *mixer, int version) : PCSoundDriver() {
-AdLibDriver::AdLibDriver(Copl *newopl) :
+AdLibDriver::AdLibDriver(Copl **newopl) :
 	_opl(newopl), _soundData(0), _soundDataSize(0), _sfxPriority(0), _sfxVelocity(0), _numPrograms(0), _version(0)
 {
 	/*
@@ -942,7 +942,7 @@ void AdLibDriver::resetAdLibState() {
 
 void AdLibDriver::writeOPL(byte reg, byte val) {
   // 	_adlib->writeReg(reg, val);
-	_opl->write(reg, val);
+	(*_opl)->write(reg, val);
 }
 
 void AdLibDriver::initChannel(Channel &channel) {
@@ -2578,7 +2578,7 @@ CadlPlayer::CadlPlayer(Copl *newopl)
 
 	_driver = new AdLibDriver(mixer, _version);
 	*/
-	_driver = new AdLibDriver(newopl);
+	_driver = new AdLibDriver(&opl);
 	assert(_driver);
 }
 
