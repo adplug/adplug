@@ -543,10 +543,6 @@ public:
 	int                 GetMasterVolume() const { return MasterVol; }
 	int                 GetSpeed() const { return Speed; }
 
-#if RAD_DETECT_REPEATS
-	uint32_t            ComputeTotalTime();
-#endif
-
 private:
 	bool                UnpackNote(uint8_t *&s, uint8_t &last_instrument);
 	uint8_t *           GetTrack();
@@ -1815,30 +1811,6 @@ void RADPlayer::Transpose(int8_t note, int8_t octave) {
 }
 
 
-
-//==================================================================================================
-// Compute total time of tune if it didn't repeat.  Note, this stops the tune so should only be done
-// prior to initial playback.
-//==================================================================================================
-#if RAD_DETECT_REPEATS
-static void RADPlayerDummyOPL3(void *arg, uint16_t reg, uint8_t data) {}
-//--------------------------------------------------------------------------------------------------
-uint32_t RADPlayer::ComputeTotalTime() {
-
-	Stop();
-	void(*old_opl3)(void *, uint16_t, uint8_t) = OPL3;
-	OPL3 = RADPlayerDummyOPL3;
-
-	while (!Update())
-		;
-	uint32_t total = PlayTime;
-
-	Stop();
-	OPL3 = old_opl3;
-
-	return total / Hertz;
-}
-#endif
 
 /*
 *
