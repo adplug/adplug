@@ -62,7 +62,7 @@
 class Cad262Driver
 {
 public:
-	Cad262Driver(Copl *newopl)
+	Cad262Driver(Copl **newopl)
 		: opl(newopl)
 	{};
 	~Cad262Driver()
@@ -80,7 +80,7 @@ public:
 	int Set_4OP_Mode(unsigned chan, unsigned value);
 
 private:
-	Copl *opl;
+	Copl **opl;
 
 	void UpdateFNums(int chan);
 	void SndOutput1(int addr, int value);

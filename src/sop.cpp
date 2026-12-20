@@ -189,7 +189,7 @@ bool CsopPlayer::load(const std::string &filename, const CFileProvider &fp)
 	}
 	// done
 	fp.close(f);
-	drv = new Cad262Driver(opl);
+	drv = new Cad262Driver(&opl);
 	rewind(0);
 	return true;
 }
@@ -525,9 +525,9 @@ void Cad262Driver::SndOutput1(int addr, int value)
 	if (addr >= 0xB0)
 		ymbuf[addr - 0xB0] = value;
 
-	if (opl->getchip() != 0)
-		opl->setchip(0);
-	opl->write(addr, value);
+	if ((*opl)->getchip() != 0)
+		(*opl)->setchip(0);
+	(*opl)->write(addr, value);
 }
 
 void Cad262Driver::SndOutput3(int addr, int value)
@@ -535,24 +535,24 @@ void Cad262Driver::SndOutput3(int addr, int value)
 	if (addr >= 0xB0)
 		ymbuf[YMB_SIZE - 0xB0 + addr] = value;
 
-	if (opl->getchip() != 1)
-		opl->setchip(1);
-	opl->write(addr, value);
+	if ((*opl)->getchip() != 1)
+		(*opl)->setchip(1);
+	(*opl)->write(addr, value);
 }
 
 void Cad262Driver::SEND_INS(int base_addr, unsigned char* value, int mode)
 {
 	int i;
-	if (opl->getchip() != mode)
-		opl->setchip(mode);
+	if ((*opl)->getchip() != mode)
+		(*opl)->setchip(mode);
 
 	for (i = 0; i < 4; i++) {
-		opl->write(base_addr, *value++);
+		(*opl)->write(base_addr, *value++);
 		base_addr += 0x20;
 	}
 
 	base_addr += 0x40;
-	opl->write(base_addr, (*value) & 0x07);
+	(*opl)->write(base_addr, (*value) & 0x07);
 }
 
 void Cad262Driver::SetYM_262_SOP(int VX)
@@ -585,14 +585,14 @@ void Cad262Driver::SetStereoPan_SOP(int chan, int value)
 	}
 
 	value |= ((chan >= 11) ? ymbuf[YMB_SIZE + 0x10 + abs_port] & 0x0F : ymbuf[abs_port + 0x10] & 0x0F);
-	if (opl->getchip() != port)
-		opl->setchip(port);
+	if ((*opl)->getchip() != port)
+		(*opl)->setchip(port);
 
 	if (OP4[chan]) {
-		opl->write(abs_port + 0xC3, (value & 0xF0) | (int)(((chan >= 11) ? ymbuf[YMB_SIZE + 0x13 + abs_port] : ymbuf[abs_port + 0x13]) & 0x0F));
+		(*opl)->write(abs_port + 0xC3, (value & 0xF0) | (int)(((chan >= 11) ? ymbuf[YMB_SIZE + 0x13 + abs_port] : ymbuf[abs_port + 0x13]) & 0x0F));
 	}
 
-	opl->write(abs_port + 0xC0, value);
+	(*opl)->write(abs_port + 0xC0, value);
 }
 
 void Cad262Driver::SetVoiceVolume_SOP(unsigned chan, unsigned vol)
