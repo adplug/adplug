@@ -58,8 +58,13 @@
 #define HEADER_LEN			70
 #define SND_HEADER_LEN		6
 #define IMS_SIGNATURE		0x7777
+#define MIX_HEADER_LEN		4
+#define MIX_HEADER2_LEN		8
+#define MIX_PACKED_LEN		18
+#define MIX_MAX_INSTS		1170 /* 0xFFF0 divided by TIMBRE_DEF_SIZE */
+#define MIX_MAX_SEQDATA		0xFFFF
 
-#define KNOWN_MUS_EXT		"mus", "mdy", "ims"
+#define KNOWN_MUS_EXT		"mus", "mdy", "ims", "mix"
 #define KNOWN_SND_EXT		"snd", "tim", "tbr"
 #define KNOWN_SND_NAME		"", "timbres"
 #define KNOWN_BNK_NAME		"", "implay", "standard"
@@ -139,6 +144,7 @@ protected:
 
 	uint8_t *	data;				/* MIDI data */
 	bool		isIMS;					/* play as IMS format */
+	bool		isMIX;					/* play as MIX format */
 
 	/* variables for timbre bank */
 	struct mus_inst {

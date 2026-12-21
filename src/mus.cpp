@@ -58,6 +58,8 @@ std::string CmusPlayer::gettype()
 
 	if (isIMS)
 		snprintf(tmpstr, sizeof(tmpstr), "IMPlay Song v%d.%d", majorVersion, minorVersion);
+	else if (isMIX)
+		snprintf(tmpstr, sizeof(tmpstr), "Softstar MIX Song%s", (minorVersion < 1 ? "" : " (packed)"));
 	else
 		snprintf(tmpstr, sizeof(tmpstr), "MIDI Format v%d.%d", majorVersion, minorVersion);
 	return std::string("AdLib Visual Composer: ") + std::string(tmpstr);
@@ -90,10 +92,121 @@ bool CmusPlayer::load(const std::string &filename, const CFileProvider &fp)
 	}
 
 	// read file header
-	isIMS = false;
+	isIMS = isMIX = false;
 	majorVersion = static_cast<uint8_t>(f->readInt(1));
 	minorVersion = static_cast<uint8_t>(f->readInt(1));
 	uint32_t tuneId = static_cast<uint32_t>(f->readInt(4));
+	if (tuneId > 0)
+	{
+		f->seek(0, binio::Set);
+		minorVersion = 0;
+		nrTimbre = static_cast<uint16_t>(f->readInt(2));
+		uint16_t instSize = static_cast<uint16_t>(f->readInt(2));
+		// maximum technically possible unpacked size (almost 128 KiB)
+		uint16_t rawSize = MIX_HEADER_LEN + MIX_MAX_INSTS * TIMBRE_DEF_SIZE +
+			MIX_HEADER2_LEN + MIX_MAX_SEQDATA;
+		uint8_t * raw = new uint8_t[rawSize];
+		memset(raw, 0, rawSize);
+
+		if (nrTimbre == 0x4D2 && instSize == 0x100 && fp.filesize(f) > MIX_PACKED_LEN + 2)
+		{
+			f->seek(MIX_PACKED_LEN, binio::Set);
+			majorVersion = static_cast<uint8_t>(f->readInt(1));
+			minorVersion = static_cast<uint8_t>(f->readInt(1));
+			if (majorVersion > 0 || minorVersion < 0x80)
+			{
+				delete[] raw;
+				fp.close(f);
+				return false;
+			}
+
+			f->seek(-1, binio::Add);
+			uint16_t inSize = static_cast<uint16_t>(fp.filesize(f) - f->pos());
+			uint8_t * inp = new uint8_t[inSize];
+			uint8_t * src = inp;
+			uint8_t * srcEnd = src + inSize;
+			uint8_t * dst = raw;
+			uint8_t * dstEnd = dst + rawSize;
+			f->readString((char *)src, inSize);
+
+			// decompress
+			while (src < srcEnd && dst < dstEnd) {
+				uint8_t ctrl = *src++;
+				if (ctrl & 0x80) {
+					uint8_t count = ctrl & 0x7F;
+					for (uint8_t i = 0; i < count && src < srcEnd && dst < dstEnd; i++)
+						*dst++ = *src++;
+				} else {
+					uint8_t count = ctrl;
+					uint8_t val = *src++;
+					for (uint8_t i = 0; i < count && dst < dstEnd; i++)
+						*dst++ = val;
+				}
+			}
+			if (dst - raw < rawSize)
+				rawSize = dst - raw;
+
+			delete[] inp;
+			minorVersion = 1;
+			nrTimbre = raw[0] | (raw[1] << 8);
+			instSize = raw[2] | (raw[3] << 8);
+		}
+		else
+		{
+			f->seek(0, binio::Set);
+			if (fp.filesize(f) < rawSize)
+				rawSize = fp.filesize(f);
+			f->readString((char *)raw, rawSize);
+		}
+		fp.close(f);
+
+		if (instSize % TIMBRE_DEF_SIZE > 0 || nrTimbre > MIX_MAX_INSTS ||
+			instSize != nrTimbre * TIMBRE_DEF_SIZE ||
+			rawSize < MIX_HEADER_LEN + instSize + MIX_HEADER2_LEN)
+		{
+			delete[] raw;
+			return false;
+		}
+		tickBeat = raw[MIX_HEADER_LEN + instSize];
+		uint8_t beatMeasure = raw[MIX_HEADER_LEN + instSize + 1];
+		dataSize = raw[MIX_HEADER_LEN + instSize + 2] | (raw[MIX_HEADER_LEN + instSize + 3] << 8);
+		soundMode = raw[MIX_HEADER_LEN + instSize + 4];
+		pitchBRange = raw[MIX_HEADER_LEN + instSize + 5];
+		basicTempo = raw[MIX_HEADER_LEN + instSize + 6] | (raw[MIX_HEADER_LEN + instSize + 7] << 8);
+
+		// validate header and data size
+		if (tickBeat == 0 ||
+			beatMeasure == 0 ||
+			dataSize == 0 ||
+			nrTimbre == 0 ||
+			rawSize < MIX_HEADER_LEN + instSize + MIX_HEADER2_LEN + dataSize)
+		{
+			delete[] raw;
+			return false;
+		}
+
+		isMIX = true;
+		tuneName[0] = 0;
+
+		// read MIDI data
+		data = new uint8_t[dataSize];
+		memcpy(data, raw + MIX_HEADER_LEN + instSize + MIX_HEADER2_LEN, dataSize);
+
+		// read timbre data
+		insts = new mus_inst[nrTimbre];
+		for (int i = 0; i < nrTimbre; i++)
+		{
+			uint8_t data[ADLIB_INST_LEN];
+			for (unsigned int j = 0; j < sizeof(data); j++)
+				data[j] = raw[MIX_HEADER_LEN + i * TIMBRE_DEF_SIZE + j * 2];
+
+			insts[i].backend_index = load_instrument_data(&data[0], sizeof(data));
+			insts[i].name[0] = 0;
+		}
+		rewind(0);
+		delete[] raw;
+		return true;
+	}
 	f->readString(tuneName, TUNE_NAME_SIZE);
 	tickBeat = static_cast<uint8_t>(f->readInt(1));
 	uint8_t beatMeasure = static_cast<uint8_t>(f->readInt(1));
@@ -109,7 +222,6 @@ bool CmusPlayer::load(const std::string &filename, const CFileProvider &fp)
 	// validate header and data size
 	if (majorVersion != 1 ||
 		minorVersion != 0 ||
-		tuneId != 0 ||
 		tickBeat == 0 ||
 		beatMeasure == 0 ||
 		totalTick == 0 ||

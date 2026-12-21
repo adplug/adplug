@@ -111,6 +111,8 @@ static const char *filelist[] = {
   "tafa.mus",		// AdLib MIDI Format (rhythm mode)
   "revival.ims",	// IMPlay Song (standard bank)
   "go-_-go.ims",	// IMPlay Song (custom bank)
+  "MU15UNP.MIX",    // Softstar MIX Format
+  "MU18.MIX",       // Softstar MIX Format (packed)
   "Flying.mdi",		// AdLib MIDIPlay (melodic mode)
   "RIK6.MDI",		// AdLib MIDIPlay (rhythm mode)
   "NECRONOM.CMF",   // SoundFX Macs Opera CMF

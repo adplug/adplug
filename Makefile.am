@@ -496,7 +496,11 @@ EXTRA_DIST += \
 	test/testmus/SURROUND.FMK \
 	test/testref/SURROUND.ref \
 	test/testmus/cruisin.fmk \
-	test/testref/cruisin.ref
+	test/testref/cruisin.ref \
+	test/testmus/MU18.MIX \
+	test/testref/MU18.ref \
+	test/testmus/MU15UNP.MIX \
+	test/testref/MU15UNP.ref
 # Regression tests:
 EXTRA_DIST += \
 	test/fuzzing/i-85.bmf \
