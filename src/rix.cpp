@@ -57,7 +57,7 @@ CPlayer *CrixPlayer::factory(Copl *newopl)
 }
 
 CrixPlayer::CrixPlayer(Copl *newopl)
-  : CPlayer(newopl), flag_mkf(0), file_buffer(0), rix_buf(0)
+  : CPlayer(newopl), flag_mkf(0), file_buffer(0), rix_buf(0), num_inst(0)
 {
 }
 
@@ -70,15 +70,20 @@ CrixPlayer::~CrixPlayer()
 bool CrixPlayer::load(const std::string &filename, const CFileProvider &fp)
 {
   binistream *f = fp.open(filename); if(!f) return false;
+  if (fp.filesize(f) < 16) goto fail;
 
   if (fp.extension(filename, ".mkf"))
   {
 	  flag_mkf=1;
 	  f->seek(0);
+	  int table_size=f->readInt(4);
 	  int offset=f->readInt(4);
+	  if (table_size < 4 || table_size % 4 != 0 ||
+	      table_size != offset || fp.filesize(f) < offset + 16)
+	    goto fail;
 	  f->seek(offset);
   }
-  if(f->readInt(2)!=0x55aa){ fp.close(f);return false; }
+  if(f->readInt(2)!=0x55aa) goto fail;
   length = pos = fp.filesize(f);
   file_buffer = new uint8_t[length];
   f->seek(0);
@@ -88,6 +93,10 @@ bool CrixPlayer::load(const std::string &filename, const CFileProvider &fp)
 	  rix_buf=file_buffer;
   rewind(0);
   return true;
+
+fail:
+  fp.close(f);
+  return false;
 }
 
 bool CrixPlayer::update()
@@ -205,6 +214,8 @@ inline void CrixPlayer::data_initial()
       rhythm = rix_buf[2];
       mus_block = (rix_buf[0x0D] << 8) + rix_buf[0x0C];
       ins_block = (rix_buf[0x09] << 8) + rix_buf[0x08];
+      uint32_t ins_end = mus_block < length ? mus_block : length;
+      num_inst = ins_end > ins_block ? (ins_end - ins_block) >> 6 : 0;
       I = mus_block + 1;
     }
   else I = mus_block = length; // file too short; will stop playing immediately
