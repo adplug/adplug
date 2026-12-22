@@ -201,6 +201,7 @@ static const char *const filelist[] = {
 	"a2m-2-lzw-badref.a2m",
 	"a2m-3-lzw-dictoverflow.a2m",
 	"a2m-4-lzw-truncated.a2m",
+	"herad_sqx_overflow.sqx",
 };
 
 static const int filecount = sizeof(filelist) / sizeof(filelist[0]);

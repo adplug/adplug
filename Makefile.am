@@ -650,4 +650,5 @@ EXTRA_DIST += \
 	test/fuzzing/a2m-1-badlzh.a2m \
 	test/fuzzing/a2m-2-lzw-badref.a2m \
 	test/fuzzing/a2m-3-lzw-dictoverflow.a2m \
-	test/fuzzing/a2m-4-lzw-truncated.a2m
+	test/fuzzing/a2m-4-lzw-truncated.a2m \
+	test/fuzzing/herad_sqx_overflow.sqx
