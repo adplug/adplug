@@ -193,8 +193,6 @@ private:
 
     /* static tables */
     static const uint16_t freq_table[192];
-    static const uint8_t note_octave[128];
-    static const uint8_t note_halftone[128];
     static const uint8_t note2_octave[96];
     static const uint8_t note2_htone[96];
     static const uint8_t array0_init[258];
