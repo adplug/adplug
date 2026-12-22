@@ -500,7 +500,9 @@ EXTRA_DIST += \
 	test/testmus/MU18.MIX \
 	test/testref/MU18.ref \
 	test/testmus/MU15UNP.MIX \
-	test/testref/MU15UNP.ref
+	test/testref/MU15UNP.ref \
+	test/testmus/instmod.adl \
+	test/testref/instmod.ref
 # Regression tests:
 EXTRA_DIST += \
 	test/fuzzing/i-85.bmf \

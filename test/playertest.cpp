@@ -134,6 +134,7 @@ static const char *filelist[] = {
   "NEWPAGA.HA2",	// HERAD SDB v2
   "WORMINTR.AGD",	// HERAD AGD
   "well.adl",		// Coktel Vision ADL
+  "instmod.adl",	// Coktel Vision ADL (with instrument modification)
   "TEST16.MID",		// MIDI Type 0
   "GRABBAG.MID",	// MIDI Type 1
   "ACTION.PIS",		// Beni Tracker
