@@ -160,12 +160,16 @@ CcomposerBackend::CcomposerBackend(Copl * const pNewOpl)
 //---------------------------------------------------------
 void CcomposerBackend::rewind(int subsong)
 {
-    mHalfToneOffset  = TInt16Vector(kNumPercussiveVoices, 0);
-    mVolumeCache     = TUInt8Vector(kNumPercussiveVoices, kMaxVolume);
-    mKSLTLCache      = TUInt8Vector(kNumPercussiveVoices, 0);
-    mNoteCache       = TUInt8Vector(kNumPercussiveVoices, 0);
-    mKOnOctFNumCache = TUInt8Vector(kNumMelodicVoices, 0);
-    mKeyOnCache      = TBoolVector(kNumPercussiveVoices, false);
+    mFNumFreqPtrList    = TUint16PtrVector(kNumPercussiveVoices, skFNumNotes[0]);
+    mHalfToneOffset     = TInt16Vector(kNumPercussiveVoices, 0);
+    mVolumeCache        = TUInt8Vector(kNumPercussiveVoices, kMaxVolume);
+    mKSLTLCache         = TUInt8Vector(kNumPercussiveVoices, 0);
+    mNoteCache          = TUInt8Vector(kNumPercussiveVoices, 0);
+    mKOnOctFNumCache    = TUInt8Vector(kNumMelodicVoices, 0);
+    mKeyOnCache         = TBoolVector(kNumPercussiveVoices, false);
+    mOldPitchBendLength = ~0;
+    mpOldFNumFreqPtr    = NULL;
+    mOldHalfToneOffset  = 0;
 
     opl->init();         // initialize to melodic by default
     opl->write(skOPL2_WaveCtrlBaseAddress, skOPL2_EnableWaveformSelectMask); // Enable waveform select
