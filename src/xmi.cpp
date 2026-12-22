@@ -1783,7 +1783,14 @@ bool CxmiPlayer::update() {
             goto next_event;
         }
 
-        if (ctrl == 0xA0 || ctrl == 0x90) {
+        if (ctrl == 0xA0) {
+            uint32_t phys_chan = seq.chan_map[log_chan];
+            send_MIDI_message(0xA0 | phys_chan, data1, data2);
+            seq.EVNT_ptr += 3;
+            goto next_event;
+        }
+
+        if (ctrl == 0x90) {
             uint32_t ev_size = xmidi32_XMIDI_note_on();
             seq.EVNT_ptr += ev_size;
             if (seq.status != SEQ_PLAYING) return false;
