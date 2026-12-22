@@ -1081,6 +1081,7 @@ void CxmiPlayer::update_voice(int32_t slot) {
 void CxmiPlayer::update_priority() {
     int slot_cnt = 0;
     int high_unvoiced = -1;
+    uint32_t high_unvoiced_pri = 0;
     int low_voiced = -1;
     uint32_t low_voiced_pri = 0xFFFF;
     int low_4op = -1;
@@ -1102,7 +1103,10 @@ void CxmiPlayer::update_priority() {
         int vi = S_voice[si];
 
         if (vi < 0) {
-            if (pri > (uint32_t)high_unvoiced) high_unvoiced = si;
+            if (pri >= high_unvoiced_pri) {
+                high_unvoiced_pri = pri;
+                high_unvoiced = si;
+            }
         } else {
             if (op4_base[vi] && pri < low_4op_pri) {
                 low_4op_pri = pri;
@@ -1117,19 +1121,18 @@ void CxmiPlayer::update_priority() {
 
     if (high_unvoiced < 0 || low_voiced < 0) return;
 
-    int victim = low_voiced;
     int new_slot = high_unvoiced;
+    int victim = (S_type[new_slot] == XMI_OPL3_INST) ? low_4op : low_voiced;
+    if (victim < 0 || S_V_priority[victim] > high_unvoiced_pri) return;
+
     if (S_type[new_slot] == XMI_OPL3_INST) {
-        victim = low_4op;
-        if (S_type[victim] == XMI_OPL3_INST) {
-            int8_t alt_v = alt_voice[S_voice[victim]];
-            if (alt_v >= 0) {
-                for (int k = 0; k < XMI_NUM_SLOTS; k++) {
-                    if (S_status[k] == XMI_SLOT_FREE) continue;
-                    if (S_voice[k] != alt_v) continue;
-                    release_voice(k);
-                    break;
-                }
+        int8_t alt_v = alt_voice[S_voice[victim]];
+        if (alt_v >= 0) {
+            for (int k = 0; k < XMI_NUM_SLOTS; k++) {
+                if (S_status[k] == XMI_SLOT_FREE) continue;
+                if (S_voice[k] != alt_v) continue;
+                release_voice(k);
+                break;
             }
         }
     }
@@ -1248,7 +1251,12 @@ void CxmiPlayer::yamaha_controller(uint32_t chan, uint32_t ctrl, uint32_t val) {
                     if (S_channel[si] != chan) continue;
                     if (!S_sustain[si]) continue;
                     S_sustain[si] = 0;
-                    yamaha_note_off(chan, S_keynum[si]);
+                    if (S_type[si] == XMI_OPL3_INST || S_type[si] == XMI_BNK_INST) {
+                        release_voice(si);
+                        S_status[si] = XMI_SLOT_FREE;
+                    } else {
+                        S_duration[si] = 1;
+                    }
                 }
             }
             break;
@@ -1269,7 +1277,15 @@ void CxmiPlayer::yamaha_controller(uint32_t chan, uint32_t ctrl, uint32_t val) {
             for (int si = 0; si < XMI_NUM_SLOTS; si++) {
                 if (S_status[si] == XMI_SLOT_FREE) continue;
                 if (S_channel[si] != chan) continue;
-                if (S_sustain[si]) { S_sustain[si] = 0; yamaha_note_off(chan, S_keynum[si]); }
+                if (S_sustain[si]) {
+                    S_sustain[si] = 0;
+                    if (S_type[si] == XMI_OPL3_INST || S_type[si] == XMI_BNK_INST) {
+                        release_voice(si);
+                        S_status[si] = XMI_SLOT_FREE;
+                    } else {
+                        S_duration[si] = 1;
+                    }
+                }
             }
             for (int si = 0; si < XMI_NUM_SLOTS; si++) {
                 if (S_status[si] == XMI_SLOT_FREE) continue;
