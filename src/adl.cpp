@@ -924,8 +924,9 @@ void AdLibDriver::resetAdLibState() {
 	// Select FM music mode
 	writeOPL(0x08, 0x00);
 
-	// I would guess the main purpose of this is to turn off the rhythm,
-	// thus allowing us to use 9 melodic voices instead of 6.
+	// Turn off the rhythm mode
+	_vibratoAndAMDepthBits = 0;
+	_rhythmSectionBits = 0;
 	writeOPL(0xBD, 0x00);
 
 	// Reset rhythm section extra volume levels
