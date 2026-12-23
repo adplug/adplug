@@ -37,6 +37,7 @@
 
 #define TEST_SUBDIR  "testmus"
 #define REF_SUBDIR   "testref"
+#define NUM_PASSES   1
 
 /***** Local variables *****/
 
@@ -160,9 +161,9 @@ class Testopl: public Copl
 {
 public:
   Testopl(const std::string filename)
+    : f(NULL)
   {
-    f = fopen(filename.c_str(), "w");
-    if(!f) std::cerr << "Error opening for writing: " << filename << std::endl;
+    setfile(filename);
 
     currType = TYPE_OPL3;
   }
@@ -170,6 +171,15 @@ public:
   virtual ~Testopl()
   {
     if(f) fclose(f);
+  }
+
+  void setfile(const std::string filename = "")
+  {
+    if(f) { fclose(f); f = NULL; };
+    if(filename.empty())
+      return;
+    f = fopen(filename.c_str(), "w");
+    if(!f) std::cerr << "Error opening for writing: " << filename << std::endl;
   }
 
   void update(CPlayer *p)
@@ -255,6 +265,18 @@ static bool diff(const std::string fn1, const std::string fn2)
   return retval;
 }
 
+static std::string gentestname(const std::string filename, int pass = 1)
+{
+#if defined(__WATCOMC__) || defined(DJGPP)
+  std::string	testfn = tmpnam(NULL);
+#else
+  char buf[32];
+  snprintf(buf, sizeof(buf), ".pass%d.test", pass);
+  std::string testfn = filename + buf;
+#endif
+  return testfn;
+}
+
 static bool testplayer(const std::string filename)
   /*
    * Tests playback of file 'filename' by comparing its RAW output with a
@@ -262,13 +284,7 @@ static bool testplayer(const std::string filename)
    */
 {
   std::string	fn = std::string(testdir) + DIR_DELIM + filename;
-#ifdef __WATCOMC__
-  std::string	testfn = tmpnam(NULL);
-#elif DJGPP
-  std::string	testfn = tmpnam(NULL);
-#else
-  std::string	testfn = filename + ".test";
-#endif
+  std::string	testfn = gentestname(filename);
   std::string	reffn = fn.substr(0, fn.find_last_of(".")) + ".ref";
   if(use_subdir) {
     fn.insert(fn.find_last_of(DIR_DELIM), DIR_DELIM TEST_SUBDIR);
@@ -285,19 +301,37 @@ static bool testplayer(const std::string filename)
   // Output file information
   std::cout << "Testing format: " << p->gettype() << " - ";
 
-  // Write whole file to disk
-  while(p->update())
-    opl->update(p);
+  int fail = 0;
+  for (int pass = 1; pass <= NUM_PASSES; pass++) {
+    if (pass > 1) {
+      testfn = gentestname(filename, pass);
+      opl->setfile(testfn);
+      p->rewind();
+    }
+
+    // Write whole file to disk
+    while(p->update())
+      opl->update(p);
+
+    // Flush and close the current log file
+    opl->setfile();
+
+    if(diff(reffn, testfn))
+      remove(std::string(testfn).c_str());
+    else {
+      fail = pass;
+      break;
+    }
+  }
 
   delete p;
   delete opl;
 
-  if(diff(reffn, testfn)) {
+  if(!fail) {
     std::cout << "OK\n";
-    remove(std::string(testfn).c_str());
     return true;
   } else {
-    std::cout << "FAIL\n";
+    std::cout << "PASS " << fail << " FAIL\n";
     return false;
   }
 }
