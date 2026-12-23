@@ -1,4 +1,5 @@
 init
+setchip(0)
 r9.89
 40 <- ff
 setchip(1)

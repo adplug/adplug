@@ -1,4 +1,5 @@
 init
+setchip(0)
 b <- aa
 0 <- 0
 setchip(1)

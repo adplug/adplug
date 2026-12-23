@@ -1,4 +1,5 @@
 init
+setchip(0)
 80 <- f
 88 <- f
 90 <- f

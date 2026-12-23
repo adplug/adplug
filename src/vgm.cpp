@@ -342,6 +342,8 @@ void CvgmPlayer::rewind(int subsong)
 {
 	pos = 0; songend = false; wait = 0;
 	opl->init();
+	if (vgmDual || vgmOPL3)
+		opl->setchip(0);
 }
 
 float CvgmPlayer::getrefresh()
