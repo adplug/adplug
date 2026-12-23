@@ -175,6 +175,7 @@ public:
 
   void setfile(const std::string filename = "")
   {
+    writes = 0;
     if(f) { fclose(f); f = NULL; };
     if(filename.empty())
       return;
@@ -193,6 +194,7 @@ public:
   // template methods
   void write(int reg, int val)
   {
+    writes++;
     if(reg > 255 || val > 255 || reg < 0 || val < 0)
       std::cerr << "Warning: The player is writing data out of range! (reg = "
     << std::hex << reg << ", val = " << val << ")" << std::dec << std::endl;
@@ -214,8 +216,14 @@ public:
     fprintf(f, "init\n");
   }
 
+  int getwrites() const
+  {
+    return writes;
+  }
+
 private:
   FILE	*f;
+  int	writes;
 };
 
 /***** Local functions *****/
@@ -324,6 +332,19 @@ static bool testplayer(const std::string filename)
     }
   }
 
+  /*
+   * Make sure songlength() returns something meaningful
+   * and that there were no real OPL chip writes during it.
+   */
+  int len_chk = 0;
+  if(!fail) {
+    unsigned long len = p->songlength();
+    if(len == 0)
+       fail = len_chk = 1;
+    else if(opl->getwrites() > 0)
+       fail = len_chk = 2;
+  }
+
   delete p;
   delete opl;
 
@@ -331,7 +352,10 @@ static bool testplayer(const std::string filename)
     std::cout << "OK\n";
     return true;
   } else {
-    std::cout << "PASS " << fail << " FAIL\n";
+    if(len_chk)
+      std::cout << (len_chk == 1 ? "LENGTH FAIL\n" : "OPL WRITE LEAK\n");
+    else
+      std::cout << "PASS " << fail << " FAIL\n";
     return false;
   }
 }
