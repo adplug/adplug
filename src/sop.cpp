@@ -199,6 +199,7 @@ void CsopPlayer::rewind(int subsong)
 	// set default tempo
 	SetTempo(basicTempo);
 	opl->init();
+	opl->setchip(0);
 	if (drv) drv->SoundWarmInit();
 	if (drv) drv->SetYM_262_SOP(1);
 

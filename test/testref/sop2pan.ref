@@ -1,4 +1,5 @@
 init
+setchip(0)
 1 <- 0
 setchip(1)
 1 <- 0
