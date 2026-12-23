@@ -239,6 +239,7 @@ void CksmPlayer::rewind(int subsong)
   unsigned long templong;
 
   songend = false;
+  drumstat = trchan[11] ? 32 : 0;
   opl->init(); opl->write(1,32); opl->write(4,0); opl->write(8,0); opl->write(0xbd,drumstat);
 
   if (trchan[11] == 1) {
