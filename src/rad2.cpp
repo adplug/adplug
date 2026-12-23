@@ -528,6 +528,7 @@ public:
 	void                Init(const void *tune, void(*opl3)(void *, uint16_t, uint8_t), void *arg);
 	void                Stop();
 	bool                Update();
+	bool                IsOPL3() const { return UseOPL3; }
 	int                 GetVersion() const { return Version; }
 	const uint8_t*      GetDescription() const { return Description; }
 	float               GetHertz() const { return Hertz; }
@@ -867,7 +868,6 @@ void RADPlayer::Init(const void *tune, void(*opl3)(void *, uint16_t, uint8_t), v
 	// Done parsing tune, now set up for play
 	for (int i = 0; i < 512; i++)
 		OPL3Regs[i] = 255;
-	Stop();
 
 	Initialised = true;
 }
@@ -887,15 +887,18 @@ void RADPlayer::Stop() {
 		uint8_t val = (reg >= 0x60 && reg < 0xA0) ? 0xFF : 0;
 
 		SetOPL3(reg, val);
-		SetOPL3(reg + 0x100, val);
+		if (UseOPL3)
+			SetOPL3(reg + 0x100, val);
 	}
 
 	// Configure OPL3
 	SetOPL3(1, 0x20);  // Allow waveforms
 	SetOPL3(8, 0);     // No split point
 	SetOPL3(0xbd, 0);  // No drums, etc.
-	SetOPL3(0x104, 0); // Everything 2-op by default
-	SetOPL3(0x105, 1); // OPL3 mode on
+	if (UseOPL3) {
+		SetOPL3(0x104, 0); // Everything 2-op by default
+		SetOPL3(0x105, 1); // OPL3 mode on
+	}
 
 #if RAD_DETECT_REPEATS
 					   // The order map keeps track of which patterns we've played so we can detect when the tune
@@ -1891,6 +1894,7 @@ bool Crad2Player::load(const std::string &filename, const CFileProvider &fp) {
 			}
 
 			// done
+			rewind(0);
 			return true;
 		}
 	}
@@ -1903,7 +1907,11 @@ bool Crad2Player::load(const std::string &filename, const CFileProvider &fp) {
 }
 
 bool Crad2Player::update() { return !rad->Update(); }
-void Crad2Player::rewind(int) { rad->Stop(); }
+void Crad2Player::rewind(int) {
+	if (rad->IsOPL3())
+		opl->setchip(0);
+	rad->Stop();
+}
 float Crad2Player::getrefresh() { return rad->GetHertz(); }
 
 std::string Crad2Player::gettype() {

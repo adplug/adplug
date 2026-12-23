@@ -1,3 +1,4 @@
+setchip(0)
 20 <- 0
 setchip(1)
 20 <- 0
