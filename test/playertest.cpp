@@ -37,7 +37,7 @@
 
 #define TEST_SUBDIR  "testmus"
 #define REF_SUBDIR   "testref"
-#define NUM_PASSES   1
+#define NUM_PASSES   2
 
 /***** Local variables *****/
 
