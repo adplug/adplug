@@ -93,12 +93,6 @@ bool CldsPlayer::load(const std::string &filename, const CFileProvider &fp)
   if(!fp.extension(filename, ".lds") && !fp.extension(filename, ".ld0")) return false;
   f = fp.open(filename); if(!f) return false;
 
-  if(fp.extension(filename, ".ld0")) {
-    no_midi = true;
-  } else {
-    no_midi = false;
-  }
-
   // file load section (header)
   mode = f->readInt(1);
   if(mode > 2) { fp.close(f); return false; }
@@ -110,6 +104,20 @@ bool CldsPlayer::load(const std::string &filename, const CFileProvider &fp)
 
   // load patches
   numpatch = f->readInt(2);
+
+  // determine if the file has MIDI mappings
+  unsigned long fsize = fp.filesize(f);
+  if (chklayout(f, fsize, false)) {
+    no_midi = false;
+  } else if (chklayout(f, fsize, true)) {
+    no_midi = true;
+  } else {
+    fp.close(f);
+    return false;
+  }
+
+  // seek back to the start of the soundbank
+  f->seek(17);
   soundbank = new SoundBank[numpatch];
   for(i = 0; i < numpatch; i++) {
     sb = &soundbank[i];
@@ -561,6 +569,54 @@ void CldsPlayer::rewind(int subsong)
 }
 
 /*** private methods *************************************/
+
+/*
+ * Speculative parse detection algorithm.
+ */
+bool CldsPlayer::chklayout(binistream *f, unsigned long fsize, bool test_no_midi)
+{
+  unsigned long patch_size = test_no_midi ? 40 : 46;
+  unsigned long posi_offset = 17 + (unsigned long)numpatch * patch_size;
+
+  if (posi_offset + 4 > fsize) return false;
+
+  f->seek(posi_offset);
+  unsigned short test_numposi = f->readInt(2);
+  if (test_numposi == 0 || test_numposi > 256) return false;
+
+  unsigned long patt_offset = posi_offset + 2 + ((unsigned long)test_numposi * 9 * 3) + 2;
+  if (patt_offset >= fsize || ((fsize - patt_offset) % 2 != 0)) return false;
+
+  unsigned long test_patt_words = (fsize - patt_offset) / 2;
+
+  for (unsigned int k = 0; k < (unsigned int)test_numposi * 9; k++) {
+    unsigned short raw_patnum = f->readInt(2);
+    f->ignore(1); // skip transpose
+    if ((raw_patnum & 1) != 0) return false;
+    if ((raw_patnum / 2) >= test_patt_words) return false;
+  }
+
+  // validate pattern words to ensure we haven't shifted into the position table
+  f->seek(patt_offset);
+  unsigned long check_words = test_patt_words < 64 ? test_patt_words : 64;
+  for (unsigned long w = 0; w < check_words; w++) {
+    unsigned short comword = f->readInt(2);
+    unsigned char comhi = comword >> 8;
+    unsigned char comlo = comword & 0xff;
+
+    if (comhi >= 0xa0 && comhi < 0xf0) {
+      return false; // invalid/unknown command byte
+    }
+    if (comword != 0 && comhi < 0x80) {
+      // note event: instrument number must exist in soundbank
+      if ((comlo & maxsound) >= numpatch) {
+        return false;
+      }
+    }
+  }
+
+  return true;
+}
 
 void CldsPlayer::playsound(int inst_number, int channel_number, int tunehigh)
 {

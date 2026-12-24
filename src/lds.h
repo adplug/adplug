@@ -84,6 +84,7 @@ class CldsPlayer: public CPlayer
   bool			playing, songlooped, no_midi;
   unsigned int		numpatch, numposi, patterns_size, mainvolume;
 
+  bool		chklayout(binistream *f, unsigned long fsize, bool test_no_midi);
   void		playsound(int inst_number, int channel_number, int tunehigh);
   inline void	setregs(unsigned char reg, unsigned char val);
   inline void	setregs_adv(unsigned char reg, unsigned char mask,
