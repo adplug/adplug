@@ -262,7 +262,7 @@ bool CldsPlayer::update()
 		vbreak = true;
 		jumppos = comlo & maxpos;
 		jumping = 1;
-		if(jumppos < posplay) songlooped = true;
+		if(jumppos <= posplay) songlooped = true;
 		break;
 	      case 0xf8:
 		c->lasttune = 0;
@@ -372,7 +372,11 @@ bool CldsPlayer::update()
       if(pattplay >= pattlen) {
 	pattplay = 0;
 	for(i = 0; i < 9; i++) channel[i].packpos = channel[i].packwait = 0;
-	posplay = (posplay + 1) & maxpos;
+	posplay++;
+	if(posplay >= numposi) {
+	  posplay = 0;
+	  songlooped = true;
+	}
       }
   } else
     tempo_now--;
