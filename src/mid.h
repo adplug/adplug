@@ -49,7 +49,7 @@ public:
 
  protected:
   static const unsigned char adlib_opadd[];
-  static const int ops[], map_chan[], fnums[], percussion_map[];
+  static const int ops[], map_chan[], percussion_map[];
 
   struct midi_channel {
     int inum;
@@ -57,15 +57,31 @@ public:
     int vol;
     int nshift;
     int on;
+    int max_voices;
+    bool sustain;
+    unsigned long pitchwheel;
+    int pitch_range;
+    int rpn_msb;
+    int rpn_lsb;
+    bool enable_vel;
   };
 
   struct midi_track {
     unsigned long tend;
+    unsigned long orig_tend;
     unsigned long spos;
     unsigned long pos;
     unsigned long iwait;
     int on;
     unsigned char pv;
+    unsigned long loop_pos;
+    unsigned char loop_pv;
+    unsigned long loop_iwait;
+    int chan;
+    int inum;
+    unsigned char ins[11];
+    int max_voices;
+    int prio;
   };
 
   char *author,*title,*remarks,emptystr;
@@ -78,10 +94,19 @@ public:
   unsigned char adlib_data[256];
   int adlib_style;
   int adlib_mode;
-  unsigned char myinsbank[128][16], smyinsbank[128][16];
+  unsigned char myinsbank[190][16], smyinsbank[190][16];
+  unsigned char rhythm_key_map[62];
+  bool has_rhythm_map;
   int midi_type;
   midi_channel ch[16];
   int chp[18][3];
+  int voice_note[9];
+  int voice_vel[9];
+  int voice_inum[9];
+  bool voice_held[9];
+  int voice_prio[9];
+  int voice_track[9];
+  int voice_last_chan[9];
 
   long deltas;
   long msqtr;
@@ -104,6 +129,8 @@ public:
   void readString(char *dst, unsigned long num);
   unsigned long getval();
   void sierra_next_section();
+  bool sierra_load_adlib_track();
+  int calc_note_volume(int c, int vel);
   void midi_write_adlib(unsigned int r, unsigned char v);
   void midi_fm_instrument(int voice, unsigned char *inst);
   void midi_fm_percussion(int ch, unsigned char *inst);

@@ -60,7 +60,10 @@ static const char *filelist[] = {
   "CHILD1.XSM",		// eXtra Simple Music
   "DTM-TRK1.DTM",	// DeFy Adlib Tracker
   "fdance03.dmo",	// TwinTrack
-  "ice_thnk.sci",	// Sierra
+  "kq1title.sci",	// Sierra (early SCI 0)
+  "ice_thnk.sci",	// Sierra (late SCI 0)
+  "SQ5_0001.SCI",	// Sierra (late SCI 1.1+)
+  "SQ5_0029.SCI",	// Sierra (late SCI 1.1+), no resource header
   "inc.raw",		// RAW
   "crusader.raw",	// RAW (non-standard clock rate)
   "GENORI.LDS",		// Loudness (older)

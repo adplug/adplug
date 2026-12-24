@@ -379,6 +379,9 @@ EXTRA_DIST += \
 	test/testmus/inc.raw \
 	test/testref/inc.ref \
 	test/testmus/insts.dat \
+	test/testmus/kq1patch.003 \
+	test/testref/kq1title.ref \
+	test/testmus/kq1title.sci \
 	test/testmus/lines1.mus \
 	test/testref/lines1.ref \
 	test/testmus/lines1.snd \
@@ -449,6 +452,11 @@ EXTRA_DIST += \
 	test/testmus/SONG1.sng \
 	test/testref/sop2pan.ref \
 	test/testmus/sop2pan.sop \
+	test/testmus/SQ5PATCH.003 \
+	test/testref/SQ5_0001.ref \
+	test/testmus/SQ5_0001.SCI \
+	test/testref/SQ5_0029.ref \
+	test/testmus/SQ5_0029.SCI \
 	test/testmus/standard.bnk \
 	test/testmus/tafa.mus \
 	test/testref/tafa.ref \
