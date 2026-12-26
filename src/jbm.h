@@ -52,6 +52,7 @@ class CjbmPlayer: public CPlayer
  protected:
 
   unsigned char *m;
+  unsigned int size;
   float timer;
   unsigned short flags, voicemask;
   unsigned short seqtable, seqcount;

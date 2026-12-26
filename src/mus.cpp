@@ -189,7 +189,7 @@ bool CmusPlayer::load(const std::string &filename, const CFileProvider &fp)
 		tuneName[0] = 0;
 
 		// read MIDI data
-		data = new uint8_t[dataSize];
+		data = new uint8_t[dataSize + 8]();	// zero padding, see below
 		memcpy(data, raw + MIX_HEADER_LEN + instSize + MIX_HEADER2_LEN, dataSize);
 
 		// read timbre data
@@ -234,7 +234,8 @@ bool CmusPlayer::load(const std::string &filename, const CFileProvider &fp)
 	}
 
 	// read MIDI data
-	data = new uint8_t[dataSize];
+	// zero padding, so that an event cut off by the end of data stays in bounds
+	data = new uint8_t[dataSize + 8]();
 	f->readString((char *)data, dataSize);
 
 	// read IMS timbre list (if exists)
@@ -466,7 +467,7 @@ void CmusPlayer::SetTempo(uint16_t tempo, uint8_t tickBeat)
 uint32_t CmusPlayer::GetTicks()
 {
 	uint32_t ticks = 0;
-	while (data[pos] == OVERFLOW_BYTE && pos < dataSize)
+	while (pos < dataSize && data[pos] == OVERFLOW_BYTE)
 	{
 		ticks += OVERFLOW_TICKS;
 		pos++;
@@ -512,7 +513,7 @@ void CmusPlayer::executeCommand()
 		{
 			/* unknown format ... skip all the XOR message */
 			pos -= 2;
-			while (data[pos++] != EOX_BYTE);
+			while (pos < dataSize && data[pos++] != EOX_BYTE);
 		}
 		else
 		{

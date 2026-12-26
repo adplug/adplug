@@ -194,10 +194,9 @@ bool CplxPlayer::update()
 
 	if(flags & (1 << 3)) {		// Set note
 	  unsigned char note = song->readInt(1);
-	  assert(note % 2 == 0);	// Must be divisible by 2
-	  note /= 2;
-	  assert(note < 96);
-	  freq = frequency[note];
+	  note /= 2;			// Offset into a table of 16-bit words
+	  if(note < 96)
+	    freq = frequency[note];
 	}
 
 	if(flags & (1 << 4)) {		// Set frequency

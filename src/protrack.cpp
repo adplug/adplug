@@ -491,8 +491,15 @@ bool CmodPlayer::resolve_order()
    */
 {
   if(ord < length) {
-    while(order[ord] >= JUMPMARKER) {	// jump to order
+    unsigned long hops = 0;
+
+    while(ord < order_size && order[ord] >= JUMPMARKER) {	// jump to order
       unsigned long neword = order[ord] - JUMPMARKER;
+
+      if(++hops > order_size) {	// jumps form a closed loop
+	songend = 1;
+	return false;
+      }
 
       if(neword <= ord) songend = 1;
       if(neword == ord) return false;
@@ -501,6 +508,11 @@ bool CmodPlayer::resolve_order()
   } else {
     songend = 1;
     ord = restartpos;
+  }
+
+  if(ord >= order_size) {	// outside of the allocated orderlist
+    songend = 1;
+    return false;
   }
 
   return true;
@@ -519,7 +531,7 @@ void CmodPlayer::rewind(int subsong)
 
   // Compute number of patterns, if needed
   if(!nop)
-    for(i=0;i<length;i++)
+    for(i=0;i<length && i<order_size;i++)
       nop = (order[i] > nop ? order[i] : nop);
 
   opl->init();		// Reset OPL chip
@@ -569,6 +581,7 @@ bool CmodPlayer::realloc_order(unsigned long len)
 {
   if(order) delete [] order;
   order = new unsigned char[len];
+  order_size = len;
   return true;
 }
 

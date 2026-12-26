@@ -171,6 +171,9 @@ void Cu6mPlayer::rewind(int subsong)
       carrier_mf_signed_delta[i] = 0;
       carrier_mf_mod_delay_backup[i] = 0;
       carrier_mf_mod_delay[i] = 0;
+
+      // no instrument data seen yet
+      instrument_offsets[i] = song_size;
     }
 
   while (!subsong_stack.empty())		// empty subsong stack
@@ -592,6 +595,8 @@ void Cu6mPlayer::command_7(int channel)
   if (channel < 9 && instrument_number < 9)
     {
       size_t instrument_offset = instrument_offsets[instrument_number];
+      if (song_size < 11 || instrument_offset > song_size - 11) return;
+
       out_adlib_opcell(channel, false, 0x20, song_data[instrument_offset+0]);
       out_adlib_opcell(channel, false, 0x40, song_data[instrument_offset+1]);
       out_adlib_opcell(channel, false, 0x60, song_data[instrument_offset+2]);

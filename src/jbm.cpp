@@ -77,6 +77,12 @@ bool CjbmPlayer::load(const std::string &filename, const CFileProvider &fp)
   if (f->readString((char *)m, filelen) != filelen) goto loaderr;
 
   fp.close(f);
+  size = filelen;
+
+  // Header with 11 voice pointers
+
+  if (size < 32)
+    return false;
 
   // The known .jbm files always seem to start with the number 0x0002
 
@@ -98,16 +104,22 @@ bool CjbmPlayer::load(const std::string &filename, const CFileProvider &fp)
 
   // Instrument datas are directly addressed with m[] 
 
-  inscount = (filelen - instable) >> 4;
+  if (instable > size)
+    return false;
+  inscount = (size - instable) >> 4;
 
   // Voice' and sequence pointers
 
   seqcount = 0xffff;
   for (i = 0; i < 11; i++) {
     voice[i].trkpos = voice[i].trkstart = GET_WORD(m, 10 + (i<<1));
+    if (voice[i].trkpos >= size)
+      return false;
     if (voice[i].trkpos && voice[i].trkpos < seqcount)
       seqcount = voice[i].trkpos;
   }
+  if (seqcount > size || seqtable > seqcount)
+    return false;
   seqcount = (seqcount - seqtable) >> 1;
   sequences = new unsigned short[seqcount];
   for (i = 0; i < seqcount; i++) 
@@ -122,7 +134,8 @@ bool CjbmPlayer::load(const std::string &filename, const CFileProvider &fp)
 
 bool CjbmPlayer::update()
 {
-  short c, spos, frq;
+  short c, frq;
+  unsigned int spos, count;
 
   for (c = 0; c < 11; c++) {
     if (!voice[c].trkpos)		// Unused channel
@@ -139,25 +152,35 @@ bool CjbmPlayer::update()
     // Process events until we have a note
 
     spos = voice[c].seqpos;
+    count = 0;
     while(!voice[c].delay) {
+      // Stop on data outside of the file, or on events that never reach a note
+      if (spos >= size || ++count > 0xffff)
+	return 0;
       switch(m[spos]) {
       case 0xFD:	// Set Instrument
+	if (spos + 1 >= size)
+	  return 0;
 	voice[c].instr = m[spos+1];
 	set_opl_instrument(c, &voice[c]);
 	spos+=2;
 	break;
       case 0xFF:	// End of Sequence
-	voice[c].seqno = m[++voice[c].trkpos];
+	if (++voice[c].trkpos >= size)
+	  return 0;
+	voice[c].seqno = m[voice[c].trkpos];
 	if (voice[c].seqno == 0xff) {
 	  voice[c].trkpos = voice[c].trkstart;
 	  voice[c].seqno = m[voice[c].trkpos];
 	  //voicemask &= 0x7ff-(1<<c);
 	  voicemask &= ~(1<<c);
 	}
+	if (voice[c].seqno >= seqcount)
+	  return 0;
 	spos = voice[c].seqpos = sequences[voice[c].seqno];
 	break;
       default:	// Note Event
-	if ((m[spos] & 127) > 95)
+	if ((m[spos] & 127) > 95 || spos + 3 >= size)
 	  return 0;
 
 	voice[c].note = m[spos];
@@ -198,9 +221,14 @@ void CjbmPlayer::rewind(int subsong)
 
     if (!voice[c].trkpos) continue;
 
+    voice[c].seqno = m[voice[c].trkpos];
+    if (voice[c].seqno >= seqcount) {	// Invalid sequence, voice stays silent
+      voice[c].trkpos = 0;
+      continue;
+    }
+
     voicemask |= (1<<c);
 
-    voice[c].seqno = m[voice[c].trkpos];
     voice[c].seqpos = sequences[voice[c].seqno];
 
     voice[c].note = 0;
@@ -252,7 +280,7 @@ void CjbmPlayer::opl_noteonoff(int channel, JBMVoice *v, bool state)
 
 void CjbmPlayer::set_opl_instrument(int channel, JBMVoice *v)
 {
-  short i = instable + (v->instr << 4);
+  unsigned int i = instable + (v->instr << 4);
 
   // Sanity check on instr number - or we'll be reading outside m[] !
 
