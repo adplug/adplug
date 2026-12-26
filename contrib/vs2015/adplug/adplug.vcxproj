@@ -61,6 +61,7 @@
     <ClCompile Include="..\..\..\src\laa.cpp" />
     <ClCompile Include="..\..\..\src\mad.cpp" />
     <ClCompile Include="..\..\..\src\mdi.cpp" />
+    <ClCompile Include="..\..\..\src\mid-alleg.cpp" />
     <ClCompile Include="..\..\..\src\mid.cpp" />
     <ClCompile Include="..\..\..\src\mkj.cpp" />
     <ClCompile Include="..\..\..\src\msc.cpp" />
@@ -147,6 +148,7 @@
     <ClInclude Include="..\..\..\src\laa.h" />
     <ClInclude Include="..\..\..\src\mad.h" />
     <ClInclude Include="..\..\..\src\mdi.h" />
+    <ClInclude Include="..\..\..\src\mid-alleg.h" />
     <ClInclude Include="..\..\..\src\mid.h" />
     <ClInclude Include="..\..\..\src\mididata.h" />
     <ClInclude Include="..\..\..\src\mkj.h" />

@@ -250,6 +250,10 @@ SOURCE=.\mad.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\mid-alleg.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\mid.cpp
 # End Source File
 # Begin Source File
@@ -487,6 +491,10 @@ SOURCE=.\laa.h
 # Begin Source File
 
 SOURCE=.\mad.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\mid-alleg.h
 # End Source File
 # Begin Source File
 

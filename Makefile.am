@@ -62,6 +62,7 @@ src_libadplug_la_SOURCES = \
 	src/laa.cpp \
 	src/mad.cpp \
 	src/mdi.cpp \
+	src/mid-alleg.cpp \
 	src/mid.cpp \
 	src/mkj.cpp \
 	src/msc.cpp \
@@ -131,6 +132,7 @@ pkginclude_HEADERS = \
 	src/ksm.h \
 	src/lds.h \
 	src/laa.h \
+	src/mid-alleg.h \
 	src/mid.h \
 	src/mkj.h \
 	src/mtk.h \
