@@ -497,8 +497,8 @@ bool CmodPlayer::resolve_order()
       unsigned long neword = order[ord] - JUMPMARKER;
 
       if(++hops > order_size) {	// jumps form a closed loop
-	songend = 1;
-	return false;
+        songend = 1;
+        return false;
       }
 
       if(neword <= ord) songend = 1;
