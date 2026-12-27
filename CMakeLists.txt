@@ -8,6 +8,12 @@ list(PREPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/cmake")
 
 project(adplug VERSION 2.3.3)
 
+include(TestBigEndian)
+test_big_endian(ADPLUG_BIG_ENDIAN)
+if(ADPLUG_BIG_ENDIAN)
+  add_compile_definitions(WORDS_BIGENDIAN=1)   # as AC_C_BIGENDIAN in configure.ac
+endif()
+
 if(CMAKE_VERSION VERSION_LESS 3.21)
   # Set "top level" if the current CMake is too old to do so in project().
   string(COMPARE EQUAL "${CMAKE_SOURCE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}" adplug_IS_TOP_LEVEL)
