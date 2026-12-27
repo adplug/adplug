@@ -103,7 +103,7 @@ bool CmusPlayer::load(const std::string &filename, const CFileProvider &fp)
 		nrTimbre = static_cast<uint16_t>(f->readInt(2));
 		uint16_t instSize = static_cast<uint16_t>(f->readInt(2));
 		// maximum technically possible unpacked size (almost 128 KiB)
-		uint16_t rawSize = MIX_HEADER_LEN + MIX_MAX_INSTS * TIMBRE_DEF_SIZE +
+		uint32_t rawSize = MIX_HEADER_LEN + MIX_MAX_INSTS * TIMBRE_DEF_SIZE +
 			MIX_HEADER2_LEN + MIX_MAX_SEQDATA;
 		uint8_t * raw = new uint8_t[rawSize];
 		memset(raw, 0, rawSize);
