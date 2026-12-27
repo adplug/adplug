@@ -70,7 +70,7 @@ public:
 
   unsigned char *order, *arplist, *arpcmd, initspeed;
   unsigned short tempo, **trackord, bpm, nop;
-  unsigned long length, restartpos, activechan;
+  unsigned long length, restartpos, activechan, order_size;
   int flags, curchip;
 
   struct Channel {

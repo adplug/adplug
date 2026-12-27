@@ -284,6 +284,12 @@ void CcomposerBackend::ChangePitch(int voice, uint16_t const pitchBend)
         return;
     }
 
+    if (voice >= kNumMelodicVoices)
+    {
+        AdPlug_LogWrite ("COMPOSER: ChangePitch() voice %d >= %d\n", voice, kNumMelodicVoices);
+        return;
+    }
+
     if (mOldPitchBendLength == pitchBendLength)
     {
         // optimisation ...

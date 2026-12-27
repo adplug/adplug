@@ -223,11 +223,15 @@ bool Cd00Player::update()
 	  channel[c].fxdel--;
 	else if (INDEX_OK(levpuls, channel[c].levpuls)) {
 	  channel[c].levpuls = levpuls[channel[c].levpuls].ptr - 1;
-	  channel[c].fxdel = levpuls[channel[c].levpuls].duration;
-	  if(levpuls[channel[c].levpuls].level != 0xff)
-	    channel[c].modvol = levpuls[channel[c].levpuls].level;
+	  if (INDEX_OK(levpuls, channel[c].levpuls)) {
+	    channel[c].fxdel = levpuls[channel[c].levpuls].duration;
+	    if(levpuls[channel[c].levpuls].level != 0xff)
+	      channel[c].modvol = levpuls[channel[c].levpuls].level;
+	  }
 	}
-	channel[c].modvol += levpuls[channel[c].levpuls].voladd; channel[c].modvol &= 63;
+	if (INDEX_OK(levpuls, channel[c].levpuls))
+	  channel[c].modvol += levpuls[channel[c].levpuls].voladd;
+	channel[c].modvol &= 63;
 	setvolume(c);
       }
     }
@@ -236,7 +240,7 @@ bool Cd00Player::update()
   // song handling
   for(c=0;c<9;c++)
     if(version < 3 ? channel[c].del : channel[c].del <= 0x7f) {
-      if(version == 4)	// v4: hard restart SR
+      if(version == 4 && INDEX_OK(inst, channel[c].inst))	// v4: hard restart SR
 	if(channel[c].del == inst[channel[c].inst].timer)
 	  if(channel[c].nextnote)
 	    opl->write(0x83 + op_table[c], inst[channel[c].inst].sr);
@@ -359,7 +363,7 @@ bool Cd00Player::update()
 	      channel[c].fxdel = spfx[channel[c].spfx].duration;
 	      if(spfx[channel[c].spfx].modlev != 0xff)
 		channel[c].modvol = spfx[channel[c].spfx].modlev;
-	      else
+	      else if (INDEX_OK(inst, channel[c].inst))
 		channel[c].modvol = inst[channel[c].inst].data[7] & 63;
 	    }
 

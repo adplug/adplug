@@ -653,4 +653,25 @@ EXTRA_DIST += \
 	test/fuzzing/a2m-2-lzw-badref.a2m \
 	test/fuzzing/a2m-3-lzw-dictoverflow.a2m \
 	test/fuzzing/a2m-4-lzw-truncated.a2m \
-	test/fuzzing/herad_sqx_overflow.sqx
+	test/fuzzing/herad_sqx_overflow.sqx \
+	test/fuzzing/bam-1-badnote.bam \
+	test/fuzzing/coktel-1-delay-eof.adl \
+	test/fuzzing/composer-1-pitchbend.adl \
+	test/fuzzing/d00-1-badinst.d00 \
+	test/fuzzing/herad-1-badslide.hsq \
+	test/fuzzing/herad-2-track-eof.hsq \
+	test/fuzzing/herad-3-badkeymap.hsq \
+	test/fuzzing/herad-4-badoffset.hsq \
+	test/fuzzing/hsp-1-oddsize.hsp \
+	test/fuzzing/jbm-1-badinst.jbm \
+	test/fuzzing/jbm-2-badseq.jbm \
+	test/fuzzing/jbm-3-badtrack.jbm \
+	test/fuzzing/jbm-4-badheader.jbm \
+	test/fuzzing/lds-1-badinst.lds \
+	test/fuzzing/lds-2-badjump.lds \
+	test/fuzzing/mad-1-badorder.mad \
+	test/fuzzing/mad-2-noorders.mad \
+	test/fuzzing/mus-1-delay-eof.mus \
+	test/fuzzing/plx-1-badnote.plx \
+	test/fuzzing/u6m-1-noinst.m \
+	test/fuzzing/xsm-1-empty.xsm

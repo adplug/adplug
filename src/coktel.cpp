@@ -284,7 +284,7 @@ bool CcoktelPlayer::update()
 	if (!counter)
 	{
 		ticks = data[pos++];
-		if (ticks & 0x80)
+		if ((ticks & 0x80) && pos < size)
 			ticks = ((ticks & ~0x80) << 8) | data[pos++];
 		if (ticks && !first_tick)
 		{

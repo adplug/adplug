@@ -51,7 +51,7 @@ bool CxsmPlayer::load(const std::string &filename, const CFileProvider &fp)
 
   // check if header matches
   f->readString(id, 6); songlen = f->readInt(2);
-  if(strncmp(id, "ofTAZ!", 6) || songlen > 3200) { fp.close(f); return false; }
+  if(strncmp(id, "ofTAZ!", 6) || !songlen || songlen > 3200) { fp.close(f); return false; }
 
   // read and set instruments
   for(i = 0; i < 9; i++) {
@@ -87,10 +87,9 @@ bool CxsmPlayer::update()
       opl->write(0xb0 + c, 0);
 
   for(c = 0; c < 9; c++) {
-    if(music[notenum * 9 + c])
-      play_note(c, music[notenum * 9 + c] % 12, music[notenum * 9 + c] / 12);
-    else
-      play_note(c, 0, 0);
+    unsigned char note = music[notenum * 9 + c];	// char may be signed
+
+    play_note(c, note % 12, note / 12);
   }
 
   last = notenum;
