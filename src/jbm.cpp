@@ -156,7 +156,7 @@ bool CjbmPlayer::update()
     while(!voice[c].delay) {
       // Stop on data outside of the file, or on events that never reach a note
       if (spos >= size || ++count > 0xffff)
-	return 0;
+        return 0;
       switch(m[spos]) {
       case 0xFD:	// Set Instrument
 	if (spos + 1 >= size)
