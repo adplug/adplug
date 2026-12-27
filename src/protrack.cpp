@@ -43,9 +43,9 @@ const unsigned char CmodPlayer::vibratotab[32] =
 /*** public methods *************************************/
 
 CmodPlayer::CmodPlayer(Copl *newopl)
-  : CPlayer(newopl), inst(0), tracks(0), order(0), arplist(0), arpcmd(0),
-    initspeed(6), trackord(0), nop(0), activechan(0xffffffff), flags(Standard),
-    curchip(opl->getchip()), channel(0), nrows(0), npats(0), nchans(0)
+  : CPlayer(newopl), inst(0), order(0), arplist(0), arpcmd(0), initspeed(6),
+    nop(0), activechan(0xffffffff), flags(Standard), curchip(opl->getchip()),
+    nrows(0), npats(0), nchans(0), tracks(0), trackord(0), channel(0)
 {
   realloc_order(128);
   realloc_patterns(64, 64, 9);
