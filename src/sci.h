@@ -123,7 +123,7 @@ private:
     bool sci11;
     unsigned int headerSize;
     int patchCount;
-    bool playing, songend, stereo, playSwitch, needsRemap;
+    bool playing, songend, loopSeen, stereo, playSwitch, needsRemap;
     int masterVolume, songVolume;
     unsigned char numVoiceMax, playId;
     int lastDeviceChannel;
@@ -154,6 +154,7 @@ private:
     Event nextEvent;
     bool tracking;
     unsigned short activeNotes[128];
+    unsigned char noteVelocity[16][128];
 
     bool loadSong(const unsigned char *buf, unsigned long size);
     bool loadPatches(const std::string &filename, const CFileProvider &fp);
@@ -170,6 +171,7 @@ private:
     void openDriver();
     void startSong();
     void allNotesOff();
+    void restoreActiveNotes();
 
     void midiFilterChannels(int channelMask);
     void midiMixChannels();

@@ -38,6 +38,7 @@
  *     or OPL3. Mono OPL2 is the default.
  *   - A loop jump sets songend and update() returns false, so songlength()
  *     stops at the loop point. The jump itself remains, so playback can loop.
+ *     Songs loop only when they contain a CF 7F or CC 0x52 marker.
  */
 
 #include <cctype>
@@ -104,7 +105,7 @@ CPlayer *CsciPlayer::factory(Copl *newopl)
 CsciPlayer::CsciPlayer(Copl *newopl)
     : CPlayer(newopl), songData(0), songSize(0), payload(0), payloadSize(0),
       version(SCI_VERSION_NONE), sci11(false), headerSize(0), patchCount(0),
-      playing(false), songend(false), stereo(false), playSwitch(true), needsRemap(false),
+      playing(false), songend(false), loopSeen(false), stereo(false), playSwitch(true), needsRemap(false),
       masterVolume(15), songVolume(127), numVoiceMax(kVoices), playId(0),
       lastDeviceChannel(15), digitalChannelNr(-1), playPos(0), runningStatus(0),
       playTick(0), lastEventTick(0), loopTick(0), playTime(0), lastEventTime(0),
@@ -112,6 +113,7 @@ CsciPlayer::CsciPlayer(Copl *newopl)
 {
     memset(usedMidi, 0xff, sizeof(usedMidi));
     memset(activeNotes, 0, sizeof(activeNotes));
+    memset(noteVelocity, 0, sizeof(noteVelocity));
 }
 
 CsciPlayer::~CsciPlayer()
@@ -1885,8 +1887,10 @@ bool CsciPlayer::processEvent(bool fireEvents)
     int channel = nextEvent.event & 0x0F;
 
     if (cmd == 0xC && channel == 0x0F) {
-        if (nextEvent.param1 == 0x7F)
+        if (fireEvents && nextEvent.param1 == 0x7F) {
             loopTick = playTick;
+            loopSeen = true;
+        }
         /* Script cues are omitted. */
         return true;
     }
@@ -1894,7 +1898,11 @@ bool CsciPlayer::processEvent(bool fireEvents)
     if (cmd == 0xB && channel == 0x0F) {
         switch (nextEvent.param1) {
         case 0x50: /* reverb: AdLib driver ignores it */
-        case 0x52: /* hold / script loop: omitted */
+            return true;
+        case 0x52: /* hold marker: song is allowed to loop */
+            if (fireEvents)
+                loopSeen = true;
+            return true;
         case 0x60: /* cue: omitted */
         case 0x4C:
         case 0x46:
@@ -1920,23 +1928,31 @@ bool CsciPlayer::processEvent(bool fireEvents)
 
     if (nextEvent.event == 0xFF && nextEvent.metaType == 0x2F) {
         tracking = false;
-        playing = true;
         if (!songend)
             songend = true;
-        jumpToTick(loopTick);
+        if (loopSeen) {
+            playing = true;
+            jumpToTick(loopTick);
+        } else {
+            playing = false;
+            allNotesOff();
+        }
         return true;
     }
 
     if (cmd >= 0x8 && cmd <= 0xE) {
+        if (cmd == 0x9 && nextEvent.param2) {
+            activeNotes[nextEvent.param1] |= (1 << channel);
+            noteVelocity[channel][nextEvent.param1] = nextEvent.param2;
+        } else if (cmd == 0x8 || (cmd == 0x9 && nextEvent.param2 == 0)) {
+            activeNotes[nextEvent.param1] &= ~(1 << channel);
+        }
+        /* Seeking keeps the note list, but does not sound the skipped notes. */
         if (!fireEvents && cmd <= 0x9)
             return true;
         unsigned int midi = nextEvent.event | ((unsigned int)nextEvent.param1 << 8) |
                             ((unsigned int)nextEvent.param2 << 16);
         sendToDriver(midi);
-        if (cmd == 0x9 && nextEvent.param2)
-            activeNotes[nextEvent.param1] |= (1 << channel);
-        else if (cmd == 0x8 || (cmd == 0x9 && nextEvent.param2 == 0))
-            activeNotes[nextEvent.param1] &= ~(1 << channel);
         if (needsRemap)
             remapChannels();
     }
@@ -1948,11 +1964,11 @@ bool CsciPlayer::jumpToTick(unsigned int tick)
     if (mixed.empty())
         return false;
 
-    allNotesOff();
     playPos = &mixed[0];
     runningStatus = 0;
     playTick = lastEventTick = 0;
     playTime = lastEventTime = 0;
+    memset(activeNotes, 0, sizeof(activeNotes));
     tracking = parseNextEvent();
 
     if (tick > 0) {
@@ -1963,6 +1979,7 @@ bool CsciPlayer::jumpToTick(unsigned int tick)
                 playTick = tick;
                 break;
             }
+            playTick = eventTick;
             if (!(nextEvent.event == 0xFF && nextEvent.metaType == 0x2F))
                 processEvent(false);
             playTime = lastEventTime + (eventTick - lastEventTick) * psecPerTick;
@@ -1972,6 +1989,7 @@ bool CsciPlayer::jumpToTick(unsigned int tick)
             if (!tracking)
                 return false;
         }
+        restoreActiveNotes();
     }
     return tracking;
 }
@@ -1989,6 +2007,55 @@ void CsciPlayer::allNotesOff()
         if (channelRemap[i] != -1) {
             sendToDriver(0xB0 | i, 0x7B, 0);
             sendToDriver(0xB0 | i, 0x40, 0);
+        }
+    }
+}
+
+void CsciPlayer::restoreActiveNotes()
+{
+    int i, songChan, note;
+
+    for (i = 0; i < kVoices; i++) {
+        bool keep = false;
+        int devChannel;
+
+        if (voices[i].note < 0)
+            continue;
+        devChannel = voices[i].channel;
+        for (songChan = 0; songChan < 16; songChan++) {
+            int mapped = channelRemap[songChan];
+            if (chanInfo[songChan].dontMap && mapped < 0)
+                mapped = songChan;
+            if (mapped == devChannel &&
+                (activeNotes[voices[i].note] & (1 << songChan)))
+                keep = true;
+        }
+        if (!keep)
+            voiceOff(i);
+    }
+
+    for (songChan = 0; songChan < 16; songChan++) {
+        int mapped = channelRemap[songChan];
+        if (chanInfo[songChan].dontMap && mapped < 0)
+            mapped = songChan;
+        if (mapped < 0)
+            continue;
+        for (note = 0; note < 128; note++) {
+            bool sounding = false;
+            unsigned char velocity;
+
+            if (!(activeNotes[note] & (1 << songChan)))
+                continue;
+            for (i = 0; i < kVoices; i++) {
+                if (voices[i].channel == mapped && voices[i].note == note)
+                    sounding = true;
+            }
+            if (sounding)
+                continue;
+            velocity = noteVelocity[songChan][note];
+            if (!velocity)
+                velocity = 64;
+            sendToDriver(0x90 | songChan, (unsigned char)note, velocity);
         }
     }
 }
@@ -2051,7 +2118,9 @@ void CsciPlayer::startSong()
     }
 
     loopTick = 0;
+    loopSeen = false;
     songend = false;
+    allNotesOff();
     jumpToTick(0);
     remapChannels();
     needsRemap = false;
@@ -2101,9 +2170,10 @@ bool CsciPlayer::update()
             break;
 
         bool eot = (nextEvent.event == 0xFF && nextEvent.metaType == 0x2F);
+        playTick = eventTick;
         processEvent(true);
         if (eot) {
-            /* jumpToTick() already reset playTime to the loop point. */
+            /* A loop jump already reset playTime to the loop point. */
             looped = true;
             break;
         }
