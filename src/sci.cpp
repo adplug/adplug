@@ -1965,7 +1965,7 @@ bool CsciPlayer::jumpToTick(unsigned int tick)
                 break;
             }
             if (!(nextEvent.event == 0xFF && nextEvent.metaType == 0x2F))
-                processEvent(true);
+                processEvent(false);
             playTime = lastEventTime + (eventTick - lastEventTick) * psecPerTick;
             lastEventTime = playTime;
             playTick = lastEventTick = eventTick;
