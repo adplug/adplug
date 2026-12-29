@@ -460,9 +460,8 @@ bool CsciPlayer::selectAdlibTrack()
         if (type == 0xF0)
             continue;
         if (type == 0 && chanCount > 0) {
-            int i;
             trackChanCount = chanCount;
-            for (i = 0; i < chanCount; i++)
+            for (int i = 0; i < chanCount; i++)
                 trackChans[i] = chans[i];
             digitalChannelNr = digital;
             return true;
@@ -810,9 +809,7 @@ void CsciPlayer::setNote(int voice, int note, bool key)
 
 void CsciPlayer::queueMoveToBack(int voice)
 {
-    int i;
-
-    for (i = 0; i < kVoices; i++) {
+    for (int i = 0; i < kVoices; i++) {
         if (voiceQueue[i] == voice) {
             memmove(voiceQueue + i, voiceQueue + i + 1, kVoices - i - 1);
             voiceQueue[kVoices - 1] = (unsigned char)voice;
@@ -2106,12 +2103,11 @@ void CsciPlayer::ageVoices()
 
 void CsciPlayer::startSong()
 {
-    int i;
     resetDriver();
     openDriver();
 
     memset(channelUsed, 0, sizeof(channelUsed));
-    for (i = 0; i < 16; i++) {
+    for (int i = 0; i < 16; i++) {
         usedChannels[i] = 0xFF;
         chanInfo[i].prio = -1;
         chanInfo[i].voices = -1;
