@@ -347,12 +347,15 @@ bool CmidPlayer::load(const std::string &filename, const CFileProvider &fp)
 #endif
             break;
         case 0x84:
+            // SCI files are handled by sci.cpp.
+#if 0
 	  if (s[1]==0x00 && load_sierra_ins(filename, fp)) {
 	    if (s[2]==0xf0)
 	      good=FILE_ADVSIERRA;
 	    else
 	      good=FILE_SIERRA;
 	  }
+#endif
 	  break;
         default:
             // Old LucasArts AD dumps are handled by laa.cpp.
@@ -1202,10 +1205,13 @@ std::string CmidPlayer::gettype()
 	case FILE_OLDLUCAS:
 		return std::string("Lucasfilm Adlib MIDI");
 #endif
+	// SCI files are handled by sci.cpp.
+#if 0
 	case FILE_ADVSIERRA:
 		return std::string("Sierra On-Line VGA MIDI");
 	case FILE_SIERRA:
 		return std::string("Sierra On-Line EGA MIDI");
+#endif
 	default:
 		return std::string("MIDI unknown");
 	}

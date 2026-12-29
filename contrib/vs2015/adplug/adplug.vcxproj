@@ -81,6 +81,7 @@
     <ClCompile Include="..\..\..\src\rol.cpp" />
     <ClCompile Include="..\..\..\src\s3m.cpp" />
     <ClCompile Include="..\..\..\src\sa2.cpp" />
+    <ClCompile Include="..\..\..\src\sci.cpp" />
     <ClCompile Include="..\..\..\src\sng.cpp" />
     <ClCompile Include="..\..\..\src\surroundopl.cpp" />
     <ClCompile Include="..\..\..\src\kemuopl.cpp" />
@@ -169,6 +170,7 @@
     <ClInclude Include="..\..\..\src\rol.h" />
     <ClInclude Include="..\..\..\src\s3m.h" />
     <ClInclude Include="..\..\..\src\sa2.h" />
+    <ClInclude Include="..\..\..\src\sci.h" />
     <ClInclude Include="..\..\..\src\silentopl.h" />
     <ClInclude Include="..\..\..\src\sng.h" />
     <ClInclude Include="..\..\..\src\strnlen.h" />

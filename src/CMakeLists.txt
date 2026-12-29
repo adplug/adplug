@@ -76,6 +76,7 @@ set(SOURCES
     rol.cpp
     s3m.cpp
     sa2.cpp
+    sci.cpp
     sng.cpp
     sop.cpp
     surroundopl.cpp
@@ -124,6 +125,7 @@ set(HEADERS
     raw.h
     s3m.h
     sa2.h
+    sci.h
     sng.h
     u6m.h
     player.h
