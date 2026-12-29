@@ -63,6 +63,8 @@ static const char *filelist[] = {
   "ice_thnk.sci",	// Sierra SCI0 (AdLib mask, bend, hold, 4B/4E)
   "cc1_arabic2.sci",	// Sierra SCI0 (heavy pitch bend, mixed MT-32/AdLib)
   "kq1_piano.sci",	// Sierra SCI0 (AdLib uses one channel; MT-32 parts filtered)
+  "SQ5_0001.SCI",	// Sierra SCI1.1 (0xF0 digital track header)
+  "SQ5_0029.SCI",	// Sierra SCI1.1 (no resource header)
   "inc.raw",		// RAW
   "crusader.raw",	// RAW (non-standard clock rate)
   "GENORI.LDS",		// Loudness (older)

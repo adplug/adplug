@@ -25,8 +25,8 @@
  * Resource dumps that still start with 84 00 are accepted.
  *
  * Companion patch bank:
- *   - xxxpatch.003 next to xxxNAME.sci
- *   - or patch.003 in the same directory
+ *   - xxxpatch.003 or XXXPATCH.003 next to xxxNAME.sci
+ *   - or patch.003 / PATCH.003 in the same directory
  *
  * The replayer is based on the SCI sound stack from
  * https://github.com/scummvm/scummvm
@@ -40,6 +40,7 @@
  *     stops at the loop point. The jump itself remains, so playback can loop.
  */
 
+#include <cctype>
 #include <cstring>
 #include <cstdlib>
 
@@ -157,7 +158,17 @@ bool CsciPlayer::loadPatches(const std::string &filename, const CFileProvider &f
     if (base.size() > 3)
         prefix = siblingPath(filename, (base.substr(0, 3) + "patch.003").c_str());
 
-    if (!(prefix.size() && readWholeFile(prefix, fp, &buf, &size)) &&
+    bool loaded = prefix.size() && readWholeFile(prefix, fp, &buf, &size);
+    if (!loaded && base.size() > 3) {
+        /* Case-sensitive filesystems may store the bank as XXXPATCH.003. */
+        std::string patchName = base.substr(0, 3) + "patch.003";
+        std::string upperName = patchName;
+        for (size_t i = 0; i < upperName.size(); i++)
+            upperName[i] = (char)toupper((unsigned char)upperName[i]);
+        if (upperName != patchName)
+            loaded = readWholeFile(siblingPath(filename, upperName.c_str()), fp, &buf, &size);
+    }
+    if (!loaded &&
         !readWholeFile(siblingPath(filename, "patch.003"), fp, &buf, &size) &&
         !readWholeFile(siblingPath(filename, "PATCH.003"), fp, &buf, &size))
         return false;

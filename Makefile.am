@@ -452,6 +452,11 @@ EXTRA_DIST += \
 	test/testmus/SCALES.SA2 \
 	test/testmus/SMKEREM.HSC \
 	test/testref/SMKEREM.ref \
+	test/testmus/SQ5PATCH.003 \
+	test/testmus/SQ5_0001.SCI \
+	test/testref/SQ5_0001.ref \
+	test/testmus/SQ5_0029.SCI \
+	test/testref/SQ5_0029.ref \
 	test/testmus/SONG1.ins \
 	test/testref/SONG1.ref \
 	test/testmus/SONG1.sng \
