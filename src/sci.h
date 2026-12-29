@@ -123,7 +123,7 @@ private:
     bool sci11;
     unsigned int headerSize;
     int patchCount;
-    bool playing, songend, stereo, playSwitch;
+    bool playing, songend, stereo, playSwitch, needsRemap;
     int masterVolume, songVolume;
     unsigned char numVoiceMax, playId;
     int lastDeviceChannel;

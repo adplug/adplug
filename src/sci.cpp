@@ -104,7 +104,7 @@ CPlayer *CsciPlayer::factory(Copl *newopl)
 CsciPlayer::CsciPlayer(Copl *newopl)
     : CPlayer(newopl), songData(0), songSize(0), payload(0), payloadSize(0),
       version(SCI_VERSION_NONE), sci11(false), headerSize(0), patchCount(0),
-      playing(false), songend(false), stereo(false), playSwitch(true),
+      playing(false), songend(false), stereo(false), playSwitch(true), needsRemap(false),
       masterVolume(15), songVolume(127), numVoiceMax(kVoices), playId(0),
       lastDeviceChannel(15), digitalChannelNr(-1), playPos(0), runningStatus(0),
       playTick(0), lastEventTick(0), loopTick(0), playTime(0), lastEventTime(0),
@@ -1440,13 +1440,18 @@ void CsciPlayer::trackState(unsigned int b)
             break;
         case 0x4B:
             if (s.voices != (signed char)op2)
-                chanInfo[channel].voices = (signed char)op2;
+                needsRemap = true;
             s.voices = (signed char)op2;
             chanInfo[channel].voices = (signed char)op2;
             break;
         case 0x4E:
-            if (version >= SCI_VERSION_1)
-                chanInfo[channel].mute = (unsigned char)((chanInfo[channel].mute & 0xf0) | (op2 & 1));
+            if (version >= SCI_VERSION_1) {
+                unsigned char mute = (unsigned char)((chanInfo[channel].mute & 0xf0) | (op2 & 1));
+                if (chanInfo[channel].mute != mute) {
+                    chanInfo[channel].mute = mute;
+                    needsRemap = true;
+                }
+            }
             break;
         default:
             break;
@@ -1523,32 +1528,81 @@ void CsciPlayer::remapChannel(int channel, int devChannel)
     sendToDriverRaw(0x0000E0 | devChannel | (pitch1 << 8) | (pitch2 << 16));
 }
 
+static int sciLowestPrio(const int *mapPrio)
+{
+    int max = 0;
+    int channel = -1;
+    for (int i = 0; i < 16; i++) {
+        if (mapPrio[i] > max) {
+            max = mapPrio[i];
+            channel = i;
+        }
+    }
+    return channel;
+}
+
+static void sciEvict(int i, int &freeVoices, int *mapSongChan, int *mapVoices,
+                     int *mapPrio, bool *mapDontRemap)
+{
+    freeVoices += mapVoices[i];
+    mapSongChan[i] = -1;
+    mapPrio[i] = 0;
+    mapVoices[i] = 0;
+    mapDontRemap[i] = false;
+}
+
+static void sciSwapSlots(int i, int j, int *mapSongChan, int *mapVoices,
+                         int *mapPrio, bool *mapDontRemap)
+{
+    int song = mapSongChan[i];
+    mapSongChan[i] = mapSongChan[j];
+    mapSongChan[j] = song;
+    int prio = mapPrio[i];
+    mapPrio[i] = mapPrio[j];
+    mapPrio[j] = prio;
+    int voices = mapVoices[i];
+    mapVoices[i] = mapVoices[j];
+    mapVoices[j] = voices;
+    bool dont = mapDontRemap[i];
+    mapDontRemap[i] = mapDontRemap[j];
+    mapDontRemap[j] = dont;
+}
+
 void CsciPlayer::remapChannels()
 {
     if (version <= SCI_VERSION_0_LATE)
         return;
 
-    signed char current[16];
-    memcpy(current, channelRemap, sizeof(current));
-    for (int i = 0; i < 16; i++)
-        channelRemap[i] = -1;
+    needsRemap = false;
 
-    /* Unmap first so later restore sees a clean slate. */
-    for (int j = 0; j < 16; j++)
-        remapChannel(j, -1);
-
+    const int firstDeviceChannel = 0;
     int mapSongChan[16];
     int mapVoices[16];
     int mapPrio[16];
     bool mapDontRemap[16];
+    int backupSongChan[16];
+    int backupVoices[16];
+    int backupPrio[16];
+    bool backupDontRemap[16];
+    int backupFreeVoices;
     for (int i = 0; i < 16; i++) {
         mapSongChan[i] = -1;
         mapVoices[i] = 0;
         mapPrio[i] = 0;
         mapDontRemap[i] = false;
     }
+    /* AdLib polyphony, matching MidiDriver_AdLib::getPolyphony(). */
     int freeVoices = kVoices;
 
+    for (int i = 0; i < 16; i++) {
+        backupSongChan[i] = mapSongChan[i];
+        backupVoices[i] = mapVoices[i];
+        backupPrio[i] = mapPrio[i];
+        backupDontRemap[i] = mapDontRemap[i];
+    }
+    backupFreeVoices = freeVoices;
+
+    bool songMapped = true;
     for (int i = 0; i < 16; i++) {
         int c = usedChannels[i];
         if (c == 0xFF || c == 0xFE || c == 0x0F)
@@ -1560,7 +1614,8 @@ void CsciPlayer::remapChannels()
         int devChannel = -1;
         if (dontRemap && mapSongChan[c] < 0)
             devChannel = c;
-        if (devChannel < 0) {
+
+        if (devChannel == -1) {
             for (int j = 0; j < 16; j++) {
                 if (mapSongChan[j] == c) {
                     devChannel = j;
@@ -1568,126 +1623,166 @@ void CsciPlayer::remapChannels()
                 }
                 if (mapSongChan[j] >= 0)
                     continue;
-                if (j >= 0 && j <= lastDeviceChannel)
+                if (j >= firstDeviceChannel && j <= lastDeviceChannel)
                     devChannel = j;
             }
         }
 
         int prio = chanInfo[c].prio;
         if (prio > 0)
-            prio = (16 - prio);
+            prio = 16 - prio;
 
-        if (devChannel < 0 && prio > 0)
+        if (devChannel == -1 && prio > 0)
             continue;
-        if (devChannel < 0) {
-            int lowest = -1, lowestPrio = -1;
-            for (int j = 0; j <= lastDeviceChannel; j++) {
-                if (mapSongChan[j] >= 0 && mapPrio[j] > lowestPrio) {
-                    lowestPrio = mapPrio[j];
-                    lowest = j;
-                }
-            }
-            if (lowest >= 0) {
-                freeVoices += mapVoices[lowest];
-                mapSongChan[lowest] = -1;
-                devChannel = lowest;
-            }
+
+        if (devChannel == -1) {
+            devChannel = sciLowestPrio(mapPrio);
+            if (devChannel != -1)
+                sciEvict(devChannel, freeVoices, mapSongChan, mapVoices, mapPrio, mapDontRemap);
         }
-        if (devChannel < 0)
+        if (devChannel == -1) {
+            songMapped = false;
+            break;
+        }
+
+        if (mapSongChan[devChannel] == c)
             continue;
 
-        int needed = chanInfo[c].voices > 0 ? chanInfo[c].voices : 0;
-        if (freeVoices < needed) {
+        int neededVoices = chanInfo[c].voices;
+        if (freeVoices < neededVoices) {
             if (prio > 0)
                 continue;
-            while (freeVoices < needed) {
-                int lowest = -1, lowestPrio = -1;
-                for (int j = 0; j <= lastDeviceChannel; j++) {
-                    if (mapSongChan[j] >= 0 && mapPrio[j] > lowestPrio) {
-                        lowestPrio = mapPrio[j];
-                        lowest = j;
-                    }
-                }
-                if (lowest < 0)
+            do {
+                int j = sciLowestPrio(mapPrio);
+                if (j == -1) {
+                    songMapped = false;
                     break;
-                freeVoices += mapVoices[lowest];
-                mapSongChan[lowest] = -1;
-            }
-            if (freeVoices < needed)
-                continue;
+                }
+                sciEvict(j, freeVoices, mapSongChan, mapVoices, mapPrio, mapDontRemap);
+            } while (freeVoices < neededVoices);
+            if (!songMapped)
+                break;
         }
 
         mapSongChan[devChannel] = c;
-        mapVoices[devChannel] = needed;
+        mapVoices[devChannel] = neededVoices;
         mapPrio[devChannel] = prio;
         mapDontRemap[devChannel] = dontRemap;
-        freeVoices -= needed;
+        freeVoices -= neededVoices;
 
-        if (dontRemap && devChannel != c) {
-            if (!mapDontRemap[c] && mapSongChan[c] >= 0) {
-                int other = mapSongChan[c];
-                int ov = mapVoices[c], op = mapPrio[c];
-                bool od = mapDontRemap[c];
-                mapSongChan[c] = c;
-                mapVoices[c] = needed;
-                mapPrio[c] = prio;
-                mapDontRemap[c] = true;
-                mapSongChan[devChannel] = other;
-                mapVoices[devChannel] = ov;
-                mapPrio[devChannel] = op;
-                mapDontRemap[devChannel] = od;
-            }
+        if (!dontRemap || devChannel == c)
+            continue;
+
+        if (!mapDontRemap[c]) {
+            sciSwapSlots(devChannel, c, mapSongChan, mapVoices, mapPrio, mapDontRemap);
+            continue;
+        }
+
+        if (prio > 0) {
+            sciEvict(devChannel, freeVoices, mapSongChan, mapVoices, mapPrio, mapDontRemap);
+            continue;
+        }
+
+        if (mapPrio[c] > 0) {
+            sciEvict(c, freeVoices, mapSongChan, mapVoices, mapPrio, mapDontRemap);
+            sciSwapSlots(devChannel, c, mapSongChan, mapVoices, mapPrio, mapDontRemap);
+            continue;
+        }
+
+        songMapped = false;
+        break;
+    }
+
+    if (!songMapped) {
+        for (int i = 0; i < 16; i++) {
+            mapSongChan[i] = backupSongChan[i];
+            mapVoices[i] = backupVoices[i];
+            mapPrio[i] = backupPrio[i];
+            mapDontRemap[i] = backupDontRemap[i];
+        }
+        freeVoices = backupFreeVoices;
+    }
+
+    int currentMap[16];
+    for (int i = 0; i < 16; i++)
+        currentMap[i] = -1;
+    for (int songChan = 0; songChan < 16; songChan++) {
+        int dev = channelRemap[songChan];
+        if (dev >= 0 && dev < 16)
+            currentMap[dev] = songChan;
+    }
+
+    int nextMap[16];
+    bool pending[16];
+    for (int i = 0; i < 16; i++) {
+        nextMap[i] = -1;
+        pending[i] = mapSongChan[i] >= 0;
+    }
+
+    for (int songChan = 0; songChan < 16; songChan++) {
+        bool mapped = false;
+        for (int i = 0; i < 16; i++) {
+            if (mapSongChan[i] == songChan)
+                mapped = true;
+        }
+        if (!mapped && channelRemap[songChan] != -1)
+            remapChannel(songChan, -1);
+    }
+
+    for (int i = 0; i < 16; i++) {
+        if (!pending[i] || !mapDontRemap[i])
+            continue;
+        nextMap[i] = mapSongChan[i];
+        pending[i] = false;
+        if (currentMap[i] != nextMap[i]) {
+            sendToDriverRaw(0x0040B0 | i);
+            sendToDriverRaw(0x007BB0 | i);
+            sendToDriverRaw(0x004BB0 | i);
+            remapChannel(nextMap[i], i);
         }
     }
 
-    /* Keep previously mapped channels on the same device slot when possible. */
-    signed char nextMap[16];
-    for (int i = 0; i < 16; i++)
-        nextMap[i] = -1;
-
     for (int i = 0; i < 16; i++) {
-        if (mapSongChan[i] < 0 || !mapDontRemap[i])
-            continue;
-        nextMap[i] = (signed char)mapSongChan[i];
-        mapSongChan[i] = -1;
-    }
-    for (int i = 0; i < 16; i++) {
-        if (mapSongChan[i] < 0)
+        if (!pending[i])
             continue;
         for (int j = 0; j < 16; j++) {
-            if (current[j] == mapSongChan[i] && nextMap[j] < 0) {
-                nextMap[j] = (signed char)mapSongChan[i];
-                mapSongChan[i] = -1;
-                break;
-            }
-        }
-    }
-    for (int i = 0; i < 16; i++) {
-        if (mapSongChan[i] < 0)
-            continue;
-        for (int j = lastDeviceChannel; j >= 0; j--) {
-            if (nextMap[j] < 0) {
-                nextMap[j] = (signed char)mapSongChan[i];
-                mapSongChan[i] = -1;
+            if (currentMap[j] == mapSongChan[i]) {
+                nextMap[j] = mapSongChan[i];
+                pending[i] = false;
                 break;
             }
         }
     }
 
     for (int i = 0; i < 16; i++) {
-        if (current[i] >= 0 && nextMap[i] < 0) {
+        if (!pending[i])
+            continue;
+        for (int j = lastDeviceChannel; j >= firstDeviceChannel; j--) {
+            if (nextMap[j] < 0) {
+                nextMap[j] = mapSongChan[i];
+                pending[i] = false;
+                remapChannel(nextMap[j], j);
+                break;
+            }
+        }
+    }
+
+    for (int i = lastDeviceChannel; i >= firstDeviceChannel; i--) {
+        if (nextMap[i] < 0 && currentMap[i] >= 0) {
             sendToDriverRaw(0x0040B0 | i);
             sendToDriverRaw(0x007BB0 | i);
             sendToDriverRaw(0x004BB0 | i);
         }
     }
+
     for (int songChan = 0; songChan < 16; songChan++) {
         int dev = -1;
         for (int i = 0; i < 16; i++) {
             if (nextMap[i] == songChan)
                 dev = i;
         }
-        remapChannel(songChan, dev);
+        if (channelRemap[songChan] != dev)
+            remapChannel(songChan, dev);
     }
 }
 
@@ -1843,6 +1938,8 @@ bool CsciPlayer::processEvent(bool fireEvents)
             activeNotes[nextEvent.param1] |= (1 << channel);
         else if (cmd == 0x8 || (cmd == 0x9 && nextEvent.param2 == 0))
             activeNotes[nextEvent.param1] &= ~(1 << channel);
+        if (needsRemap)
+            remapChannels();
     }
     return true;
 }
@@ -1958,6 +2055,7 @@ void CsciPlayer::startSong()
     songend = false;
     jumpToTick(0);
     remapChannels();
+    needsRemap = false;
     playing = tracking;
 }
 
