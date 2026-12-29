@@ -450,22 +450,11 @@ void CmidPlayer::midi_fm_volume(int voice, int volume)
     {
     vol=volume>>2;
 
-    if ((adlib_style&LUCAS_STYLE)!=0)
-        {
-        if ((adlib_data[0xc0+voice]&1)==1)
-            midi_write_adlib(0x40+adlib_opadd[voice], (unsigned char)((63-vol) |
-            (adlib_data[0x40+adlib_opadd[voice]]&0xc0)));
-        midi_write_adlib(0x43+adlib_opadd[voice], (unsigned char)((63-vol) |
-            (adlib_data[0x43+adlib_opadd[voice]]&0xc0)));
-        }
-        else
-        {
-        if ((adlib_data[0xc0+voice]&1)==1)
-            midi_write_adlib(0x40+adlib_opadd[voice], (unsigned char)((63-vol) |
-            (adlib_data[0x40+adlib_opadd[voice]]&0xc0)));
-        midi_write_adlib(0x43+adlib_opadd[voice], (unsigned char)((63-vol) |
-           (adlib_data[0x43+adlib_opadd[voice]]&0xc0)));
-        }
+    if ((adlib_data[0xc0+voice]&1)==1)
+        midi_write_adlib(0x40+adlib_opadd[voice], (unsigned char)((63-vol) |
+        (adlib_data[0x40+adlib_opadd[voice]]&0xc0)));
+    midi_write_adlib(0x43+adlib_opadd[voice], (unsigned char)((63-vol) |
+        (adlib_data[0x43+adlib_opadd[voice]]&0xc0)));
     }
 }
 
