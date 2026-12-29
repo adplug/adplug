@@ -45,7 +45,7 @@ const unsigned char CmodPlayer::vibratotab[32] =
 CmodPlayer::CmodPlayer(Copl *newopl)
   : CPlayer(newopl), inst(0), order(0), arplist(0), arpcmd(0), initspeed(6),
     nop(0), activechan(0xffffffff), flags(Standard), curchip(opl->getchip()),
-    nrows(0), npats(0), nchans(0)
+    nrows(0), npats(0), nchans(0), tracks(0), trackord(0), channel(0)
 {
   realloc_order(128);
   realloc_patterns(64, 64, 9);
@@ -491,8 +491,15 @@ bool CmodPlayer::resolve_order()
    */
 {
   if(ord < length) {
-    while(order[ord] >= JUMPMARKER) {	// jump to order
+    unsigned long hops = 0;
+
+    while(ord < order_size && order[ord] >= JUMPMARKER) {	// jump to order
       unsigned long neword = order[ord] - JUMPMARKER;
+
+      if(++hops > order_size) {	// jumps form a closed loop
+        songend = 1;
+        return false;
+      }
 
       if(neword <= ord) songend = 1;
       if(neword == ord) return false;
@@ -501,6 +508,11 @@ bool CmodPlayer::resolve_order()
   } else {
     songend = 1;
     ord = restartpos;
+  }
+
+  if(ord >= order_size) {	// outside of the allocated orderlist
+    songend = 1;
+    return false;
   }
 
   return true;
@@ -519,7 +531,7 @@ void CmodPlayer::rewind(int subsong)
 
   // Compute number of patterns, if needed
   if(!nop)
-    for(i=0;i<length;i++)
+    for(i=0;i<length && i<order_size;i++)
       nop = (order[i] > nop ? order[i] : nop);
 
   opl->init();		// Reset OPL chip
@@ -569,6 +581,7 @@ bool CmodPlayer::realloc_order(unsigned long len)
 {
   if(order) delete [] order;
   order = new unsigned char[len];
+  order_size = len;
   return true;
 }
 
@@ -600,13 +613,12 @@ void CmodPlayer::dealloc_patterns()
   unsigned long i;
 
   // dealloc everything previously allocated
-  if(npats && nrows && nchans) {
-    for(i=0;i<npats*nchans;i++) delete [] tracks[i];
-    delete [] tracks;
-    for(i=0;i<npats;i++) delete [] trackord[i];
-    delete [] trackord;
-    delete [] channel;
-  }
+  // (the arrays exist even if one of the dimensions is 0)
+  for(i=0;i<npats*nchans;i++) delete [] tracks[i];
+  delete [] tracks;
+  for(i=0;i<npats;i++) delete [] trackord[i];
+  delete [] trackord;
+  delete [] channel;
 }
 
 bool CmodPlayer::realloc_instruments(unsigned long len)

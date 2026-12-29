@@ -591,7 +591,7 @@ bool CheradPlayer::load(const std::string &filename, const CFileProvider &fp)
 			break;
 		nTracks++;
 	}
-	track = new herad_trk[nTracks];
+	track = new herad_trk[nTracks]();	// the destructor frees data[] even if load() fails
 	chn = new herad_chn[nTracks];
 	for (int i = 0; i < nTracks; i++)
 	{
@@ -655,6 +655,8 @@ void CheradPlayer::rewind(int subsong)
 		while (track[i].pos < track[i].size)
 		{
 			j += GetTicks(i);
+			if (track[i].pos >= track[i].size)
+				break;
 			switch (track[i].data[track[i].pos++] & 0xF0)
 			{
 			case 0x80:	// Note Off
@@ -713,12 +715,22 @@ void CheradPlayer::rewind(int subsong)
 uint32_t CheradPlayer::GetTicks(uint8_t t)
 {
 	uint32_t result = 0;
+	uint8_t val;
 	do
 	{
+		val = nextByte(t);
 		result <<= 7;
-		result |= track[t].data[track[t].pos] & 0x7F;
-	} while (track[t].data[track[t].pos++] & 0x80 && track[t].pos < track[t].size);
+		result |= val & 0x7F;
+	} while (val & 0x80);
 	return result;
+}
+
+/*
+ * Get next track byte, 0 at the end of track (t - track index)
+ */
+uint8_t CheradPlayer::nextByte(uint8_t t)
+{
+	return track[t].pos < track[t].size ? track[t].data[track[t].pos++] : 0;
 }
 
 /*
@@ -738,7 +750,7 @@ void CheradPlayer::executeCommand(uint8_t t)
 	}
 
 	// execute MIDI command
-	status = track[t].data[track[t].pos++];
+	status = nextByte(t);
 	if (status == 0xFF)
 	{
 		track[t].pos = track[t].size;
@@ -748,13 +760,13 @@ void CheradPlayer::executeCommand(uint8_t t)
 		switch (status & 0xF0)
 		{
 		case 0x80:	// Note Off
-			note = track[t].data[track[t].pos++];
-			par = (v2 ? 0 : track[t].data[track[t].pos++]);
+			note = nextByte(t);
+			par = (v2 ? 0 : nextByte(t));
 			ev_noteOff(t, note, par);
 			break;
 		case 0x90:	// Note On
-			note = track[t].data[track[t].pos++];
-			par = track[t].data[track[t].pos++];
+			note = nextByte(t);
+			par = nextByte(t);
 			ev_noteOn(t, note, par);
 			break;
 		case 0xA0:	// Unused
@@ -762,15 +774,15 @@ void CheradPlayer::executeCommand(uint8_t t)
 			track[t].pos += 2;
 			break;
 		case 0xC0:	// Program Change
-			par = track[t].data[track[t].pos++];
+			par = nextByte(t);
 			ev_programChange(t, par);
 			break;
 		case 0xD0:	// Aftertouch
-			par = track[t].data[track[t].pos++];
+			par = nextByte(t);
 			ev_aftertouch(t, par);
 			break;
 		case 0xE0:	// Pitch Bend
-			par = track[t].data[track[t].pos++];
+			par = nextByte(t);
 			ev_pitchBend(t, par);
 			break;
 		default:
@@ -796,6 +808,8 @@ void CheradPlayer::ev_noteOn(uint8_t ch, uint8_t note, uint8_t vel)
 		int8_t mp = note - (inst[chn[ch].program].keymap.offset + 24);
 		if (mp < 0 || mp >= HERAD_INST_SIZE - 4)
 			return; // if not in range, skip note
+		if (inst[chn[ch].program].keymap.index[mp] >= nInsts)
+			return; // no such instrument, skip note
 		chn[ch].playprog = inst[chn[ch].program].keymap.index[mp];
 		changeProgram(ch, chn[ch].playprog);
 	}
@@ -938,7 +952,7 @@ void CheradPlayer::playNote(uint8_t c, uint8_t note, uint8_t state)
 			amount = bend - HERAD_BEND_CENTER;
 			key += amount / 5;
 
-			if (key >= HERAD_NUM_NOTES)
+			while (key >= HERAD_NUM_NOTES) // a macro slide can exceed one octave
 			{
 				key -= HERAD_NUM_NOTES;
 				oct++;

@@ -75,7 +75,10 @@ bool CbamPlayer::load(const std::string &filename, const CFileProvider &fp)
 	f->readString(id, 4);
 	if(strncmp(id,"CBMF",4)) { fp.close(f); return false; }
 
-	song = new unsigned char [size];
+	// Zero padding: a command cut off by the end of the file reads zeros, and
+	// the position after it holds a "stop song" command.
+	song = new unsigned char [size + 12];
+	memset(song + size, 0, 12);
 	for(i = 0; i < size; i++) song[i] = f->readInt(1);
 
 	fp.close(f);
@@ -86,6 +89,7 @@ bool CbamPlayer::load(const std::string &filename, const CFileProvider &fp)
 bool CbamPlayer::update()
 {
 	unsigned char	cmd,c;
+	unsigned int	count = 0;
 
 	if(del) {
 		del--;
@@ -98,6 +102,10 @@ bool CbamPlayer::update()
 	}
 
 	while(song[pos] < 128) {
+		if(++count > 0xffff) {	// commands loop without any wait
+			songend = true;
+			return false;
+		}
 		cmd = song[pos] & 240;
 		c = song[pos] & 15;
 		switch(cmd) {
@@ -106,11 +114,11 @@ bool CbamPlayer::update()
 			songend = true;
 			break;
 		case 16:	// start note
-			if(c < 9) {
-				opl->write(0xa0 + c, freq[song[++pos]] & 255);
+			pos++;
+			if(c < 9 && song[pos] < sizeof(freq) / sizeof(freq[0])) {
+				opl->write(0xa0 + c, freq[song[pos]] & 255);
 				opl->write(0xb0 + c, (freq[song[pos]] >> 8) + 32);
-			} else
-				pos++;
+			}
 			pos++;
 			break;
 		case 32:	// stop note

@@ -52,6 +52,7 @@
 #include "laa.h"
 #include "mid-alleg.h"
 #include "mid.h"
+#include "sci.h"
 #include "mkj.h"
 #include "cff.h"
 #include "dmo.h"
@@ -117,7 +118,8 @@ const CPlayerDesc CAdPlug::allplayers[] = {
   CPlayerDesc(CmdiPlayer::factory, "AdLib MIDIPlay File", ".mdi\0"),
   CPlayerDesc(ClaaPlayer::factory, "LucasArts AdLib", ".laa\0"),
   CPlayerDesc(CmidAllegPlayer::factory, "MIDI", ".mid\0"),
-  CPlayerDesc(CmidPlayer::factory, "MIDI", ".mid\0.sci\0"),
+  CPlayerDesc(CmidPlayer::factory, "MIDI", ".mid\0"),
+  CPlayerDesc(CsciPlayer::factory, "Sierra SCI", ".sci\0"),
   CPlayerDesc(CmkjPlayer::factory, "MKJamz", ".mkj\0"),
   CPlayerDesc(CcffLoader::factory, "Boomtracker", ".cff\0"),
   CPlayerDesc(CdmoLoader::factory, "TwinTeam", ".dmo\0"),

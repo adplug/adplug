@@ -217,6 +217,10 @@ bool CldsPlayer::update()
 
   // handle notes
   if(!tempo_now) {
+    if(posplay >= numposi) {	// a jump command can leave the position list
+      songlooped = true;
+      posplay = 0;
+    }
     vbreak = false;
     for(chan = 0; chan < 9; chan++) {
       c = &channel[chan];
@@ -629,6 +633,9 @@ void CldsPlayer::playsound(int inst_number, int channel_number, int tunehigh)
   unsigned int		regnum = op_table[channel_number];	// channel's OPL2 register
   unsigned char		volcalc, octave;
   unsigned short	freq;
+
+  // the pattern data can name an instrument that isn't in the soundbank
+  if((unsigned int)inst_number >= numpatch) return;
 
   // set fine tune
   tunehigh += ((i->finetune + c->finetune + 0x80) & 0xff) - 0x80;

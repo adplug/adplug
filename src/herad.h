@@ -124,6 +124,7 @@ private:
 	bool validEvent(int i, uint16_t * offset, bool v2);
 	uint8_t validTracks();
 	uint32_t GetTicks(uint8_t t);
+	uint8_t nextByte(uint8_t t);
 	void executeCommand(uint8_t t);
 	void processEvents();
 	void ev_noteOn(uint8_t ch, uint8_t note, uint8_t vel);

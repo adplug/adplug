@@ -47,7 +47,7 @@ bool ChspLoader::load(const std::string &filename, const CFileProvider &fp)
   fp.close(f);
 
   org = new unsigned char[orgsize];
-  for(i = 0, j = 0; i < filesize; j += cmp[i], i += 2) {	// RLE decompress
+  for(i = 0, j = 0; i + 1 < filesize; j += cmp[i], i += 2) {	// RLE decompress
     if(j >= orgsize) break;	// memory boundary check
     memset(org + j, cmp[i + 1], j + cmp[i] < orgsize ? cmp[i] : orgsize - j - 1);
   }

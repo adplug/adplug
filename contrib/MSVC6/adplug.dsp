@@ -314,6 +314,10 @@ SOURCE=.\sa2.cpp
 # End Source File
 # Begin Source File
 
+SOURCE=.\sci.cpp
+# End Source File
+# Begin Source File
+
 SOURCE=.\sng.cpp
 # End Source File
 # Begin Source File
@@ -563,6 +567,10 @@ SOURCE=.\s3m.h
 # Begin Source File
 
 SOURCE=.\sa2.h
+# End Source File
+# Begin Source File
+
+SOURCE=.\sci.h
 # End Source File
 # Begin Source File
 
