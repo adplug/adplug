@@ -1884,9 +1884,6 @@ bool CsciPlayer::processEvent(bool fireEvents)
     int cmd = nextEvent.event >> 4;
     int channel = nextEvent.event & 0x0F;
 
-    if (!fireEvents)
-        return true;
-
     if (cmd == 0xC && channel == 0x0F) {
         if (nextEvent.param1 == 0x7F)
             loopTick = playTick;
