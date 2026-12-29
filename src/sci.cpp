@@ -307,9 +307,6 @@ bool CsciPlayer::parseSci1()
         unsigned char type = payload[pos++];
         if (type == 0xFF)
             break;
-        if (type != 0 && type != 1 && type != 7 && type != 9 &&
-            type != 12 && type != 18 && type != 19 && type != 0xF0)
-            return false;
 
         /* SCI1.1 digital track: priority plus five bytes, then 0xFF. */
         if (type == 0xF0) {
@@ -749,12 +746,14 @@ void CsciPlayer::setVelocity(int voice)
 void CsciPlayer::setNote(int voice, int note, bool key)
 {
     int channel = voices[voice].channel;
+    int playNote = note;
     if (channel == 9 && !rhythmKeyMap.empty())
-        note = rhythmKeyMap[clipi(note, 27, 88) - 27];
+        playNote = rhythmKeyMap[clipi(note, 27, 88) - 27];
 
+    /* Keep the MIDI note so note-off and retrigger still match. */
     voices[voice].note = (signed char)note;
 
-    int index = note << 2;
+    int index = playNote << 2;
     unsigned short pitchWheel = channels[channel].pitchWheel;
     int sign;
 
