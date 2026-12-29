@@ -1928,6 +1928,8 @@ bool CsciPlayer::processEvent(bool fireEvents)
     }
 
     if (cmd >= 0x8 && cmd <= 0xE) {
+        if (!fireEvents && cmd <= 0x9)
+            return true;
         unsigned int midi = nextEvent.event | ((unsigned int)nextEvent.param1 << 8) |
                             ((unsigned int)nextEvent.param2 << 16);
         sendToDriver(midi);
