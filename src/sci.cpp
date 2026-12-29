@@ -107,7 +107,8 @@ CsciPlayer::CsciPlayer(Copl *newopl)
       version(SCI_VERSION_NONE), sci11(false), headerSize(0), patchCount(0),
       playing(false), songend(false), loopSeen(false), stereo(false), playSwitch(true), needsRemap(false),
       masterVolume(15), songVolume(127), numVoiceMax(kVoices), playId(0),
-      lastDeviceChannel(15), digitalChannelNr(-1), playPos(0), runningStatus(0),
+      lastDeviceChannel(15), trackChanCount(0), digitalChannelNr(-1),
+      mixed(0), mixedSize(0), mixedCap(0), playPos(0), runningStatus(0),
       playTick(0), lastEventTick(0), loopTick(0), playTime(0), lastEventTime(0),
       psecPerTick(16667), timerRate(4000), tracking(false)
 {
@@ -119,6 +120,7 @@ CsciPlayer::CsciPlayer(Copl *newopl)
 CsciPlayer::~CsciPlayer()
 {
     delete [] songData;
+    free(mixed);
 }
 
 bool CsciPlayer::readWholeFile(const std::string &filename, const CFileProvider &fp,
@@ -182,8 +184,8 @@ bool CsciPlayer::loadPatches(const std::string &filename, const CFileProvider &f
         dataSize -= 2;
     }
 
-    patches.clear();
-    rhythmKeyMap.clear();
+    patchCount = 0;
+    memset(rhythmKeyMap, 0, sizeof(rhythmKeyMap));
     sci11 = false;
 
     if (dataSize != 1344 && dataSize != 2690 && dataSize != 5382) {
@@ -205,11 +207,10 @@ bool CsciPlayer::loadPatches(const std::string &filename, const CFileProvider &f
     } else {
         for (int i = 48; i < 190; i++)
             loadInstrument(data + 28 * i);
-        rhythmKeyMap.assign(data + 5320, data + 5320 + kRhythmKeys);
+        memcpy(rhythmKeyMap, data + 5320, kRhythmKeys);
         sci11 = true;
     }
 
-    patchCount = (int)patches.size();
     delete [] buf;
     return patchCount > 0;
 }
@@ -235,7 +236,8 @@ void CsciPlayer::loadInstrument(const unsigned char *ins)
     patch.op[1].waveForm = ins[27] & 0x3;
     patch.feedback = ins[2] & 0x7;
     patch.algorithm = !ins[12];
-    patches.push_back(patch);
+    if (patchCount < kPatches)
+        patches[patchCount++] = patch;
 }
 
 int CsciPlayer::midiScore(const unsigned char *data, unsigned long size) const
@@ -399,16 +401,17 @@ bool CsciPlayer::parseSci1()
 bool CsciPlayer::selectAdlibTrack()
 {
     unsigned long pos = 0;
-    trackChans.clear();
+    trackChanCount = 0;
     digitalChannelNr = -1;
-    sci0Header.clear();
+    headerSize = 0;
 
     while (pos < payloadSize) {
         unsigned char type = payload[pos++];
         if (type == 0xFF)
             break;
 
-        std::vector<SciChan> chans;
+        SciChan chans[kTrackChans];
+        int chanCount = 0;
         int digital = -1;
         while (pos < payloadSize && payload[pos] != 0xFF) {
             if (pos + 6 > payloadSize)
@@ -422,8 +425,12 @@ bool CsciPlayer::selectAdlibTrack()
                 sz = (unsigned short)(payloadSize - off);
             if (sz < 2)
                 continue;
+            if (chanCount >= kTrackChans)
+                return false;
 
             SciChan ch;
+            ch.data = 0;
+            ch.dataSize = 0;
             ch.curPos = 0;
             ch.prev = 0;
             ch.time = 0;
@@ -434,7 +441,7 @@ bool CsciPlayer::selectAdlibTrack()
             const unsigned char *cd = payload + off + 2;
             unsigned int csz = sz - 2;
             if (ch.number == 0xFE) {
-                digital = (int)chans.size();
+                digital = chanCount;
                 if (csz < 8)
                     continue;
                 cd += 8;
@@ -443,16 +450,20 @@ bool CsciPlayer::selectAdlibTrack()
                 ch.flags = ch.number >> 4;
                 ch.number &= 0x0F;
             }
-            ch.data.assign(cd, cd + csz);
-            chans.push_back(ch);
+            ch.data = cd;
+            ch.dataSize = csz;
+            chans[chanCount++] = ch;
         }
         if (pos < payloadSize && payload[pos] == 0xFF)
             pos++;
 
         if (type == 0xF0)
             continue;
-        if (type == 0 && !chans.empty()) {
-            trackChans = chans;
+        if (type == 0 && chanCount > 0) {
+            int i;
+            trackChanCount = chanCount;
+            for (i = 0; i < chanCount; i++)
+                trackChans[i] = chans[i];
             digitalChannelNr = digital;
             return true;
         }
@@ -469,11 +480,13 @@ bool CsciPlayer::parseSci0(int ver)
         return false;
 
     version = ver;
-    sci0Header.assign(payload, payload + headerSize);
-    trackChans.clear();
+    memcpy(sci0Header, payload, headerSize);
+    trackChanCount = 0;
     digitalChannelNr = -1;
 
     SciChan ch;
+    ch.data = 0;
+    ch.dataSize = 0;
     ch.curPos = 0;
     ch.prev = 0;
     ch.time = 0;
@@ -491,29 +504,32 @@ bool CsciPlayer::parseSci0(int ver)
         while (i < midiSize && midi[i] == 0xFC)
             i++;
         if (i < midiSize) {
-            ch.data.assign(midi, midi + i);
-            trackChans.push_back(ch);
+            ch.data = midi;
+            ch.dataSize = (unsigned int)i;
+            trackChans[trackChanCount++] = ch;
             SciChan sample;
+            sample.data = midi + i;
+            sample.dataSize = (unsigned int)(midiSize - i);
             sample.curPos = 0;
             sample.prev = 0;
             sample.time = 0;
             sample.number = 0xFE;
             sample.poly = sample.prio = sample.flags = 0;
-            sample.data.assign(midi + i, midi + midiSize);
-            trackChans.push_back(sample);
+            trackChans[trackChanCount++] = sample;
             digitalChannelNr = 1;
             return true;
         }
     }
 
-    ch.data.assign(midi, midi + midiSize);
-    trackChans.push_back(ch);
+    ch.data = midi;
+    ch.dataSize = (unsigned int)midiSize;
+    trackChans[trackChanCount++] = ch;
     return true;
 }
 
 int CsciPlayer::channelFilterMask() const
 {
-    if (version > SCI_VERSION_0_LATE || sci0Header.size() < headerSize)
+    if (version > SCI_VERSION_0_LATE || headerSize == 0)
         return 0;
 
     int channelMask = 0;
@@ -547,8 +563,7 @@ int CsciPlayer::channelFilterMask() const
 bool CsciPlayer::detectAndParse()
 {
     version = SCI_VERSION_NONE;
-    trackChans.clear();
-    sci0Header.clear();
+    trackChanCount = 0;
     headerSize = 0;
     digitalChannelNr = -1;
 
@@ -620,16 +635,15 @@ void CsciPlayer::resetDriver()
         playId = 0x04;
     else
         playId = 0x00;
-    lastDeviceChannel = rhythmKeyMap.empty() ? 15 : 8;
+    lastDeviceChannel = sci11 ? 8 : 15;
 
-    voiceQueue.clear();
     for (i = 0; i < kVoices; i++) {
         voices[i].channel = voices[i].mappedChannel = voices[i].note = -1;
         voices[i].patch = -1;
         voices[i].velocity = 0;
         voices[i].isSustained = false;
         voices[i].age = 0;
-        voiceQueue.push_back(i);
+        voiceQueue[i] = (unsigned char)i;
     }
     for (i = 0; i < 16; i++) {
         channels[i].patch = 0;
@@ -679,7 +693,7 @@ void CsciPlayer::setOperatorRegs(int oper, const Operator &op)
 
 void CsciPlayer::setPatch(int voice, int patch)
 {
-    if (patch < 0 || patch >= (int)patches.size())
+    if (patch < 0 || patch >= patchCount)
         patch = 0;
     voices[voice].patch = patch;
     setOperatorRegs(kRegisterOffset[voice], patches[patch].op[0]);
@@ -734,7 +748,7 @@ void CsciPlayer::setVelocityReg(int regOffset, int velocity, int kbScaleLevel, i
 
 void CsciPlayer::setVelocity(int voice)
 {
-    if (voices[voice].patch < 0 || voices[voice].patch >= (int)patches.size())
+    if (voices[voice].patch < 0 || voices[voice].patch >= patchCount)
         return;
     Patch &patch = patches[voices[voice].patch];
     int pan = channels[voices[voice].channel].pan;
@@ -749,7 +763,7 @@ void CsciPlayer::setNote(int voice, int note, bool key)
 {
     int channel = voices[voice].channel;
     int playNote = note;
-    if (channel == 9 && !rhythmKeyMap.empty())
+    if (channel == 9 && sci11)
         playNote = rhythmKeyMap[clipi(note, 27, 88) - 27];
 
     /* Keep the MIDI note so note-off and retrigger still match. */
@@ -796,13 +810,15 @@ void CsciPlayer::setNote(int voice, int note, bool key)
 
 void CsciPlayer::queueMoveToBack(int voice)
 {
-    for (std::vector<int>::iterator it = voiceQueue.begin(); it != voiceQueue.end(); ++it) {
-        if (*it == voice) {
-            voiceQueue.erase(it);
-            break;
+    int i;
+
+    for (i = 0; i < kVoices; i++) {
+        if (voiceQueue[i] == voice) {
+            memmove(voiceQueue + i, voiceQueue + i + 1, kVoices - i - 1);
+            voiceQueue[kVoices - 1] = (unsigned char)voice;
+            return;
         }
     }
-    voiceQueue.push_back(voice);
 }
 
 void CsciPlayer::voiceOn(int voice, int note, int velocity)
@@ -814,7 +830,7 @@ void CsciPlayer::voiceOn(int voice, int note, int velocity)
     channels[channel].voices++;
     queueMoveToBack(voice);
 
-    if (channel == 9 && !rhythmKeyMap.empty())
+    if (channel == 9 && sci11)
         patch = clipi(note, 27, 88) + 101;
 
     if (patch != voices[voice].patch && playSwitch)
@@ -872,14 +888,14 @@ int CsciPlayer::findVoice(int channel)
 
 int CsciPlayer::findVoiceLateSci11(int channel)
 {
-    for (size_t n = 0; n < voiceQueue.size(); n++) {
+    for (int n = 0; n < kVoices; n++) {
         int voice = voiceQueue[n];
         if (voices[voice].note == -1 && voices[voice].patch == channels[channel].patch) {
             voices[voice].channel = (signed char)channel;
             return voice;
         }
     }
-    for (size_t n = 0; n < voiceQueue.size(); n++) {
+    for (int n = 0; n < kVoices; n++) {
         int voice = voiceQueue[n];
         if (voices[voice].note == -1) {
             voices[voice].channel = (signed char)channel;
@@ -899,7 +915,7 @@ int CsciPlayer::findVoiceLateSci11(int channel)
     }
 
     int stopChan = (maxExceed > 0) ? maxExceedChan : channel;
-    for (size_t n = 0; n < voiceQueue.size(); n++) {
+    for (int n = 0; n < kVoices; n++) {
         int voice = voiceQueue[n];
         if (voices[voice].channel == stopChan) {
             voiceOff(voice);
@@ -1025,7 +1041,7 @@ void CsciPlayer::noteOn(int channel, int note, int velocity)
         }
     }
 
-    int voice = !rhythmKeyMap.empty() ? findVoiceLateSci11(channel) : findVoice(channel);
+    int voice = sci11 ? findVoiceLateSci11(channel) : findVoice(channel);
     if (voice == -1)
         return;
     voiceOn(voice, note, velocity);
@@ -1107,7 +1123,7 @@ void CsciPlayer::driverSend(unsigned int b)
 
 void CsciPlayer::initTrack()
 {
-    if (version > SCI_VERSION_0_LATE || sci0Header.empty())
+    if (version > SCI_VERSION_0_LATE || headerSize == 0)
         return;
 
     unsigned int readPos = 0;
@@ -1128,11 +1144,11 @@ void CsciPlayer::initTrack()
         channels[i].patch = 13;
         channels[i].extraVoices = 0;
         channels[i].mappedVoices = 0;
-        if (readPos >= sci0Header.size())
+        if (readPos >= headerSize)
             break;
         if (version == SCI_VERSION_0_LATE) {
             unsigned char num = sci0Header[readPos++] & 0x7F;
-            if (readPos >= sci0Header.size())
+            if (readPos >= headerSize)
                 break;
             unsigned char flags = sci0Header[readPos++];
             if ((flags & 0x04) && num)
@@ -1154,19 +1170,39 @@ void CsciPlayer::initTrack()
     }
 }
 
+void CsciPlayer::mixedClear()
+{
+    mixedSize = 0;
+}
+
+bool CsciPlayer::mixedPush(unsigned char value)
+{
+    if (mixedSize == mixedCap) {
+        unsigned int cap = mixedCap ? mixedCap * 2 : 256;
+        unsigned char *grown = (unsigned char *)realloc(mixed, cap);
+        if (!grown)
+            return false;
+        mixed = grown;
+        mixedCap = cap;
+    }
+    mixed[mixedSize++] = value;
+    return true;
+}
+
 void CsciPlayer::midiFilterChannels(int channelMask)
 {
-    mixed.clear();
-    if (trackChans.empty())
+    mixedClear();
+    if (trackChanCount == 0)
         return;
 
-    const std::vector<unsigned char> &src = trackChans[0].data;
+    const unsigned char *src = trackChans[0].data;
+    unsigned int srcSize = trackChans[0].dataSize;
     unsigned int pos = 0;
     unsigned char curChannel = 15, command = 0, lastCommand = 0;
     int delta = 0;
     int midiParamCount = 0;
 
-    while (pos < src.size()) {
+    while (pos < srcSize) {
         unsigned char curDelta = src[pos++];
         if (curDelta == 0xFC)
             break;
@@ -1175,7 +1211,7 @@ void CsciPlayer::midiFilterChannels(int channelMask)
             continue;
         }
         delta += curDelta;
-        if (pos >= src.size())
+        if (pos >= srcSize)
             break;
         unsigned char curByte = src[pos++];
 
@@ -1198,47 +1234,47 @@ void CsciPlayer::midiFilterChannels(int channelMask)
             if (command == 0xFC)
                 break;
             while (delta > 240) {
-                mixed.push_back(0xF8);
+                mixedPush(0xF8);
                 delta -= 240;
             }
-            mixed.push_back((unsigned char)delta);
+            mixedPush((unsigned char)delta);
             delta = 0;
 
             if (command == 0xF0) {
-                mixed.push_back(command);
+                mixedPush(command);
                 unsigned char p = curByte;
                 if (curByte == 0xF0) {
-                    if (pos >= src.size())
+                    if (pos >= srcSize)
                         goto filtered_end;
                     p = src[pos++];
                 }
-                mixed.push_back(p);
+                mixedPush(p);
                 while (p != 0xF7) {
-                    if (pos >= src.size())
+                    if (pos >= srcSize)
                         goto filtered_end;
                     p = src[pos++];
-                    mixed.push_back(p);
+                    mixedPush(p);
                 }
                 lastCommand = command;
             } else {
                 channelUsed[command & 0xF] = true;
                 if (lastCommand != command) {
-                    mixed.push_back(command);
+                    mixedPush(command);
                     lastCommand = command;
                 }
                 if (midiParamCount > 0) {
                     if (curByte & 0x80) {
-                        if (pos >= src.size())
+                        if (pos >= srcSize)
                             goto filtered_end;
-                        mixed.push_back(src[pos++]);
+                        mixedPush(src[pos++]);
                     } else {
-                        mixed.push_back(curByte);
+                        mixedPush(curByte);
                     }
                 }
                 if (midiParamCount > 1) {
-                    if (pos >= src.size())
+                    if (pos >= srcSize)
                         goto filtered_end;
-                    mixed.push_back(src[pos++]);
+                    mixedPush(src[pos++]);
                 }
             }
         } else {
@@ -1246,10 +1282,10 @@ void CsciPlayer::midiFilterChannels(int channelMask)
             if (curByte & 0x80)
                 count++;
             if (command == 0xF0) {
-                while (curByte != 0xF7 && pos < src.size())
+                while (curByte != 0xF7 && pos < srcSize)
                     curByte = src[pos++];
             } else if (count > 0) {
-                if (pos + (unsigned int)count > src.size())
+                if (pos + (unsigned int)count > srcSize)
                     break;
                 pos += count;
             }
@@ -1258,14 +1294,14 @@ void CsciPlayer::midiFilterChannels(int channelMask)
 
 filtered_end:
     while (delta > 240) {
-        mixed.push_back(0xF8);
+        mixedPush(0xF8);
         delta -= 240;
     }
-    mixed.push_back((unsigned char)delta);
-    mixed.push_back(0xFF);
-    mixed.push_back(0x2F);
-    mixed.push_back(0x00);
-    mixed.push_back(0x00);
+    mixedPush((unsigned char)delta);
+    mixedPush(0xFF);
+    mixedPush(0x2F);
+    mixedPush(0x00);
+    mixedPush(0x00);
 }
 
 unsigned char CsciPlayer::midiGetNextChannel(long ticker)
@@ -1273,10 +1309,10 @@ unsigned char CsciPlayer::midiGetNextChannel(long ticker)
     unsigned char curr = 0xFF;
     long closest = ticker + 1000000;
 
-    for (size_t i = 0; i < trackChans.size(); i++) {
+    for (int i = 0; i < trackChanCount; i++) {
         if (trackChans[i].time == -1)
             continue;
-        if (trackChans[i].curPos >= trackChans[i].data.size())
+        if (trackChans[i].curPos >= trackChans[i].dataSize)
             continue;
         long next = trackChans[i].data[trackChans[i].curPos];
         if (next == 0xF8)
@@ -1292,8 +1328,8 @@ unsigned char CsciPlayer::midiGetNextChannel(long ticker)
 
 void CsciPlayer::midiMixChannels()
 {
-    mixed.clear();
-    for (size_t i = 0; i < trackChans.size(); i++) {
+    mixedClear();
+    for (int i = 0; i < trackChanCount; i++) {
         trackChans[i].time = 0;
         trackChans[i].prev = 0;
         trackChans[i].curPos = 0;
@@ -1305,7 +1341,7 @@ void CsciPlayer::midiMixChannels()
 
     while ((channelNr = midiGetNextChannel(ticker)) != 0xFF) {
         SciChan &channel = trackChans[channelNr];
-        if (channel.curPos >= channel.data.size())
+        if (channel.curPos >= channel.dataSize)
             break;
         unsigned char curDelta = channel.data[channel.curPos++];
         channel.time += (curDelta == 0xF8 ? 240 : curDelta);
@@ -1316,32 +1352,32 @@ void CsciPlayer::midiMixChannels()
 
         if ((int)channelNr == digitalChannelNr)
             continue;
-        if (channel.curPos >= channel.data.size())
+        if (channel.curPos >= channel.dataSize)
             break;
         midiCommand = channel.data[channel.curPos++];
         if (midiCommand != 0xFC) {
             while (newDelta > 240) {
-                mixed.push_back(0xF8);
+                mixedPush(0xF8);
                 newDelta -= 240;
             }
-            mixed.push_back((unsigned char)newDelta);
+            mixedPush((unsigned char)newDelta);
         }
 
         if (midiCommand == 0xF0) {
-            mixed.push_back(midiCommand);
+            mixedPush(midiCommand);
             unsigned char p = 0;
             do {
-                if (channel.curPos >= channel.data.size())
+                if (channel.curPos >= channel.dataSize)
                     break;
                 p = channel.data[channel.curPos++];
-                mixed.push_back(p);
+                mixedPush(p);
             } while (p != 0xF7);
         } else if (midiCommand == 0xFC) {
             channel.time = -1;
         } else {
             unsigned char midiParam;
             if (midiCommand & 0x80) {
-                if (channel.curPos >= channel.data.size())
+                if (channel.curPos >= channel.dataSize)
                     break;
                 midiParam = channel.data[channel.curPos++];
             } else {
@@ -1351,23 +1387,23 @@ void CsciPlayer::midiMixChannels()
             unsigned char midiChannel = midiCommand & 0xF;
             channelUsed[midiChannel] = true;
             if (midiCommand != globalPrev)
-                mixed.push_back(midiCommand);
-            mixed.push_back(midiParam);
+                mixedPush(midiCommand);
+            mixedPush(midiParam);
             if (kMidiParams[(midiCommand >> 4) - 8] == 2) {
-                if (channel.curPos >= channel.data.size())
+                if (channel.curPos >= channel.dataSize)
                     break;
-                mixed.push_back(channel.data[channel.curPos++]);
+                mixedPush(channel.data[channel.curPos++]);
             }
             channel.prev = midiCommand;
             globalPrev = midiCommand;
         }
     }
 
-    mixed.push_back(0);
-    mixed.push_back(0xFF);
-    mixed.push_back(0x2F);
-    mixed.push_back(0x00);
-    mixed.push_back(0x00);
+    mixedPush(0);
+    mixedPush(0xFF);
+    mixedPush(0x2F);
+    mixedPush(0x00);
+    mixedPush(0x00);
 }
 
 void CsciPlayer::resetStateTracking()
@@ -1390,8 +1426,8 @@ void CsciPlayer::sendInitCommands()
     songVolume = 127;
 
     if (version > SCI_VERSION_0_LATE) {
-        for (size_t i = 0; i < trackChans.size(); i++) {
-            if ((int)i == digitalChannelNr)
+        for (int i = 0; i < trackChanCount; i++) {
+            if (i == digitalChannelNr)
                 continue;
             sendToDriver(0xB0 | trackChans[i].number, 0x4B, trackChans[i].poly);
         }
@@ -1802,7 +1838,7 @@ unsigned int CsciPlayer::readVLQ(const unsigned char *&pos, const unsigned char 
 
 bool CsciPlayer::parseNextEvent()
 {
-    const unsigned char *end = mixed.empty() ? 0 : &mixed[0] + mixed.size();
+    const unsigned char *end = mixedSize ? mixed + mixedSize : 0;
     const unsigned char *pos = playPos;
     if (!pos || pos >= end)
         return false;
@@ -1961,10 +1997,10 @@ bool CsciPlayer::processEvent(bool fireEvents)
 
 bool CsciPlayer::jumpToTick(unsigned int tick)
 {
-    if (mixed.empty())
+    if (!mixedSize)
         return false;
 
-    playPos = &mixed[0];
+    playPos = mixed;
     runningStatus = 0;
     playTick = lastEventTick = 0;
     playTime = lastEventTime = 0;
@@ -2086,7 +2122,7 @@ void CsciPlayer::startSong()
     }
 
     if (version > SCI_VERSION_0_LATE) {
-        for (size_t n = 0; n < trackChans.size(); n++) {
+        for (int n = 0; n < trackChanCount; n++) {
             if ((int)n == digitalChannelNr)
                 continue;
             unsigned char num = trackChans[n].number;

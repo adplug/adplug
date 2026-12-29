@@ -23,7 +23,6 @@
 #define H_ADPLUG_SCIPLAYER
 
 #include <string>
-#include <vector>
 
 #include "player.h"
 
@@ -41,7 +40,7 @@ public:
     float getrefresh();
 
     std::string gettype();
-    unsigned int getinstruments() { return (unsigned int)patches.size(); }
+    unsigned int getinstruments() { return (unsigned int)patchCount; }
 
 private:
     enum {
@@ -54,6 +53,9 @@ private:
     enum {
         kVoices = 9,
         kRhythmKeys = 62,
+        kPatches = 190,
+        kTrackChans = 32,
+        kSci0Header = 0x21,
         kLeftChannel = 1,
         kRightChannel = 2
     };
@@ -87,7 +89,8 @@ private:
     };
 
     struct SciChan {
-        std::vector<unsigned char> data;
+        const unsigned char *data;
+        unsigned int dataSize;
         unsigned int curPos;
         unsigned char number, poly, prio, flags, prev;
         long time;
@@ -128,16 +131,19 @@ private:
     unsigned char numVoiceMax, playId;
     int lastDeviceChannel;
 
-    std::vector<Patch> patches;
-    std::vector<unsigned char> rhythmKeyMap;
+    Patch patches[kPatches];
+    unsigned char rhythmKeyMap[kRhythmKeys];
     Channel channels[16];
     Voice voices[kVoices];
-    std::vector<int> voiceQueue;
+    unsigned char voiceQueue[kVoices];
 
-    std::vector<SciChan> trackChans;
+    SciChan trackChans[kTrackChans];
+    int trackChanCount;
     int digitalChannelNr;
-    std::vector<unsigned char> sci0Header;
-    std::vector<unsigned char> mixed;
+    unsigned char sci0Header[kSci0Header];
+    unsigned char *mixed;
+    unsigned int mixedSize;
+    unsigned int mixedCap;
     unsigned char usedMidi[16];
     int usedChannels[16];
     ChanInfo chanInfo[16];
@@ -173,6 +179,8 @@ private:
     void allNotesOff();
     void restoreActiveNotes();
 
+    void mixedClear();
+    bool mixedPush(unsigned char value);
     void midiFilterChannels(int channelMask);
     void midiMixChannels();
     unsigned char midiGetNextChannel(long ticker);
