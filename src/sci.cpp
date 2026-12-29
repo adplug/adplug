@@ -300,6 +300,20 @@ bool CsciPlayer::parseSci1()
             type != 12 && type != 18 && type != 19 && type != 0xF0)
             return false;
 
+        /* SCI1.1 digital track: priority plus five bytes, then 0xFF. */
+        if (type == 0xF0) {
+            if (pos + 7 > payloadSize)
+                return false;
+            pos += 6;
+            if (payload[pos] != 0xFF)
+                return false;
+            pos++;
+            tracks++;
+            if (tracks > 16)
+                return false;
+            continue;
+        }
+
         int channelCount = 0;
         while (pos < payloadSize) {
             if (payload[pos] == 0xFF) {
@@ -339,6 +353,15 @@ bool CsciPlayer::parseSci1()
         unsigned char type = payload[pos++];
         if (type == 0xFF)
             break;
+        if (type == 0xF0) {
+            if (pos + 7 > tableEnd)
+                return false;
+            pos += 6;
+            if (payload[pos] != 0xFF)
+                return false;
+            pos++;
+            continue;
+        }
         while (pos < tableEnd && payload[pos] != 0xFF) {
             if (pos + 6 > tableEnd)
                 return false;
@@ -1957,7 +1980,12 @@ bool CsciPlayer::update()
     if (!playing)
         return false;
 
+    /* Previous call reported the loop point. Keep playing from there. */
+    if (songend)
+        songend = false;
+
     unsigned int endTime = playTime + timerRate;
+    bool looped = false;
 
     while (tracking) {
         unsigned int eventTick = lastEventTick + nextEvent.delta;
@@ -1967,8 +1995,11 @@ bool CsciPlayer::update()
 
         bool eot = (nextEvent.event == 0xFF && nextEvent.metaType == 0x2F);
         processEvent(true);
-        if (eot)
+        if (eot) {
+            /* jumpToTick() already reset playTime to the loop point. */
+            looped = true;
             break;
+        }
 
         playTime = eventTime;
         lastEventTime = eventTime;
@@ -1976,7 +2007,7 @@ bool CsciPlayer::update()
         tracking = parseNextEvent();
     }
 
-    if (tracking) {
+    if (!looped && tracking) {
         playTime = endTime;
         playTick = (endTime - lastEventTime) / psecPerTick + lastEventTick;
     }
