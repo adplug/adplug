@@ -353,7 +353,7 @@ void CmidAllegPlayer::fm_set_voice(int voice, const unsigned char *inst)
         opl_write(0x40 + fm_offset[voice], inst[2]);
 
     if (chip_mode != 2)
-        opl_write(0xC0 + (fm_offset[voice] & 0x1ff), inst[10]);
+        opl_write(0xC0 + ((voice < 9) ? voice : 0x100 + voice - 9), inst[10]);
 }
 
 void CmidAllegPlayer::fm_set_drum_op1(int voice, const unsigned char *drum)
