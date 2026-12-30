@@ -45,7 +45,7 @@ public:
         MAXBUF = 42 * 1024,
     };
 
-    static size_t decode(unsigned short *source, size_t srcbytes, unsigned char *dest, size_t dstbytes);
+    static size_t decode(const unsigned char *source, size_t srcbytes, unsigned char *dest, size_t dstbytes);
 
 private:
     static unsigned short bitvalue(unsigned short bit);
@@ -55,16 +55,17 @@ private:
     void inittree();
     void updatefreq(unsigned short a, unsigned short b);
     void updatemodel(unsigned short code);
+    unsigned short inputword();
     unsigned short inputcode(unsigned short bits);
     unsigned short uncompress();
     size_t do_decode();
-    Sixdepak(unsigned short *in, size_t isize, unsigned char *out, size_t osize);
+    Sixdepak(const unsigned char *in, size_t isize, unsigned char *out, size_t osize);
 
     unsigned short ibitcount, ibitbuffer;
     unsigned short leftc[MAXCHAR + 1], rghtc[MAXCHAR + 1];
     unsigned short dad[TWICEMAX + 1], freq[TWICEMAX + 1];
     size_t ibufcount, input_size, output_size;
-    unsigned short *wdbuf;
+    const unsigned char *ibuf;
     unsigned char *obuf;
 };
 

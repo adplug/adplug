@@ -52,7 +52,8 @@ bool Ca2mLoader::load(const std::string &filename, const CFileProvider &fp)
   unsigned int l;
   unsigned char *org, *orgptr, flags = 0;
   unsigned long alength;
-  unsigned short len[9], *secdata, *secptr;
+  unsigned short len[9];
+  unsigned char *secdata, *secptr;
   static const unsigned char convfx[16] = {
 	0, 1, 2, 23, 24, 3, 5, 4, 6, 9, 17, 13, 11, 19, 7, 14
   };
@@ -99,9 +100,9 @@ bool Ca2mLoader::load(const std::string &filename, const CFileProvider &fp)
   if (version == 1 || version == 5) {
     // needed bytes are used, so don't allocate or decode more than that.
     orgptr = org = new unsigned char [needed];
-    secdata = new unsigned short [len[0] / 2];
+    secdata = new unsigned char [len[0]];
 
-    for (i = 0; i < len[0] / 2; i++) secdata[i] = f->readInt(2);
+    for (l = 0; l < len[0]; l++) secdata[l] = f->readInt(1);
 
     // What if len[0] is odd: ignore, skip extra byte, or fail?
     l = Sixdepak::decode(secdata, len[0], org, needed);
@@ -185,15 +186,15 @@ bool Ca2mLoader::load(const std::string &filename, const CFileProvider &fp)
   needed = numpats * 64 * t * 4;
   if (version == 1 || version == 5) {
     org = new unsigned char [needed];
-    secdata = new unsigned short [alength / 2];
+    secdata = new unsigned char [alength];
 
-    for (l = 0; l < alength / 2; l++)
-      secdata[l] = f->readInt(2);
+    for (l = 0; l < alength; l++)
+      secdata[l] = f->readInt(1);
 
     orgptr = org; secptr = secdata;
     for (i = 1; i <= blocks; i++) {
       orgptr += Sixdepak::decode(secptr, len[i], orgptr, org + needed - orgptr);
-      secptr += len[i] / 2;
+      secptr += len[i];
     }
     delete [] secdata;
   } else {

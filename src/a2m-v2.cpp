@@ -3576,7 +3576,7 @@ void Ca2mv2Player::a2t_depack(char *src, int srcsize, char *dst, int dstsize)
     switch (ffver) {
     case 1:
     case 5: // sixpack
-        Sixdepak::decode((unsigned short *)src, srcsize, (unsigned char *)dst, dstsize);
+        Sixdepak::decode((const unsigned char *)src, srcsize, (unsigned char *)dst, dstsize);
         break;
     case 2:
     case 6: // lzw
