@@ -115,6 +115,7 @@ CsciPlayer::CsciPlayer(Copl *newopl)
     memset(usedMidi, 0xff, sizeof(usedMidi));
     memset(activeNotes, 0, sizeof(activeNotes));
     memset(noteVelocity, 0, sizeof(noteVelocity));
+    memset(&nextEvent, 0, sizeof(nextEvent));
 }
 
 CsciPlayer::~CsciPlayer()
@@ -153,9 +154,8 @@ bool CsciPlayer::loadPatches(const std::string &filename, const CFileProvider &f
 {
     unsigned char *buf = 0;
     unsigned long size = 0;
-    std::string dir = filename;
-    std::string::size_type slash = dir.find_last_of("/\\");
-    std::string base = (slash == std::string::npos) ? dir : dir.substr(slash + 1);
+    std::string::size_type slash = filename.find_last_of("/\\");
+    std::string base = (slash == std::string::npos) ? filename : filename.substr(slash + 1);
     std::string prefix;
 
     /* Legacy AdPlug naming: xxxNAME.sci loads xxxpatch.003. */
@@ -382,9 +382,10 @@ bool CsciPlayer::parseSci1()
             pos += 6;
             if (sz < 2 || off < tableEnd)
                 return false;
-            unsigned char number = payload[off];
-            if (number != 0xFE && (number & 0x0F) > 15)
+            if ((unsigned long)off >= payloadSize ||
+                (unsigned long)off + (unsigned long)sz > payloadSize)
                 return false;
+            unsigned char number = payload[off];
             if (number != 0xFE && type == 0) {
                 if (midiScore(payload + off + 2, sz - 2) < 0)
                     return false;
@@ -811,7 +812,8 @@ void CsciPlayer::queueMoveToBack(int voice)
 {
     for (int i = 0; i < kVoices; i++) {
         if (voiceQueue[i] == voice) {
-            memmove(voiceQueue + i, voiceQueue + i + 1, kVoices - i - 1);
+            if (i + 1 < kVoices)
+                memmove(voiceQueue + i, voiceQueue + i + 1, kVoices - i - 1);
             voiceQueue[kVoices - 1] = (unsigned char)voice;
             return;
         }
@@ -1651,15 +1653,15 @@ void CsciPlayer::remapChannels()
             devChannel = c;
 
         if (devChannel == -1) {
-            for (int j = 0; j < 16; j++) {
+            for (unsigned int j = 0; j < 16; j++) {
                 if (mapSongChan[j] == c) {
-                    devChannel = j;
+                    devChannel = (int)j;
                     break;
                 }
                 if (mapSongChan[j] >= 0)
                     continue;
-                if (j >= firstDeviceChannel && j <= lastDeviceChannel)
-                    devChannel = j;
+                if ((int)j >= firstDeviceChannel && (int)j <= lastDeviceChannel)
+                    devChannel = (int)j;
             }
         }
 
