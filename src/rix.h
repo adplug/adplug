@@ -31,6 +31,7 @@ class CrixPlayer: public CPlayer
   ~CrixPlayer();
 
   bool load(const std::string &filename, const CFileProvider &fp);
+  void seek(unsigned long ms);
   bool update();
   void rewind(int subsong);
   float getrefresh();
