@@ -3576,10 +3576,7 @@ void Ca2mv2Player::a2t_depack(char *src, int srcsize, char *dst, int dstsize)
     switch (ffver) {
     case 1:
     case 5: // sixpack
-#if defined(__BYTE_ORDER__) && __BYTE_ORDER__ == __ORDER_BIG_ENDIAN__
-        for (int i = 0; i + 1 < srcsize; i += 2) { char t = src[i]; src[i] = src[i + 1]; src[i + 1] = t; } // words, low byte first
-#endif
-        Sixdepak::decode((unsigned short *)src, srcsize, (unsigned char *)dst, dstsize);
+        Sixdepak::decode((const unsigned char *)src, srcsize, (unsigned char *)dst, dstsize);
         break;
     case 2:
     case 6: // lzw

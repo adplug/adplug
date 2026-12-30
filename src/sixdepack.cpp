@@ -128,6 +128,13 @@ void Sixdepak::updatemodel(unsigned short code)
     }
 }
 
+// The packed data is a sequence of 16 bit little endian words.
+unsigned short Sixdepak::inputword()
+{
+    const unsigned char *p = &ibuf[2 * ibufcount++];
+    return p[0] | (p[1] << 8);
+}
+
 unsigned short Sixdepak::inputcode(unsigned short bits)
 {
     unsigned short i, code = 0;
@@ -136,8 +143,7 @@ unsigned short Sixdepak::inputcode(unsigned short bits)
         if (!ibitcount) {
             if (ibufcount == input_size)
                 return 0;
-            ibitbuffer = wdbuf[ibufcount];
-            ibufcount++;
+            ibitbuffer = inputword();
             ibitcount = 15;
         } else
             ibitcount--;
@@ -158,8 +164,7 @@ unsigned short Sixdepak::uncompress()
         if (!ibitcount) {
             if (ibufcount == input_size)
                 return TERMINATE;
-            ibitbuffer = wdbuf[ibufcount];
-            ibufcount++;
+            ibitbuffer = inputword();
             ibitcount = 15;
         } else
             ibitcount--;
@@ -212,12 +217,12 @@ size_t Sixdepak::do_decode()
 }
 
 Sixdepak::Sixdepak(
-    unsigned short *in, size_t isize, unsigned char *out, size_t osize) : input_size(isize), output_size(osize), wdbuf(in), obuf(out)
+    const unsigned char *in, size_t isize, unsigned char *out, size_t osize) : input_size(isize), output_size(osize), ibuf(in), obuf(out)
 {
 }
 
 size_t Sixdepak::decode(
-    unsigned short *source, size_t srcbytes,
+    const unsigned char *source, size_t srcbytes,
     unsigned char *dest, size_t dstbytes)
 {
     if (srcbytes < 2 || srcbytes > MAXBUF - 4096 /*why?*/ || dstbytes < 1)
