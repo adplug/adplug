@@ -468,7 +468,7 @@ void CmidAllegPlayer::fm_key_on(int inst, int note, int bend, int vol, int pan)
 
     if (chip_mode == 1) {
         if (pan < 64)
-            voice = allocate_voice(0, 5);
+            voice = allocate_voice(0, 8);
         else
             voice = allocate_voice(9, voice_count - 1);
     } else
@@ -637,6 +637,40 @@ void CmidAllegPlayer::scan_drums(bool drums[128])
     }
 }
 
+bool CmidAllegPlayer::voice_melodic(int v) const
+{
+    return v >= 0 && v < voice_count && (v < xmin || v > xmax);
+}
+
+bool CmidAllegPlayer::has_free_melodic_voice() const
+{
+    int c;
+
+    for (c = 0; c < voice_count; c++)
+        if (voice[c].note < 0 && voice_melodic(c))
+            return true;
+    return false;
+}
+
+int CmidAllegPlayer::find_free_voice(int min, int max) const
+{
+    int c, chosen = -1;
+    long best_time = 0x7fffffffL;
+
+    if (min < 0)
+        min = 0;
+    if (max < 0 || max >= voice_count)
+        max = voice_count - 1;
+
+    for (c = min; c <= max; c++) {
+        if (voice[c].note < 0 && voice[c].time < best_time && voice_melodic(c)) {
+            chosen = c;
+            best_time = voice[c].time;
+        }
+    }
+    return chosen;
+}
+
 int CmidAllegPlayer::allocate_voice(int min, int max)
 {
     int c, layer, chosen = -1;
@@ -653,18 +687,21 @@ int CmidAllegPlayer::allocate_voice(int min, int max)
     if (layer >= NOTE_LAYERS)
         return -1;
 
-    for (c = min; c <= max; c++) {
-        if (voice[c].note < 0 && voice[c].time < best_time &&
-            (c < xmin || c > xmax)) {
-            chosen = c;
-            best_time = voice[c].time;
-        }
+    chosen = find_free_voice(min, max);
+
+    /* Dual OPL2: keep pan when the preferred chip has a free voice,
+     * otherwise take any free melodic voice on the other chip.
+     */
+    if (chosen < 0 && chip_mode == 1) {
+        if (max <= 8)
+            chosen = find_free_voice(9, voice_count - 1);
+        else
+            chosen = find_free_voice(0, 8);
     }
 
     if (chosen < 0) {
-        best_time = 0x7fffffffL;
         for (c = min; c <= max; c++) {
-            if (voice[c].time < best_time && (c < xmin || c > xmax)) {
+            if (voice[c].time < best_time && voice_melodic(c)) {
                 chosen = c;
                 best_time = voice[c].time;
             }
@@ -803,11 +840,7 @@ void CmidAllegPlayer::note_on(int ch, int note, int vol, bool polite)
     }
 
     if (ch != 9) {
-        for (c = 0; c < voice_count; c++)
-            if (voice[c].note < 0 && (c < xmin || c > xmax))
-                break;
-
-        if (c >= voice_count && polite) {
+        if (!has_free_melodic_voice() && polite) {
             for (c = 0; c < MAX_VOICES; c++) {
                 if (waiting[c].note < 0) {
                     waiting[c].channel = ch;

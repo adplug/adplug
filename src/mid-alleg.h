@@ -114,6 +114,9 @@ private:
     void fm_set_pitch(int voice, int note, int bend);
     void scan_drums(bool drums[128]);
 
+    bool voice_melodic(int voice) const;
+    bool has_free_melodic_voice() const;
+    int find_free_voice(int min, int max) const;
     int allocate_voice(int min, int max);
     int sort_out_volume(int channel, int vol) const;
     void sort_out_pitch_bend(int &bend, int &note) const;
