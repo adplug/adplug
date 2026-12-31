@@ -62,6 +62,7 @@ src_libadplug_la_SOURCES = \
 	src/laa.cpp \
 	src/mad.cpp \
 	src/mdi.cpp \
+	src/mid-alleg.cpp \
 	src/mid.cpp \
 	src/mkj.cpp \
 	src/msc.cpp \
@@ -132,6 +133,7 @@ pkginclude_HEADERS = \
 	src/ksm.h \
 	src/lds.h \
 	src/laa.h \
+	src/mid-alleg.h \
 	src/mid.h \
 	src/mkj.h \
 	src/mtk.h \
@@ -344,6 +346,8 @@ EXTRA_DIST += \
 	test/testref/DTM-TRK1.ref \
 	test/testmus/DUNE19.ADL \
 	test/testref/DUNE19.ref \
+	test/testmus/DREAMING.MID \
+	test/testref/DREAMING.ref \
 	test/testmus/dystopia.rad \
 	test/testref/dystopia.ref \
 	test/testref/ending.ref \

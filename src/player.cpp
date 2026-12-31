@@ -42,7 +42,7 @@ CPlayer::~CPlayer()
 
 unsigned long CPlayer::songlength(int subsong)
 {
-  CSilentopl	tempopl;
+  CSilentopl	tempopl(opl->gettype());
   Copl		*saveopl = opl;
   float		slength = 0.0f;
 

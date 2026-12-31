@@ -55,6 +55,7 @@ set(SOURCES
     laa.cpp
     mad.cpp
     mdi.cpp
+    mid-alleg.cpp
     mid.cpp
     mkj.cpp
     msc.cpp
@@ -115,6 +116,7 @@ set(HEADERS
     ksm.h
     lds.h
     laa.h
+    mid-alleg.h
     mid.h
     mkj.h
     mtr.h

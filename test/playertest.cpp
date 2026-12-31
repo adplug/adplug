@@ -142,6 +142,7 @@ static const char *filelist[] = {
   "instmod.adl",	// Coktel Vision ADL (with instrument modification)
   "TEST16.MID",		// MIDI Type 0
   "GRABBAG.MID",	// MIDI Type 1
+  "DREAMING.MID",	// MIDI Type 1, same-note retrigger
   "ACTION.PIS",		// Beni Tracker
   "CHIP.MTR",		// Master Tracker v1
   "AKMTEC.MTR",		// Master Tracker v2
