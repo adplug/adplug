@@ -365,11 +365,11 @@ void CfmkPlayer::next_row() {
 }
 
 void CfmkPlayer::new_pattern() {
-	size_t cur_pattern = m_order_list[m_current_order];
 	if (m_current_order >= m_order_list.size()) {
 		m_song_end = true;
 		return;
 	}
+  size_t cur_pattern = m_order_list[m_current_order];
 	if (cur_pattern > 0x3F || cur_pattern >= m_pattern_ptr.size()) {
 		m_song_end = true;
 		return;
