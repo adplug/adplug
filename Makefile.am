@@ -346,6 +346,8 @@ EXTRA_DIST += \
 	test/testref/DTM-TRK1.ref \
 	test/testmus/DUNE19.ADL \
 	test/testref/DUNE19.ref \
+	test/testmus/DREAMING.MID \
+	test/testref/DREAMING.ref \
 	test/testmus/dystopia.rad \
 	test/testref/dystopia.ref \
 	test/testref/ending.ref \

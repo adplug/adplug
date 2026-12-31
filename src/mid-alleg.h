@@ -118,6 +118,7 @@ private:
     int sort_out_volume(int channel, int vol) const;
     void sort_out_pitch_bend(int &bend, int &note) const;
     void note_off(int channel, int note);
+    void retrigger_note(int channel, int note, int vol);
     void note_on(int channel, int note, int vol, bool polite);
     void all_notes_off(int channel);
     void reset_controllers(int channel);

@@ -735,22 +735,72 @@ void CmidAllegPlayer::note_off(int ch, int note)
     }
 }
 
+void CmidAllegPlayer::retrigger_note(int ch, int note, int vol)
+{
+    int layer, bend, corrected_note, v, panbits, scaled;
+
+    corrected_note = note;
+    bend = channel[ch].pitch_bend;
+    sort_out_pitch_bend(bend, corrected_note);
+    scaled = sort_out_volume(ch, vol);
+
+    for (layer = 0; layer < NOTE_LAYERS; layer++) {
+        v = channel[ch].note[note][layer];
+        if (v < 0)
+            continue;
+
+        voice[v].volume = vol;
+        voice[v].time = midi_tick;
+
+        fm_key_off(v);
+        opl_write(0x43 + fm_offset[v], 63);
+        if (fm_feedback[v] & 1)
+            opl_write(0x40 + fm_offset[v], 63);
+
+        if (channel[ch].patch != fm_patch[v]) {
+            fm_set_voice(v, midi_fm_instruments[channel[ch].patch]);
+            fm_patch[v] = channel[ch].patch;
+        }
+
+        if (chip_mode == 2) {
+            if (channel[ch].pan < 48)
+                panbits = 0x10;
+            else if (channel[ch].pan >= 80)
+                panbits = 0x20;
+            else
+                panbits = 0x30;
+            opl_write(0xC0 + ((v < 9) ? v : 0x100 + v - 9),
+                    (unsigned char)(panbits | fm_feedback[v]));
+        }
+
+        fm_set_pitch(v, corrected_note, bend);
+        fm_set_volume(v, scaled);
+    }
+}
+
 void CmidAllegPlayer::note_on(int ch, int note, int vol, bool polite)
 {
     int c, layer, inst, bend, corrected_note;
+    bool sounding = false;
 
     if (note < 0 || note > 127)
         return;
 
-    for (layer = 0; layer < NOTE_LAYERS; layer++) {
-        if (channel[ch].note[note][layer] >= 0) {
-            note_off(ch, note);
-            return;
-        }
+    if (vol == 0) {
+        note_off(ch, note);
+        return;
     }
 
-    if (vol == 0)
+    for (layer = 0; layer < NOTE_LAYERS; layer++) {
+        if (channel[ch].note[note][layer] >= 0) {
+            sounding = true;
+            break;
+        }
+    }
+    if (sounding) {
+        retrigger_note(ch, note, vol);
         return;
+    }
 
     if (ch != 9) {
         for (c = 0; c < voice_count; c++)
