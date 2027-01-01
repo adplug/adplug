@@ -36,6 +36,8 @@ class CrixPlayer: public CPlayer
   float getrefresh();
   unsigned int getsubsongs();
   unsigned int getsubsong();
+  unsigned int getinstruments()
+    { return num_inst; };
 
   std::string gettype()
     { return std::string("Softstar RIX OPL Music Format"); };
@@ -71,6 +73,7 @@ class CrixPlayer: public CPlayer
   uint32_t I,T;
   uint16_t mus_block;
   uint16_t ins_block;
+  uint32_t num_inst;
   uint8_t rhythm;
   uint8_t music_on;
   uint8_t pause_flag;

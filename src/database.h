@@ -40,7 +40,7 @@ public:
     CKey() {};
     CKey(binistream &in);
 
-    bool operator==(const CKey &key) const;
+    bool operator==(const CKey &key);
 
   private:
     void make(binistream &in);

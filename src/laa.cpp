@@ -295,7 +295,8 @@ CPlayer *ClaaPlayer::factory(Copl *newopl)
 ClaaPlayer::ClaaPlayer(Copl *newopl)
     : CPlayer(newopl), data(0), flen(0), type(TYPE_NONE), oldAdlib(false),
     playing(false), seeking(false), jumped(false), songend(false),
-    track(0), trackLen(0), dynamicChanAllocation(false), waitingCount(0)
+    track(0), trackLen(0), dynamicChanAllocation(false), waitingCount(0),
+    hangingCount(0)
 {
     memset(regCache, 0, sizeof(regCache));
     createLookup();
@@ -553,9 +554,11 @@ bool ClaaPlayer::loadSong(const unsigned char *buf, unsigned long size)
     pos += 8 + be32(buf + pos + 4);
     if (pos + 8 > size || memcmp(buf + pos, "MTrk", 4) != 0)
         return false;
-    trackLen = be32(buf + pos + 4);
     track = buf + pos + 8;
-    if (pos + 8 + trackLen > size || trackLen == 0)
+    trackLen = be32(buf + pos + 4);
+    /* Keep the declared length inside the song buffer. Adding pos + 8 to a
+     * file-derived length can wrap, so compare against the remaining bytes. */
+    if (trackLen == 0 || trackLen > size - (pos + 8))
         trackLen = size - (pos + 8);
     /* MI1 and DOTT reassign channels by priority. MI2 and Indy4 keep a
      * channel until the part is shut down, and those dumps start with
@@ -1529,22 +1532,29 @@ void ClaaPlayer::maybeSetVolume(const unsigned char *buf)
 bool ClaaPlayer::trackHasPartAlloc() const
 {
     unsigned long pos = 0;
+    unsigned long limit;
     unsigned char running = 0;
 
-    if (!track)
+    if (!track || !data || track < data ||
+        (unsigned long)(track - data) > flen)
+        return false;
+    limit = flen - (unsigned long)(track - data);
+    if (trackLen < limit)
+        limit = trackLen;
+    if (!limit)
         return false;
 
-    while (pos < trackLen) {
+    while (pos < limit) {
         unsigned char status, cmd;
         unsigned long len = 0;
         int n;
 
-        for (n = 0; n < 4 && pos < trackLen; n++) {
+        for (n = 0; n < 4 && pos < limit; n++) {
             unsigned char b = track[pos++];
             if (!(b & 0x80))
                 break;
         }
-        if (pos >= trackLen)
+        if (pos >= limit)
             break;
         status = track[pos];
         if (status & 0x80) {
@@ -1558,26 +1568,30 @@ bool ClaaPlayer::trackHasPartAlloc() const
             break;
 
         if (status == 0xff) {
-            if (pos >= trackLen)
+            if (pos >= limit)
                 break;
             pos++;
-            for (n = 0; n < 4 && pos < trackLen; n++) {
+            for (n = 0; n < 4 && pos < limit; n++) {
                 unsigned char b = track[pos++];
                 len = (len << 7) | (b & 0x7f);
                 if (!(b & 0x80))
                     break;
             }
+            if (len > limit - pos)
+                break;
             pos += len;
             continue;
         }
         if (status == 0xf0 || status == 0xf7) {
-            for (n = 0; n < 4 && pos < trackLen; n++) {
+            for (n = 0; n < 4 && pos < limit; n++) {
                 unsigned char b = track[pos++];
                 len = (len << 7) | (b & 0x7f);
                 if (!(b & 0x80))
                     break;
             }
-            if (pos + 1 < trackLen && len >= 2 &&
+            if (len > limit - pos)
+                break;
+            if (pos + 1 < limit && len >= 2 &&
                 track[pos] == 0x7d && track[pos + 1] == 0x00)
                 return true;
             pos += len;
@@ -1585,10 +1599,15 @@ bool ClaaPlayer::trackHasPartAlloc() const
         }
 
         cmd = status & 0xf0;
-        if (cmd == 0xc0 || cmd == 0xd0)
+        if (cmd == 0xc0 || cmd == 0xd0) {
+            if (pos >= limit)
+                break;
             pos++;
-        else
+        } else {
+            if (limit - pos < 2)
+                break;
             pos += 2;
+        }
     }
     return false;
 }

@@ -39,6 +39,7 @@ set(SOURCES
     emuopl.cpp
     flash.cpp
     fmc.cpp
+    fmk.cpp
     fprovide.cpp
     got.cpp
     herad.cpp
@@ -51,6 +52,7 @@ set(SOURCES
     kemuopl.cpp
     ksm.cpp
     lds.cpp
+    laa.cpp
     mad.cpp
     mdi.cpp
     mid.cpp
@@ -74,6 +76,7 @@ set(SOURCES
     rol.cpp
     s3m.cpp
     sa2.cpp
+    sci.cpp
     sng.cpp
     sop.cpp
     surroundopl.cpp
@@ -111,6 +114,7 @@ set(HEADERS
     imf.h
     ksm.h
     lds.h
+    laa.h
     mid.h
     mkj.h
     mtr.h
@@ -121,11 +125,13 @@ set(HEADERS
     raw.h
     s3m.h
     sa2.h
+    sci.h
     sng.h
     u6m.h
     player.h
     plx.h
     fmc.h
+    fmk.h
     mad.h
     xad.h
     bmf.h
@@ -192,6 +198,14 @@ if(HAVE_STRICMP)
   target_compile_definitions(adplug PRIVATE stricmp=_stricmp)
 elseif(HAVE_STRCASECMP)
   target_compile_definitions(adplug PRIVATE stricmp=strcasecmp)
+endif()
+
+if(HAVE_INB_OUTB)
+  target_compile_definitions(adplug PRIVATE HAVE_INB_OUTB)
+endif()
+
+if(HAVE_IOPERM)
+  target_compile_definitions(adplug PRIVATE HAVE_IOPERM)
 endif()
 
 target_include_directories(

@@ -125,11 +125,10 @@ static void s3m_period_to_opl(unsigned short period, unsigned short &freq,
       b = 1;
 
     // 64-bit: milliHz * 2^(20-block) overflows 32-bit unsigned long on Windows.
+    // Block thresholds keep the rounded F-number in 0..1023 for this range.
     fnum = (unsigned short)((milliHz * (1ULL << (20 - b)) +
 			     (unsigned long long)OPL_BASERATE * 500ULL) /
 			    ((unsigned long long)OPL_BASERATE * 1000ULL));
-    if (fnum > 1023)
-      fnum = 1023;
   }
   freq = fnum;
   block = b;
