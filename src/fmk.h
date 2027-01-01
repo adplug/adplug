@@ -168,7 +168,8 @@ private:
     uint8_t   m_first_tick;    // 1 on the row tick
     uint8_t   m_row_live;      // a row is currently sounding
     uint8_t   m_jump;          // Bxx/Pxx already chose the next order/row
-    int       m_song_end;
+    uint8_t   m_playing;       // 0 after a true stop; loop wrap keeps it set
+    int       m_song_end;      // pulsed at loop/end so songlength() can finish
     int       m_cur_chip;      // last bank selected via setchip(), -1 = unknown
 
     fmk_chan_t m_ch[FMK_MAX_CH];
@@ -203,6 +204,7 @@ private:
     void apply_cm_param(int ci, uint8_t info, int carrier);
     void handle_effect(int ci, uint8_t cmd, uint8_t rowtick);
     void select_order();
+    void wrap_or_stop();
     void advance_row();
 };
 

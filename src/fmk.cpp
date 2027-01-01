@@ -258,6 +258,7 @@ CfmkPlayer::CfmkPlayer(Copl *newopl)
     m_first_tick = 0;
     m_row_live = 0;
     m_jump = 0;
+    m_playing = 0;
     m_song_end = 0;
     m_cur_chip = -1;
 
@@ -797,17 +798,39 @@ void CfmkPlayer::handle_tick_effects()
 
 void CfmkPlayer::select_order()
 {
-    if (m_pos_order >= 255) {
-        m_song_end = 1;
-        return;
-    }
     uint8_t pat = m_order[m_pos_order];
     if (pat > 0x3F) {
-        m_song_end = 1;
+        wrap_or_stop();
         return;
     }
     m_cur_pattern = pat;
     decompress_pattern(m_cur_pattern);
+}
+
+/* Order bytes > 0x3F are the "---" end marker.  A normal song wraps to
+   order 0 like FMKING.EXE; an empty order list stops.  Either way songend
+   is set so songlength() and playertest finish one pass.  The wrap itself
+   remains, so a later update() can keep looping. */
+void CfmkPlayer::wrap_or_stop()
+{
+    m_song_end = 1;
+    m_pos_order = 0;
+    m_row = 0;
+    /* Wrap restores header pan into the shadow. */
+    for (int t = 0; t < (int)FMK_MAX_CH; t++) {
+        uint8_t opl_ch, is4op;
+        if (track_to_chan(t, &opl_ch, &is4op))
+            m_ch[opl_ch].pan_shadow = track_pan_bits(m_track_pan[t]);
+    }
+    if (m_order[0] > 0x3F) {
+        m_playing = 0;
+        return;
+    }
+    m_speed = m_init_speed ? m_init_speed : 6;
+    m_cur_pattern = m_order[0];
+    decompress_pattern(m_cur_pattern);
+    /* Next update() must load row 0 instead of advancing past it. */
+    m_row_live = 0;
 }
 
 /* Advance after the sounding row has finished its ticks.  Bxx/Pxx already
@@ -821,15 +844,10 @@ void CfmkPlayer::advance_row()
     m_row++;
     if (m_row < FMK_MAX_ROWS) return;
     m_row = 0;
-    if (m_pos_order >= 254) {
-        m_song_end = 1;
-        return;
-    }
-    m_pos_order++;
-    /* AdPlug playback stops at the order terminator rather than wrapping,
-       so songlength() and playertest can finish. */
-    if (m_order[m_pos_order] > 0x3F) {
-        m_song_end = 1;
+    if (m_pos_order < 255)
+        m_pos_order++;
+    if (m_pos_order >= 255 || m_order[m_pos_order] > 0x3F) {
+        wrap_or_stop();
         return;
     }
     select_order();
@@ -837,7 +855,11 @@ void CfmkPlayer::advance_row()
 
 bool CfmkPlayer::update()
 {
-    if (m_song_end) return false;
+    if (!m_playing) return false;
+
+    /* Previous call reported the loop or end point. Keep looping if playing. */
+    if (m_song_end)
+        m_song_end = 0;
 
     /* 5-tick flag rises when the counter wraps. */
     if (m_div5_count > 0) m_div5_count--;
@@ -880,6 +902,7 @@ void CfmkPlayer::rewind(int)
     m_first_tick = 0;
     m_row_live = 0;
     m_jump = 0;
+    m_playing = 1;
     m_song_end = 0;
 
     memset(m_ch, 0, sizeof(m_ch));
@@ -911,6 +934,11 @@ void CfmkPlayer::rewind(int)
 
     m_cur_pattern = (m_order_len > 0) ? m_order[0] : 0;
     decompress_pattern(m_cur_pattern);
+    /* An empty order list is a true stop: play nothing and stay ended. */
+    if (m_order[0] > 0x3F) {
+        m_playing = 0;
+        m_song_end = 1;
+    }
 }
 
 /* Program the OPL exactly as FMKING does at song load. */
@@ -1036,6 +1064,7 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t rowtick)
     case 2: /* Bxx jump to order */
         if (rowtick) {
             uint8_t dest = c->cur_info;
+            uint8_t old_order = m_pos_order;
             if (dest > 0xFE) dest = 0;
             if (c->info_was_zero) dest = 0;
             m_pos_order = dest;
@@ -1045,6 +1074,10 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t rowtick)
                 m_cur_pattern = m_order[dest];
                 decompress_pattern(m_cur_pattern);
             }
+            /* A backward jump is the loop point. Report songend so
+               songlength() stops after one pass; the jump itself remains. */
+            if (dest <= old_order)
+                m_song_end = 1;
         }
         break;
     case 16: /* Pxx break to row xx */
@@ -1052,9 +1085,11 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t rowtick)
             uint8_t dest;
             m_pos_order++;
             m_jump = 1;
-            if (m_pos_order >= 255 || m_order[m_pos_order] > 0x3F)
+            /* Break past the end marker stops instead of looping. */
+            if (m_pos_order >= 255 || m_order[m_pos_order] > 0x3F) {
                 m_song_end = 1;
-            else {
+                m_playing = 0;
+            } else {
                 m_cur_pattern = m_order[m_pos_order];
                 decompress_pattern(m_cur_pattern);
             }
