@@ -18,6 +18,7 @@
  *
  * fmk.cpp - FM-Kingtracker v1.06 (.FMK) player
  *           by Dmitry Smagin <dmitry.s.smagin@gmail.com>
+ *           fixes and enhancements by Ceroler Gray <cerolergray@gmail.com>
  * 
  * NOTES:
  * The player is based on the documentation provided with FMKING.EXE and
@@ -46,7 +47,7 @@ public:
     bool load(const std::string &filename, const CFileProvider &fp);
     bool update();
     void rewind(int subsong);
-    float getrefresh() { return (float)m_base_speed; }
+    float getrefresh() { return 50.0f; }
 
     std::string gettype() { return std::string("FM-Kingtracker"); }
     std::string gettitle() { return std::string(m_song_name); }
@@ -100,7 +101,7 @@ protected:
         uint8_t  cur_vol;
         uint8_t  cur_cmd;
         uint8_t  cur_info;
-        uint8_t  info_was_zero;  // this row carried a command with an explicit 00
+        uint8_t  info_was_zero;  // set on xx=00; cleared only when a later row has no command
         uint8_t  effect_ran;     // an effect dispatched since the last pitch restore
         uint8_t  note_on;
 
@@ -138,7 +139,6 @@ private:
 
     uint8_t   m_file_type;
     uint8_t   m_global;       // bit0 stereo,1 opl3,2 rhythm,3 4.8db trem,4 14cent vib
-    uint8_t   m_base_speed;   // ticks/second (50)
     uint8_t   m_init_speed;
     uint8_t   m_order_len;
     uint8_t   m_num_instrs;

@@ -18,6 +18,7 @@
  *
  * fmk.cpp - FM-Kingtracker v1.06 (.FMK) player
  *           by Dmitry Smagin <dmitry.s.smagin@gmail.com>
+ *           fixes and enhancements by Ceroler Gray <cerolergray@gmail.com>
  * 
  * NOTES:
  * The player is based on the documentation provided with FMKING.EXE and
@@ -229,7 +230,6 @@ CfmkPlayer::CfmkPlayer(Copl *newopl)
     /* Song header defaults; parse() overwrites these from the file. */
     m_file_type = 0;
     m_global = 0;
-    m_base_speed = 50;
     m_init_speed = 0;
     m_order_len = 0;
     m_num_instrs = 0;
@@ -350,7 +350,7 @@ bool CfmkPlayer::parse()
     m_file_type    = d[61];
     m_global       = d[62];
     /* FMKING.EXE ignores the header rhythm bit (global bit 2), so we do the same. */
-    m_base_speed   = d[63];
+    /* FMKING.EXE never reads header byte 63; playback stays at 50 Hz. */
     m_init_speed   = d[64];
     m_order_len    = d[74];
     m_num_instrs   = d[75];
@@ -731,7 +731,8 @@ void CfmkPlayer::handle_row()
             c->cur_cmd = cl->cmd;
             if (cl->infobyte) {
                 c->cur_info = cl->infobyte;
-                c->info_was_zero = 0;
+                /* FMKING.EXE leaves info_was_zero set until a later row
+                   carries no command. */
             } else {
                 c->info_was_zero = 1;
             }
@@ -868,14 +869,13 @@ void CfmkPlayer::rewind(int)
     m_opl3   = (m_global & 0x02) ? 1 : 0;
     m_stereo = (m_global & 0x01) ? 1 : 0;
     m_speed  = m_init_speed ? m_init_speed : 6;
-    if (!m_base_speed) m_base_speed = 50;
 
     m_pos_order = 0;
     m_row = 0;
     /* ISR countdown stays 7 so the first row is delayed. */
     m_speed_count = 7;
-    /* 5-tick divider already ran once before play. */
-    m_div5_count = 4;
+    /* FMKING.EXE init sets the 5-tick divider to 5. */
+    m_div5_count = 5;
     m_div5 = 0;
     m_first_tick = 0;
     m_row_live = 0;
@@ -1181,16 +1181,16 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t rowtick)
         }
         break;
     }
-    case 8: { /* Hxy vibrato (x=speed, y=depth); H00 continues unchanged.  Reads
-                 the CURRENT phase, writes the modulated fnum, THEN advances --
-                 advancing first would run a tick ahead. */
+    case 8: { /* Hxy vibrato (x=speed, y=depth); H00 continues unchanged.
+                 FMKING.EXE samples the current phase, advances it, then writes
+                 A0/B0.  The pitch still uses the pre-advance sample. */
         uint8_t depth = (uint8_t)(c->cur_info & 0x0F);
         uint8_t speed = (uint8_t)(c->cur_info >> 4);
         int off = lfo_value(c->lfo_wave, c->lfo_phase, 16 - (int)depth);
         uint16_t fnum = (uint16_t)((int)c->cur_fnum + off);
+        c->lfo_phase = (uint8_t)(c->lfo_phase + g_speedtab[speed]);
         write_chan_reg(c->opl_ch, 0xA0, (uint8_t)(fnum & 0xFF));
         write_chan_reg(c->opl_ch, 0xB0, chan_b0(c, fnum, c->note_on));
-        c->lfo_phase = (uint8_t)(c->lfo_phase + g_speedtab[speed]);
         break;
     }
     case 9: { /* Ixx retrigger; shares arp_count. */
