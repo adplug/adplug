@@ -103,7 +103,7 @@ const CPlayerDesc CAdPlug::allplayers[] = {
   CPlayerDesc(Ca2mLoader::factory, "Adlib Tracker 2", ".a2m\0"),
   CPlayerDesc(Ca2mv2Player::factory, "Adlib Tracker 2", ".a2m\0.a2t\0"),
   CPlayerDesc(CadtrackLoader::factory, "Adlib Tracker", ".sng\0"),
-  CPlayerDesc(CamdLoader::factory, "AMUSIC", ".amd\0"),
+  CPlayerDesc(CamdLoader::factory, "AMUSIC Adlib Tracker", ".amd\0"),
   CPlayerDesc(CamdLoader::factory, "XMS-Tracker", ".xms\0"),
   CPlayerDesc(CbamPlayer::factory, "Bob's Adlib Music", ".bam\0"),
   CPlayerDesc(CcmfPlayer::factory, "Creative Music File", ".cmf\0"),
@@ -172,7 +172,7 @@ const CPlayers &CAdPlug::init_players(const CPlayerDesc pd[])
 const CPlayers CAdPlug::players = CAdPlug::init_players(CAdPlug::allplayers);
 CAdPlugDatabase *CAdPlug::database = 0;
 
-CPlayer *CAdPlug::factory(const std::string &fn, Copl *opl, const CPlayers &pl,
+CPlayer *CAdPlug::factory(const std::string &fn, Copl *opl, char*& type, const CPlayers &pl,
 			  const CFileProvider &fp)
 {
   CPlayer			*p;
@@ -190,6 +190,7 @@ CPlayer *CAdPlug::factory(const std::string &fn, Copl *opl, const CPlayers &pl,
 	  if(p->load(fn, fp)) {
 	    AdPlug_LogWrite("got it!\n");
 	    AdPlug_LogWrite("--- CAdPlug::factory ---\n");
+		type = const_cast<char*>((*i)->filetype.c_str());
 	    return p;
 	  } else
 	    delete p;
@@ -203,6 +204,7 @@ CPlayer *CAdPlug::factory(const std::string &fn, Copl *opl, const CPlayers &pl,
       if(p->load(fn, fp)) {
         AdPlug_LogWrite("got it!\n");
         AdPlug_LogWrite("--- CAdPlug::factory ---\n");
+		type = const_cast<char*>((*i)->filetype.c_str());
 	return p;
       } else
 	delete p;

@@ -30,6 +30,7 @@
 
 #include "fmk.h"
 #include <vector>
+#include <algorithm>
 
 
 static const uint16_t g_fmk_fnum[12] = { 345,365,387,410,
@@ -368,7 +369,7 @@ void CfmkPlayer::new_pattern() {
 		m_song_end = true;
 		return;
 	}
-  size_t cur_pattern = m_order_list[m_current_order];
+	size_t cur_pattern = m_order_list[m_current_order];
 	if (cur_pattern > 0x3F || cur_pattern >= m_pattern_ptr.size()) {
 		m_song_end = true;
 		return;
@@ -456,15 +457,11 @@ void CfmkPlayer::handle_row() {
 			uint8_t row_vol = cur_cell.vol;
 			if (cur_cell.vol > 0x3F) row_vol = 0;
 			m_tracks[i].cur_vol = row_vol;
-      uint8_t new_Mvol = (m_instruments[m_tracks[i].cur_instr_index].Mle & 0x3F) + row_vol;
-      if (((m_instruments[m_tracks[i].cur_instr_index].Mle & 0x3F) + row_vol) < 0) new_Mvol = 0;
-      if (((m_instruments[m_tracks[i].cur_instr_index].Mle & 0x3F) + row_vol) > 0x3F) new_Mvol = 0x3F;
+			uint8_t new_Mvol = std::clamp((m_instruments[m_tracks[i].cur_instr_index].Mle & 0x3F) + row_vol, 0, 0x3F);
 			m_tracks[i].cur_instr_Mle = m_tracks[i].cur_instr_Mle & 0xC0 | new_Mvol;
 			m_tracks[i].base_Mle = m_tracks[i].cur_instr_Mle;
 			fmk_opl_write(opl_ch, m_tracks[i].cur_instr_Mle, 0x40);
-      uint8_t new_Cvol = (m_instruments[m_tracks[i].cur_instr_index].Cle & 0x3F) + row_vol;
-      if (((m_instruments[m_tracks[i].cur_instr_index].Cle & 0x3F) + row_vol) < 0) new_Cvol = 0;
-      if (((m_instruments[m_tracks[i].cur_instr_index].Cle & 0x3F) + row_vol) > 0x3F) new_Cvol = 0x3F;
+			uint8_t new_Cvol = std::clamp((m_instruments[m_tracks[i].cur_instr_index].Cle & 0x3F) + row_vol, 0, 0x3F);
 			m_tracks[i].cur_instr_Cle = m_tracks[i].cur_instr_Cle & 0xC0 | new_Cvol;
 			fmk_opl_write(opl_ch, m_tracks[i].cur_instr_Cle, 0x43);
 			m_tracks[i].base_Cle = m_tracks[i].cur_instr_Cle;
@@ -530,18 +527,14 @@ void CfmkPlayer::handle_row() {
 		if (m_tracks[i].cur_instr_index >= m_instruments.size()) continue;
 		if (cur_cell.vol < 0x40) {
 			m_tracks[i].cur_vol = cur_cell.vol;
-      uint8_t new_Mvol = (m_instruments[m_tracks[i].cur_instr_index].Mle & 0x3F) + cur_cell.vol;
-      if (((m_instruments[m_tracks[i].cur_instr_index].Mle & 0x3F) + cur_cell.vol) < 0) new_Mvol = 0;
-      if (((m_instruments[m_tracks[i].cur_instr_index].Mle & 0x3F) + cur_cell.vol) > 0x3F) new_Mvol = 0x3F;
-			m_tracks[i].cur_instr_Mle = (m_tracks[i].cur_instr_Mle & 0xC0) | new_Mvol;
-			m_tracks[i].base_Mle = m_tracks[i].cur_instr_Mle;
-			fmk_opl_write(opl_ch, m_tracks[i].cur_instr_Mle, 0x40);
-      uint8_t new_Cvol = (m_instruments[m_tracks[i].cur_instr_index].Cle & 0x3F) + cur_cell.vol;
-      if (((m_instruments[m_tracks[i].cur_instr_index].Cle & 0x3F) + cur_cell.vol) < 0) new_Cvol = 0;
-      if (((m_instruments[m_tracks[i].cur_instr_index].Cle & 0x3F) + cur_cell.vol) > 0x3F) new_Cvol = 0x3F;
-			m_tracks[i].cur_instr_Cle = (m_tracks[i].cur_instr_Cle & 0xC0) | new_Cvol;
-			fmk_opl_write(opl_ch, m_tracks[i].cur_instr_Cle, 0x43);
-			m_tracks[i].base_Cle = m_tracks[i].cur_instr_Cle;
+				uint8_t new_Mvol = std::clamp((m_instruments[m_tracks[i].cur_instr_index].Mle & 0x3F) + cur_cell.vol, 0, 0x3F);
+				m_tracks[i].cur_instr_Mle = (m_tracks[i].cur_instr_Mle & 0xC0) | new_Mvol;
+				m_tracks[i].base_Mle = m_tracks[i].cur_instr_Mle;
+				fmk_opl_write(opl_ch, m_tracks[i].cur_instr_Mle, 0x40);
+				uint8_t new_Cvol = std::clamp((m_instruments[m_tracks[i].cur_instr_index].Cle & 0x3F) + cur_cell.vol, 0, 0x3F);
+				m_tracks[i].cur_instr_Cle = (m_tracks[i].cur_instr_Cle & 0xC0) | new_Cvol;
+				fmk_opl_write(opl_ch, m_tracks[i].cur_instr_Cle, 0x43);
+				m_tracks[i].base_Cle = m_tracks[i].cur_instr_Cle;
 		}
 		else {
 			if (cur_cell.vol != 0xFF || cur_cell.instr >= 0x64) continue;
@@ -591,8 +584,7 @@ void CfmkPlayer::handle_effects(track& track) {
 		if (((track.cur_cmd_info & 0xF0) != 0xF0) && (track.cur_cmd_info & 0xF0)) {
 			Dxx_new_vol |= track.cur_vol - ((track.cur_cmd_info & 0xF0) >> 4);
 		}
-    if (Dxx_new_vol < 0) Dxx_new_vol = 0;
-    if (Dxx_new_vol > 0x3F) Dxx_new_vol = 0x3F;
+		Dxx_new_vol = std::clamp(Dxx_new_vol, 0, 0x3F);
 		if (!m_fifth_tick && !fine) return;
 		track.cur_vol = Dxx_new_vol;
 		uint8_t Dxx_new_le = 0;
@@ -930,8 +922,7 @@ void CfmkPlayer::handle_effects(track& track) {
 		}
 		Rxx_speed = g_speed_table[(track.cur_cmd_info & 0xF0) >> 4];
 		track.phase = (track.phase + Rxx_speed) & 0xFF;
-    if (Rxx_mod_vol < 0) Rxx_mod_vol = 0;
-    if (Rxx_mod_vol > 0x3F) Rxx_mod_vol = 0x3F;
+		Rxx_mod_vol = std::clamp(Rxx_mod_vol, 0, 63);
 		uint8_t Rxx_new_le = 0;
 		Rxx_new_le = (track.cur_instr_Cle & 0xC0 | (m_instruments[track.cur_instr_index].Cle & 0x3F)) + Rxx_mod_vol;
 		Rxx_new_le = Rxx_new_le >= 0 ? Rxx_new_le : 0x3F;
@@ -985,8 +976,9 @@ std::string CfmkPlayer::getdesc() {
 		char row[20];
 		if (m_data->readString(row, sizeof row) != sizeof row)
 			return {};
-		for (char& ch : row)
+		for (char& ch : row) {
 			if (ch == '\0') ch = 0x20;
+		}
 		size_t n = sizeof row;
 		while (n && row[n - 1] == 0x20) --n;
 		if (i) text += '\n';
