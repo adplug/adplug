@@ -95,7 +95,9 @@ struct _opl3_channel {
 
     uint8_t chtype;
     uint16_t f_num;
+    uint16_t f_num_reg;
     uint8_t block;
+    uint8_t block_reg;
     uint8_t fb;
     uint8_t con;
     uint8_t alg;
@@ -119,6 +121,7 @@ struct _opl3_chip {
     uint8_t eg_timerrem;
     uint8_t eg_state;
     uint8_t eg_add;
+    uint8_t eg_timer_lo;
     uint8_t newm;
     uint8_t nts;
     uint8_t rhy;

@@ -1077,6 +1077,10 @@ void OPLChipClass::adlib_getsample(Bit16s* sndptr, Bits numsamples) {
 #if defined(OPLTYPE_IS_OPL3)
 	// second output buffer (right channel for opl3 stereo)
 	Bit32s outbufr[BLOCKBUF_SIZE];
+	const auto mix4op = [&](const op_type& pan, Bit32s sample) {
+		outbufl[i] += sample * pan.left_pan;
+		outbufr[i] += sample * pan.right_pan;
+	};
 #endif
 
 	// vibrato/tremolo lookup tables (global, to possibly be used by all operators)
@@ -1283,7 +1287,7 @@ void OPLChipClass::adlib_getsample(Bit16s* sndptr, Bits numsamples) {
 								operator_output(&cptr[0],(cptr[0].lastcval+cptr[0].cval)*cptr[0].mfbi/2,tremval1[i]);
 
 								Bit32s chanval = cptr[0].cval;
-								CHANVAL_OUT
+								mix4op(cptr[0], cptr[0].cval);
 							}
 						}
 
@@ -1309,7 +1313,7 @@ void OPLChipClass::adlib_getsample(Bit16s* sndptr, Bits numsamples) {
 								operator_output(&cptr[3],cptr[9].cval*FIXEDPT,tremval2[i]);
 
 								Bit32s chanval = cptr[3].cval;
-								CHANVAL_OUT
+								mix4op(cptr[3], cptr[3].cval);
 							}
 						}
 
@@ -1324,7 +1328,7 @@ void OPLChipClass::adlib_getsample(Bit16s* sndptr, Bits numsamples) {
 								operator_output(&cptr[3+9],0,tremval1[i]);
 
 								Bit32s chanval = cptr[3+9].cval;
-								CHANVAL_OUT
+								mix4op(cptr[3], cptr[12].cval);
 							}
 						}
 					} else {
@@ -1345,7 +1349,7 @@ void OPLChipClass::adlib_getsample(Bit16s* sndptr, Bits numsamples) {
 								operator_output(&cptr[0],(cptr[0].lastcval+cptr[0].cval)*cptr[0].mfbi/2,tremval1[i]);
 
 								Bit32s chanval = cptr[0].cval;
-								CHANVAL_OUT
+								mix4op(cptr[0], cptr[0].cval);
 							}
 						}
 
@@ -1377,7 +1381,7 @@ void OPLChipClass::adlib_getsample(Bit16s* sndptr, Bits numsamples) {
 								operator_output(&cptr[3+9],cptr[3].cval*FIXEDPT,tremval3[i]);
 
 								Bit32s chanval = cptr[3+9].cval;
-								CHANVAL_OUT
+								mix4op(cptr[3], cptr[12].cval);
 							}
 						}
 					}
@@ -1448,7 +1452,7 @@ void OPLChipClass::adlib_getsample(Bit16s* sndptr, Bits numsamples) {
 								operator_output(&cptr[9],cptr[0].cval*FIXEDPT,tremval2[i]);
 
 								Bit32s chanval = cptr[9].cval;
-								CHANVAL_OUT
+								mix4op(cptr[0], cptr[9].cval);
 							}
 						}
 
@@ -1469,7 +1473,7 @@ void OPLChipClass::adlib_getsample(Bit16s* sndptr, Bits numsamples) {
 								operator_output(&cptr[3+9],cptr[3].cval*FIXEDPT,tremval2[i]);
 
 								Bit32s chanval = cptr[3+9].cval;
-								CHANVAL_OUT
+								mix4op(cptr[3], cptr[12].cval);
 							}
 						}
 
@@ -1515,7 +1519,7 @@ void OPLChipClass::adlib_getsample(Bit16s* sndptr, Bits numsamples) {
 								operator_output(&cptr[3+9],cptr[3].cval*FIXEDPT,tremval4[i]);
 
 								Bit32s chanval = cptr[3+9].cval;
-								CHANVAL_OUT
+								mix4op(cptr[3], cptr[12].cval);
 							}
 						}
 					}
