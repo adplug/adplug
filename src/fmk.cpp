@@ -18,6 +18,7 @@
  *
  * fmk.cpp - FM-Kingtracker v1.06 (.FMK) player
  *           by Dmitry Smagin <dmitry.s.smagin@gmail.com>
+ *           fixes and enhancements by Ceroler Gray <cerolergray@gmail.com>
  * 
  * NOTES:
  * The player is based on the documentation provided with FMKING.EXE and
@@ -201,11 +202,6 @@ static uint8_t pan_bits(uint8_t pan)
     return 0x30;
 }
 
-static uint8_t pair_partner(uint8_t main_ch)
-{
-    return (uint8_t)(main_ch + 3);
-}
-
 uint8_t CfmkPlayer::chan_b0(const fmk_chan_t *c, uint16_t fnum, uint8_t keyon)
 {
     uint8_t block = (uint8_t)((c->cur_note & 0x70) >> 2);
@@ -234,12 +230,12 @@ CfmkPlayer::CfmkPlayer(Copl *newopl)
     /* Song header defaults; parse() overwrites these from the file. */
     m_file_type = 0;
     m_global = 0;
-    m_base_speed = 50;
     m_init_speed = 0;
     m_order_len = 0;
     m_num_instrs = 0;
     m_num_patterns = 0;
     m_num_tracks = 0;
+    m_song_msg = 0;
 
     memset(m_track_pan, 0, sizeof(m_track_pan));
     memset(m_track_type, 0, sizeof(m_track_type));
@@ -253,20 +249,19 @@ CfmkPlayer::CfmkPlayer(Copl *newopl)
     m_pos_order = 0;
     m_cur_pattern = 0;
     m_row = 0;
-    m_order_advance = 1;
     m_speed = 7;
     m_speed_count = 7;
     m_opl3 = 0;
     m_stereo = 0;
-    m_rhythm = 0;
     m_div5 = 0;
     m_div5_count = 5;
     m_first_tick = 0;
-    m_frame = 0;
+    m_row_live = 0;
+    m_jump = 0;
+    m_playing = 0;
     m_song_end = 0;
     m_cur_chip = -1;
 
-    memset(m_regs, 0, sizeof(m_regs));
     memset(m_ch, 0, sizeof(m_ch));
     memset(m_cells, 0, sizeof(m_cells));
     memset(m_pat_cache, 0, sizeof(m_pat_cache));
@@ -312,6 +307,33 @@ bool CfmkPlayer::load(const std::string &filename, const CFileProvider &fp)
     return true;
 }
 
+std::string CfmkPlayer::getdesc()
+{
+    if (!m_data || !m_song_msg || m_song_msg >= m_size)
+        return std::string();
+
+    uint8_t rows = m_data[m_song_msg];
+    if (rows > FMK_MSG_ROWS)
+        return std::string();
+    if ((size_t)m_song_msg + 1 + (size_t)rows * FMK_MSG_COLS > m_size)
+        return std::string();
+
+    std::string text;
+    for (unsigned int i = 0; i < rows; i++) {
+        char row[FMK_MSG_COLS];
+        const uint8_t *src = m_data + m_song_msg + 1 + i * FMK_MSG_COLS;
+        for (unsigned int c = 0; c < FMK_MSG_COLS; c++)
+            row[c] = src[c] ? (char)src[c] : ' ';
+        unsigned int n = FMK_MSG_COLS;
+        while (n > 0 && row[n - 1] == ' ')
+            n--;
+        if (i)
+            text += '\n';
+        text.append(row, n);
+    }
+    return text;
+}
+
 /* Parse the FMK header, order list, instrument/pattern pointers and
    instruments into the member state.  Returns false on a bad signature. */
 bool CfmkPlayer::parse()
@@ -328,7 +350,8 @@ bool CfmkPlayer::parse()
 
     m_file_type    = d[61];
     m_global       = d[62];
-    m_base_speed   = d[63];
+    /* FMKING.EXE ignores the header rhythm bit (global bit 2), so we do the same. */
+    /* FMKING.EXE never reads header byte 63; playback stays at 50 Hz. */
     m_init_speed   = d[64];
     m_order_len    = d[74];
     m_num_instrs   = d[75];
@@ -362,7 +385,8 @@ bool CfmkPlayer::parse()
         m_order[i] = d[p + i];
     p += m_order_len;
 
-    /* song message pointer (word) - skipped */
+    /* song message pointer (word); 0 = none */
+    m_song_msg = rd16(d + p);
     p += 2;
 
     /* instrument pointers */
@@ -397,14 +421,11 @@ bool CfmkPlayer::parse()
 }
 
 /* Route an OPL register write through AdPlug's Copl: FMK addresses the second
-   register set with bank bit 0x100, AdPlug selects it with setchip().  Every
-   write is mirrored so the effect handlers can read the value back. */
+   register set with bank bit 0x100, AdPlug selects it with setchip(). */
 void CfmkPlayer::oplwrite(uint16_t reg, uint8_t val)
 {
     int bank = (reg >> 8) & 1;
     int r = reg & 0xFF;
-    if (r < (int)FMK_REG_BANK)
-        m_regs[bank * FMK_REG_BANK + r] = val;
     if (bank != m_cur_chip) {
         opl->setchip(bank);
         m_cur_chip = bank;
@@ -412,19 +433,17 @@ void CfmkPlayer::oplwrite(uint16_t reg, uint8_t val)
     opl->write(r, val);
 }
 
-int CfmkPlayer::track_to_chan(int track, uint8_t *opl_ch, uint8_t *is4op,
-                              uint8_t *is4op_main)
+int CfmkPlayer::track_to_chan(int track, uint8_t *opl_ch, uint8_t *is_4op)
 {
+    /* FMKING.EXE plays tracks 1..18 even when a type-1 header stores 20. */
+    if (track < 0 || track >= (int)FMK_MAX_CH)
+        return 0;
     uint8_t o = m_track_opl[track];
     if (o == 21 || o == 0) return 0;
     uint8_t ch = o - 1;             /* 1..18 -> 0..17 */
     uint8_t t = m_track_type[track];
-    *is4op = (t == 6) ? 1 : 0;
+    *is_4op = (t == 6) ? 1 : 0;
     *opl_ch = ch;
-    if (*is4op)
-        *is4op_main = ((ch <= 2) || (ch >= 9 && ch <= 11)) ? 1 : 0;
-    else
-        *is4op_main = 0;
     return 1;
 }
 
@@ -433,6 +452,13 @@ int CfmkPlayer::track_keys_on(int track)
     /* Types 0 and 6 key-on; rhythm types write pitch only. */
     uint8_t ty = m_track_type[track];
     return (ty == 0 || ty == 6);
+}
+
+uint8_t CfmkPlayer::track_pan_bits(uint8_t pan) const
+{
+    if (!m_stereo)
+        return 0x30;
+    return pan_bits(pan);
 }
 
 void CfmkPlayer::write_op_reg_ch(uint8_t ch, uint8_t slot, uint8_t base, uint8_t val)
@@ -448,32 +474,9 @@ void CfmkPlayer::write_op_reg_ch(uint8_t ch, uint8_t slot, uint8_t base, uint8_t
     oplwrite(reg, val);
 }
 
-uint8_t CfmkPlayer::read_op_reg_ch(uint8_t ch, uint8_t slot, uint8_t base)
-{
-    uint8_t bank = (ch >= 9) ? 1 : 0;
-    uint8_t c = ch % 9;
-    uint8_t off;
-    if (c < 3)      off = (uint8_t)(c + slot);
-    else if (c < 6) off = (uint8_t)(8 + (c - 3) + slot);
-    else            off = (uint8_t)(16 + (c - 6) + slot);
-    return m_regs[bank * FMK_REG_BANK + (base + off)];
-}
-
-/* op: 0->mod, 1->car, 2->mod(partner), 3->car(partner); partner = main+3 */
 void CfmkPlayer::write_op_reg(uint8_t opl_ch, uint8_t op, uint8_t base, uint8_t val)
 {
-    if (op < 2)
-        write_op_reg_ch(opl_ch, (op == 1) ? 3 : 0, base, val);
-    else
-        write_op_reg_ch(pair_partner(opl_ch), (op == 3) ? 3 : 0, base, val);
-}
-
-uint8_t CfmkPlayer::read_op_reg(uint8_t opl_ch, uint8_t op, uint8_t base)
-{
-    if (op < 2)
-        return read_op_reg_ch(opl_ch, (op == 1) ? 3 : 0, base);
-    else
-        return read_op_reg_ch(pair_partner(opl_ch), (op == 3) ? 3 : 0, base);
+    write_op_reg_ch(opl_ch, (op == 1) ? 3 : 0, base, val);
 }
 
 void CfmkPlayer::write_chan_reg(uint8_t opl_ch, uint8_t base, uint8_t val)
@@ -573,18 +576,22 @@ void CfmkPlayer::restore_levels(int ci)
     c->cur_vol = 0xFF;
 }
 
+void CfmkPlayer::clear_cells()
+{
+    for (int t = 0; t < (int)FMK_MAX_TRACKS; t++) {
+        m_cells[t].note = 0xFF;
+        m_cells[t].instr = 0xFF;
+        m_cells[t].volume = 0xFF;
+        m_cells[t].cmd = 0;
+        m_cells[t].infobyte = 0;
+    }
+}
+
 /* Decompress a packed pattern into m_pat_cache[pat]. */
 void CfmkPlayer::decompress_pattern(uint8_t pat)
 {
     if (pat >= m_num_patterns) {
-        for (int t = 0; t < (int)FMK_MAX_CH; t++) {
-            m_cells[t].note = 0xFF;
-            m_cells[t].instr = 0xFF;
-            m_cells[t].volume = 0xFF;
-            m_cells[t].cmd = 0;
-            m_cells[t].infobyte = 0;
-            m_cells[t].flags = 0;
-        }
+        clear_cells();
         return;
     }
     if (m_pat_loaded[pat])
@@ -592,14 +599,7 @@ void CfmkPlayer::decompress_pattern(uint8_t pat)
 
     uint32_t off = m_pat_ptr[pat];
     if (off == 0 || off + 2 > m_size) {
-        for (int t = 0; t < (int)FMK_MAX_CH; t++) {
-            m_cells[t].note = 0xFF;
-            m_cells[t].instr = 0xFF;
-            m_cells[t].volume = 0xFF;
-            m_cells[t].cmd = 0;
-            m_cells[t].infobyte = 0;
-            m_cells[t].flags = 0;
-        }
+        clear_cells();
         return;
     }
     const uint8_t *pd = m_data + off;
@@ -608,14 +608,14 @@ void CfmkPlayer::decompress_pattern(uint8_t pat)
     if (end > m_data + m_size) end = m_data + m_size;
     const uint8_t *p = pd + 2;
 
-    uint8_t row_cells[FMK_MAX_CH * 6];
+    uint8_t row_cells[FMK_MAX_TRACKS * FMK_CELL_SIZE];
     int row = 0;
     while (p < end && row < (int)FMK_MAX_ROWS) {
         /* Empty cells are note/instr/vol 0xFF, cmd/info 0. */
-        for (int ti = 0; ti < (int)FMK_MAX_CH; ti++) {
-            uint8_t *cl = &row_cells[ti * 6];
+        for (int ti = 0; ti < (int)FMK_MAX_TRACKS; ti++) {
+            uint8_t *cl = &row_cells[ti * FMK_CELL_SIZE];
             cl[0] = 0xFF; cl[1] = 0xFF; cl[2] = 0xFF;
-            cl[3] = 0; cl[4] = 0; cl[5] = 0;
+            cl[3] = 0; cl[4] = 0;
         }
         for (;;) {
             if (p >= end) break;
@@ -625,28 +625,25 @@ void CfmkPlayer::decompress_pattern(uint8_t pat)
             int need = ((b & 0x20) ? 2 : 0) + ((b & 0x40) ? 1 : 0) + ((b & 0x80) ? 2 : 0);
             if (p + need > end) { p = end; break; }
             if (track < 1 || track > (int)FMK_MAX_CH) {
-                /* still must consume this cell's bytes to stay in sync */
+                /* Pattern storage is 18 tracks. Consume tracks 19/20 so the
+                   packed stream stays in sync, matching the header skip. */
                 p += need;
                 continue;
             }
             int ti = track - 1;
-            uint8_t *cl = &row_cells[ti * 6];
+            uint8_t *cl = &row_cells[ti * FMK_CELL_SIZE];
             if (b & 0x20) {
                 cl[0] = *p++; cl[1] = *p++;
-                cl[5] |= 0x01 | 0x02;
             }
             if (b & 0x40) {
                 cl[2] = *p++;
-                cl[5] |= 0x04;
             }
             if (b & 0x80) {
                 uint8_t cmd = *p++;
                 uint8_t info = *p++;
                 /* Commands >= 0x16 are discarded. */
-                if (cmd < 0x16) {
+                if (cmd < 0x16)
                     cl[3] = cmd;
-                    cl[5] |= 0x08;
-                }
                 cl[4] = info;
             }
         }
@@ -655,8 +652,8 @@ void CfmkPlayer::decompress_pattern(uint8_t pat)
     }
     for (; row < (int)FMK_MAX_ROWS; row++) {
         memset(row_cells, 0, sizeof(row_cells));
-        for (int ti = 0; ti < (int)FMK_MAX_CH; ti++) {
-            uint8_t *cl = &row_cells[ti * 6];
+        for (int ti = 0; ti < (int)FMK_MAX_TRACKS; ti++) {
+            uint8_t *cl = &row_cells[ti * FMK_CELL_SIZE];
             cl[0] = 0xFF; cl[1] = 0xFF; cl[2] = 0xFF;
         }
         memcpy(m_pat_cache[pat][row], row_cells, sizeof(row_cells));
@@ -668,27 +665,20 @@ void CfmkPlayer::load_row_cells()
 {
     if (m_cur_pattern >= FMK_MAX_PATTERNS ||
         m_cur_pattern >= m_num_patterns ||
-        !m_pat_loaded[m_cur_pattern]) {
-        for (int t = 0; t < (int)FMK_MAX_CH; t++) {
-            m_cells[t].note = 0xFF;
-            m_cells[t].instr = 0xFF;
-            m_cells[t].volume = 0xFF;
-            m_cells[t].cmd = 0;
-            m_cells[t].infobyte = 0;
-            m_cells[t].flags = 0;
-        }
+        !m_pat_loaded[m_cur_pattern] ||
+        m_row >= FMK_MAX_ROWS) {
+        clear_cells();
         return;
     }
     const uint8_t *rc = m_pat_cache[m_cur_pattern][m_row];
-    for (int t = 0; t < (int)FMK_MAX_CH; t++) {
-        const uint8_t *cl = &rc[t * 6];
+    for (int t = 0; t < (int)FMK_MAX_TRACKS; t++) {
+        const uint8_t *cl = &rc[t * FMK_CELL_SIZE];
         fmk_cell_t *c = &m_cells[t];
         c->note = cl[0];
         c->instr = cl[1];
         c->volume = cl[2];
         c->cmd = cl[3];
         c->infobyte = cl[4];
-        c->flags = cl[5];
     }
 }
 
@@ -698,14 +688,13 @@ void CfmkPlayer::handle_row()
 
     for (int t = 0; t < (int)FMK_MAX_CH; t++) {
         fmk_cell_t *cl = &m_cells[t];
-        uint8_t opl_ch, is4op, is4op_main;
-        if (!track_to_chan(t, &opl_ch, &is4op, &is4op_main)) continue;
+        uint8_t opl_ch, is4op;
+        if (!track_to_chan(t, &opl_ch, &is4op)) continue;
         if (opl_ch >= 0x12) continue;
         int ci = opl_ch;
         fmk_chan_t *c = &m_ch[ci];
         c->opl_ch = opl_ch;
         c->is_4op = is4op;
-        c->is_4op_main = is4op_main;
         c->active = 1;
 
         /* Reload instrument only on a new number < 0xFD. */
@@ -743,7 +732,8 @@ void CfmkPlayer::handle_row()
             c->cur_cmd = cl->cmd;
             if (cl->infobyte) {
                 c->cur_info = cl->infobyte;
-                c->info_was_zero = 0;
+                /* FMKING.EXE leaves info_was_zero set until a later row
+                   carries no command. */
             } else {
                 c->info_was_zero = 1;
             }
@@ -798,44 +788,66 @@ void CfmkPlayer::handle_tick_effects()
 {
     /* Dispatch live commands on every tick, including the row tick. */
     for (int t = 0; t < (int)FMK_MAX_CH; t++) {
-        uint8_t opl_ch, is4op, is4op_main;
-        if (!track_to_chan(t, &opl_ch, &is4op, &is4op_main)) continue;
+        uint8_t opl_ch, is4op;
+        if (!track_to_chan(t, &opl_ch, &is4op)) continue;
         fmk_chan_t *c = &m_ch[opl_ch];
         if (!c->active || c->cur_cmd == 0) continue;
-        handle_effect(opl_ch, c->cur_cmd, c->cur_info, m_first_tick);
+        handle_effect(opl_ch, c->cur_cmd, m_first_tick);
     }
 }
 
 void CfmkPlayer::select_order()
 {
-    if (m_pos_order >= 255) {
-        m_song_end = 1;
-        return;
-    }
     uint8_t pat = m_order[m_pos_order];
     if (pat > 0x3F) {
-        m_song_end = 1;
+        wrap_or_stop();
         return;
     }
     m_cur_pattern = pat;
     decompress_pattern(m_cur_pattern);
 }
 
-/* Advance the row POSITION only; the tick loop processes the row. */
+/* Order bytes > 0x3F are the "---" end marker.  A normal song wraps to
+   order 0 like FMKING.EXE; an empty order list stops.  Either way songend
+   is set so songlength() and playertest finish one pass.  The wrap itself
+   remains, so a later update() can keep looping. */
+void CfmkPlayer::wrap_or_stop()
+{
+    m_song_end = 1;
+    m_pos_order = 0;
+    m_row = 0;
+    /* Wrap restores header pan into the shadow. */
+    for (int t = 0; t < (int)FMK_MAX_CH; t++) {
+        uint8_t opl_ch, is4op;
+        if (track_to_chan(t, &opl_ch, &is4op))
+            m_ch[opl_ch].pan_shadow = track_pan_bits(m_track_pan[t]);
+    }
+    if (m_order[0] > 0x3F) {
+        m_playing = 0;
+        return;
+    }
+    m_speed = m_init_speed ? m_init_speed : 6;
+    m_cur_pattern = m_order[0];
+    decompress_pattern(m_cur_pattern);
+    /* Next update() must load row 0 instead of advancing past it. */
+    m_row_live = 0;
+}
+
+/* Advance after the sounding row has finished its ticks.  Bxx/Pxx already
+   chose the destination order/row, so a pending jump only clears the flag. */
 void CfmkPlayer::advance_row()
 {
+    if (m_jump) {
+        m_jump = 0;
+        return;
+    }
     m_row++;
     if (m_row < FMK_MAX_ROWS) return;
     m_row = 0;
-    if (m_pos_order >= 254) {
-        m_song_end = 1;
-        return;
-    }
-    m_pos_order++;
-    /* AdPlug playback stops at the order terminator rather than wrapping,
-       so songlength() and playertest can finish. */
-    if (m_order[m_pos_order] > 0x3F) {
-        m_song_end = 1;
+    if (m_pos_order < 255)
+        m_pos_order++;
+    if (m_pos_order >= 255 || m_order[m_pos_order] > 0x3F) {
+        wrap_or_stop();
         return;
     }
     select_order();
@@ -843,7 +855,11 @@ void CfmkPlayer::advance_row()
 
 bool CfmkPlayer::update()
 {
-    if (m_song_end) return false;
+    if (!m_playing) return false;
+
+    /* Previous call reported the loop or end point. Keep looping if playing. */
+    if (m_song_end)
+        m_song_end = 0;
 
     /* 5-tick flag rises when the counter wraps. */
     if (m_div5_count > 0) m_div5_count--;
@@ -857,14 +873,16 @@ bool CfmkPlayer::update()
     m_first_tick = 0;
     if (m_speed_count > 0) m_speed_count--;
     if (m_speed_count == 0) {
+        if (m_row_live) {
+            advance_row();
+            if (m_song_end) return false;
+        }
+        m_row_live = 1;
         m_speed_count = m_speed;
         load_row_cells();
         handle_row();
-        advance_row();
-        if (m_song_end) return false;
     }
     handle_tick_effects();
-    m_frame++;
     return m_song_end ? false : true;
 }
 
@@ -872,53 +890,41 @@ void CfmkPlayer::rewind(int)
 {
     m_opl3   = (m_global & 0x02) ? 1 : 0;
     m_stereo = (m_global & 0x01) ? 1 : 0;
-    m_rhythm = (m_global & 0x04) ? 1 : 0;
     m_speed  = m_init_speed ? m_init_speed : 6;
-    if (!m_base_speed) m_base_speed = 50;
 
     m_pos_order = 0;
     m_row = 0;
-    m_order_advance = 1;
     /* ISR countdown stays 7 so the first row is delayed. */
     m_speed_count = 7;
-    /* 5-tick divider already ran once before play. */
-    m_div5_count = 4;
+    /* FMKING.EXE init sets the 5-tick divider to 5. */
+    m_div5_count = 5;
     m_div5 = 0;
     m_first_tick = 0;
-    m_frame = 0;
+    m_row_live = 0;
+    m_jump = 0;
+    m_playing = 1;
     m_song_end = 0;
 
-    memset(m_regs, 0, sizeof(m_regs));
     memset(m_ch, 0, sizeof(m_ch));
     memset(m_pat_loaded, 0, sizeof(m_pat_loaded));
     memset(m_cells, 0, sizeof(m_cells));
 
-    /* channel mapping: pans + 4op partners */
+    /* channel mapping: pans */
     for (int t = 0; t < (int)FMK_MAX_CH; t++) {
-        uint8_t opl_ch, is4op, is4op_main;
-        if (track_to_chan(t, &opl_ch, &is4op, &is4op_main)) {
+        uint8_t opl_ch, is4op;
+        if (track_to_chan(t, &opl_ch, &is4op)) {
             m_ch[opl_ch].opl_ch = opl_ch;
             m_ch[opl_ch].is_4op = is4op;
-            m_ch[opl_ch].is_4op_main = is4op_main;
-            m_ch[opl_ch].pan = m_track_pan[t];
             m_ch[opl_ch].cur_vol = 0;
             m_ch[opl_ch].cur_instr = 99;
             m_ch[opl_ch].cur_note = 1;
             m_ch[opl_ch].lfo_wave = 1;
             m_ch[opl_ch].active = 1;
-            m_ch[opl_ch].pan_shadow = pan_bits(m_track_pan[t]);
+            m_ch[opl_ch].pan_shadow = track_pan_bits(m_track_pan[t]);
             m_ch[opl_ch].shfee = 1;
             m_ch[opl_ch].port_pending = 1;
             m_ch[opl_ch].port_target_note = 0;
             m_ch[opl_ch].port_dir = 0;
-            if (is4op) {
-                uint8_t partner = pair_partner(opl_ch);
-                m_ch[opl_ch].four_op_pair = partner;
-                if (partner < FMK_MAX_CH) {
-                    m_ch[partner].four_op_pair = opl_ch;
-                    m_ch[partner].cur_vol = 0;
-                }
-            }
         }
     }
 
@@ -928,23 +934,25 @@ void CfmkPlayer::rewind(int)
 
     m_cur_pattern = (m_order_len > 0) ? m_order[0] : 0;
     decompress_pattern(m_cur_pattern);
+    /* An empty order list is a true stop: play nothing and stay ended. */
+    if (m_order[0] > 0x3F) {
+        m_playing = 0;
+        m_song_end = 1;
+    }
 }
 
 /* Program the OPL exactly as FMKING does at song load. */
 void CfmkPlayer::opl_init()
 {
-    if (m_opl3) {
+    if (m_opl3)
         oplwrite(0x105, 0x01);                 /* OPL3 mode (NEW bit) */
-        if (m_rhythm)
-            oplwrite(0x105, 0x01 | 0x20);
-    }
     oplwrite(0x01, 0x20);                     /* WSE: enable waveform select */
     oplwrite(0x02, 0x00);
     oplwrite(0x03, 0x00);
     oplwrite(0x04, 0x00);
     oplwrite(0x08, 0x40);                     /* NTS: note-select */
 
-    /* 0xBD deep-vibrato/deep-tremolo from the global-flags byte. */
+    /* FMKING.EXE writes only the deep vibrato/tremolo bits to 0xBD. */
     {
         uint8_t bd = 0x00;
         if (m_global & 0x10) bd |= 0x40;        /* DVB deep vibrato */
@@ -1038,10 +1046,9 @@ void CfmkPlayer::apply_cm_param(int ci, uint8_t info, int carrier)
     }
 }
 
-void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtick)
+void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t rowtick)
 {
     fmk_chan_t *c = &m_ch[ci];
-    (void)info;
 
     /* FMKING raises its "an effect ran on this channel" flag on dispatcher
        entry; the row loader's pitch restore keys off it. */
@@ -1057,25 +1064,32 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
     case 2: /* Bxx jump to order */
         if (rowtick) {
             uint8_t dest = c->cur_info;
+            uint8_t old_order = m_pos_order;
             if (dest > 0xFE) dest = 0;
             if (c->info_was_zero) dest = 0;
-            m_order_advance = 1;
             m_pos_order = dest;
             m_row = 0;
+            m_jump = 1;
             if (dest < 255 && m_order[dest] < 0x40) {
                 m_cur_pattern = m_order[dest];
                 decompress_pattern(m_cur_pattern);
             }
+            /* A backward jump is the loop point. Report songend so
+               songlength() stops after one pass; the jump itself remains. */
+            if (dest <= old_order)
+                m_song_end = 1;
         }
         break;
     case 16: /* Pxx break to row xx */
         if (rowtick && m_pos_order < 0xFE) {
             uint8_t dest;
-            if (m_order_advance)
-                m_pos_order++;
-            if (m_pos_order >= 255 || m_order[m_pos_order] > 0x3F)
+            m_pos_order++;
+            m_jump = 1;
+            /* Break past the end marker stops instead of looping. */
+            if (m_pos_order >= 255 || m_order[m_pos_order] > 0x3F) {
                 m_song_end = 1;
-            else {
+                m_playing = 0;
+            } else {
                 m_cur_pattern = m_order[m_pos_order];
                 decompress_pattern(m_cur_pattern);
             }
@@ -1202,16 +1216,16 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
         }
         break;
     }
-    case 8: { /* Hxy vibrato (x=speed, y=depth); H00 continues unchanged.  Reads
-                 the CURRENT phase, writes the modulated fnum, THEN advances --
-                 advancing first would run a tick ahead. */
+    case 8: { /* Hxy vibrato (x=speed, y=depth); H00 continues unchanged.
+                 FMKING.EXE samples the current phase, advances it, then writes
+                 A0/B0.  The pitch still uses the pre-advance sample. */
         uint8_t depth = (uint8_t)(c->cur_info & 0x0F);
         uint8_t speed = (uint8_t)(c->cur_info >> 4);
         int off = lfo_value(c->lfo_wave, c->lfo_phase, 16 - (int)depth);
         uint16_t fnum = (uint16_t)((int)c->cur_fnum + off);
+        c->lfo_phase = (uint8_t)(c->lfo_phase + g_speedtab[speed]);
         write_chan_reg(c->opl_ch, 0xA0, (uint8_t)(fnum & 0xFF));
         write_chan_reg(c->opl_ch, 0xB0, chan_b0(c, fnum, c->note_on));
-        c->lfo_phase = (uint8_t)(c->lfo_phase + g_speedtab[speed]);
         break;
     }
     case 9: { /* Ixx retrigger; shares arp_count. */
@@ -1292,6 +1306,7 @@ void CfmkPlayer::handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtic
             else if (c->cur_info == 2) bits = 0x30;
             else if (c->cur_info == 3) bits = 0x10;
             if (bits) {
+                if (!m_stereo) bits = 0x30;
                 c->pan_shadow = bits;
                 write_chan_reg(c->opl_ch, 0xC0,
                                (uint8_t)((c->shfee & 0x0F) | bits));

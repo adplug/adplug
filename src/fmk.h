@@ -18,6 +18,7 @@
  *
  * fmk.cpp - FM-Kingtracker v1.06 (.FMK) player
  *           by Dmitry Smagin <dmitry.s.smagin@gmail.com>
+ *           fixes and enhancements by Ceroler Gray <cerolergray@gmail.com>
  * 
  * NOTES:
  * The player is based on the documentation provided with FMKING.EXE and
@@ -46,11 +47,12 @@ public:
     bool load(const std::string &filename, const CFileProvider &fp);
     bool update();
     void rewind(int subsong);
-    float getrefresh() { return (float)m_base_speed; }
+    float getrefresh() { return 50.0f; }
 
     std::string gettype() { return std::string("FM-Kingtracker"); }
     std::string gettitle() { return std::string(m_song_name); }
     std::string getauthor() { return std::string(m_composer); }
+    std::string getdesc();
     std::string getinstrument(unsigned int n) {
         if (n >= m_num_instrs || n >= FMK_MAX_INSTRS)
             return std::string();
@@ -71,7 +73,9 @@ protected:
     static const unsigned int FMK_MAX_ROWS = 64;
     static const unsigned int FMK_INST_REGS = 11;
     static const unsigned int FMK_MAX_CH = 18;
-    static const unsigned int FMK_REG_BANK = 256;
+    static const unsigned int FMK_CELL_SIZE = 5;   // note, instr, volume, cmd, info
+    static const unsigned int FMK_MSG_ROWS = 24;
+    static const unsigned int FMK_MSG_COLS = 20;
 
     struct fmk_instr_t {
         char filename[13];
@@ -80,37 +84,29 @@ protected:
     };
 
     struct fmk_cell_t {
-        uint8_t note;      // 0 = none, packed octave*16+semitone, 254 = cut, 0xFF = empty
+        uint8_t note;      // packed octave*16+semitone, 0xFE = cut, 0xFF = empty
         uint8_t instr;
         uint8_t volume;    // OPL attenuation 0..63, 0xFF = empty
         uint8_t cmd;       // effect command 1..21
         uint8_t infobyte;
-        uint8_t flags;     // bit0 note, bit1 instr, bit2 vol, bit3 cmd
     };
 
     struct fmk_chan_t {
         uint8_t  opl_ch;
         uint8_t  is_4op;
-        uint8_t  is_4op_main;
-        uint8_t  four_op_pair;
-        uint8_t  pan;
         uint8_t  active;
 
         uint8_t  cur_note;
         uint8_t  cur_instr;   // 1-based, 0 = none
         uint8_t  cur_vol;
-        uint8_t  vol_set;
         uint8_t  cur_cmd;
         uint8_t  cur_info;
-        uint8_t  info_was_zero;  // this row carried a command with an explicit 00
+        uint8_t  info_was_zero;  // set on xx=00; cleared only when a later row has no command
         uint8_t  effect_ran;     // an effect dispatched since the last pitch restore
         uint8_t  note_on;
-        uint8_t  cut;
 
-        uint8_t  vol_slide;
         uint8_t  lfo_phase;      // shared vibrato/tremolo phase
         uint8_t  lfo_wave;       // N0x table 1..5
-        uint8_t  arp_x, arp_y, arp_on;
         uint8_t  arp_count;      // Jxy/Ixx counter
         /* Gxx tone portamento.  FMKING latches the target ONCE, when the row's
            note arrives, and keeps a fixed slide direction from then on (it does
@@ -119,9 +115,6 @@ protected:
         uint8_t  port_target_note;  // target note byte; its octave nibble gates the clamp
         uint8_t  port_dir;          // latched: 0 = sliding down, 1 = up
         uint8_t  port_pending;      // row note awaiting latch (0xFF = none)
-        uint8_t  retrig_speed;
-        uint8_t  mod_vol, car_vol;
-        uint8_t  wave_sel;
         uint8_t  pan_shadow;     // last C0 stereo bits
         uint8_t  sh20m, sh20c;
         uint8_t  sh40m, sh40c;
@@ -146,12 +139,12 @@ private:
 
     uint8_t   m_file_type;
     uint8_t   m_global;       // bit0 stereo,1 opl3,2 rhythm,3 4.8db trem,4 14cent vib
-    uint8_t   m_base_speed;   // ticks/second (50)
     uint8_t   m_init_speed;
     uint8_t   m_order_len;
     uint8_t   m_num_instrs;
     uint8_t   m_num_patterns;
     uint8_t   m_num_tracks;
+    uint16_t  m_song_msg;     // song message pointer, 0 = none
 
     uint8_t   m_track_pan[FMK_MAX_TRACKS];
     uint8_t   m_track_type[FMK_MAX_TRACKS];
@@ -163,28 +156,26 @@ private:
     fmk_instr_t m_instrs[FMK_MAX_INSTRS];
 
     // ----- replayer state -----
-    uint8_t   m_regs[2 * FMK_REG_BANK];
-
     uint8_t   m_pos_order;
     uint8_t   m_cur_pattern;
     uint8_t   m_row;
-    uint8_t   m_order_advance; // Pxx advances the order list
     uint8_t   m_speed;
     uint8_t   m_speed_count;   // ticks until next row
     uint8_t   m_opl3;
     uint8_t   m_stereo;
-    uint8_t   m_rhythm;
     uint8_t   m_div5;          // ISR's every-5th-tick flag
     uint8_t   m_div5_count;    // 5-tick counter
     uint8_t   m_first_tick;    // 1 on the row tick
-    uint32_t  m_frame;         // total ticks rendered
-    int       m_song_end;
+    uint8_t   m_row_live;      // a row is currently sounding
+    uint8_t   m_jump;          // Bxx/Pxx already chose the next order/row
+    uint8_t   m_playing;       // 0 after a true stop; loop wrap keeps it set
+    int       m_song_end;      // pulsed at loop/end so songlength() can finish
     int       m_cur_chip;      // last bank selected via setchip(), -1 = unknown
 
     fmk_chan_t m_ch[FMK_MAX_CH];
-    fmk_cell_t m_cells[FMK_MAX_CH];
+    fmk_cell_t m_cells[FMK_MAX_TRACKS];
 
-    uint8_t   m_pat_cache[FMK_MAX_PATTERNS][FMK_MAX_ROWS][FMK_MAX_CH * 6];
+    uint8_t   m_pat_cache[FMK_MAX_PATTERNS][FMK_MAX_ROWS][FMK_MAX_TRACKS * FMK_CELL_SIZE];
     uint8_t   m_pat_loaded[FMK_MAX_PATTERNS];
 
     // ----- helpers -----
@@ -192,12 +183,11 @@ private:
     void opl_init();
     void oplwrite(uint16_t reg, uint8_t val);
 
-    int  track_to_chan(int track, uint8_t *opl_ch, uint8_t *is4op, uint8_t *is4op_main);
+    int  track_to_chan(int track, uint8_t *opl_ch, uint8_t *is_4op);
     int  track_keys_on(int track);
+    uint8_t track_pan_bits(uint8_t pan) const;
     void write_op_reg_ch(uint8_t ch, uint8_t slot, uint8_t base, uint8_t val);
-    uint8_t read_op_reg_ch(uint8_t ch, uint8_t slot, uint8_t base);
     void write_op_reg(uint8_t opl_ch, uint8_t op, uint8_t base, uint8_t val);
-    uint8_t read_op_reg(uint8_t opl_ch, uint8_t op, uint8_t base);
     void write_chan_reg(uint8_t opl_ch, uint8_t base, uint8_t val);
     void apply_instrument(int ci, uint8_t inst_idx);
     static void slide_set_block(fmk_chan_t *c, int block);
@@ -206,13 +196,15 @@ private:
     void apply_volume_amount(int ci, uint8_t vol);
     void apply_volume(int ci);
     void restore_levels(int ci);
+    void clear_cells();
     void decompress_pattern(uint8_t pat);
     void load_row_cells();
     void handle_row();
     void handle_tick_effects();
     void apply_cm_param(int ci, uint8_t info, int carrier);
-    void handle_effect(int ci, uint8_t cmd, uint8_t info, uint8_t rowtick);
+    void handle_effect(int ci, uint8_t cmd, uint8_t rowtick);
     void select_order();
+    void wrap_or_stop();
     void advance_row();
 };
 
